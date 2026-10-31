@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Historial</title>
+    <title>Registro de Clientes - Taller Automotriz</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
@@ -18,6 +18,31 @@
       <a href="historial.html">Historial</a>
     </nav>
 
-    <main></main>
+    <main>
+      <h2>Gestión de Clientes</h2>
+
+      <!-- Formulario de Registro -->
+      <section class="formulario-seccion">
+        <h2>Registrar Nuevo Cliente</h2>
+        <form>
+          <div class="campo">
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" placeholder="Ej. Juan Pérez" />
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" placeholder="Ej. 987654321" />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com" />
+          </div>
+
+          <button type="submit">Guardar Cliente</button>
+        </form>
+      </section>
+    </main>
   </body>
 </html>
