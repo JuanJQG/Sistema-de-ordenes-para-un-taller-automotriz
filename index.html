@@ -3,46 +3,146 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registro de Clientes - Taller Automotriz</title>
+    <title>PitStop Control - Inicio</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
-    <!-- Menú de navegación básico para moverte entre vistas -->
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="Formulario.html">Historial</a>
-      <a href="clientes.html">Clientes</a>
-      <a href="vehiculos.html">Vehículos</a>
-      <a href="ordenes.html">Órdenes</a>
-      <a href="historial.html">Historial</a>
-    </nav>
+    <!-- Encabezado y Navegación -->
+    <header class="header">
+      <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
+      <nav class="navbar">
+        <ul>
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="formulario.html">Formulario</a></li>
+          <li><a href="vehiculos.html">Vehículos</a></li>
+          <li><a href="ordenes.html">Órdenes</a></li>
+          <li><a href="historial.html">Historial</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <main>
-      <h2>Gestión de Clientes</h2>
+    <!-- Contenido Principal de Inicio -->
+    <main class="container">
+      <!-- Sección Banner / Presentación con Imagen -->
+      <section class="hero-section">
+        <div class="hero-text">
+          <h2>Sobre Nosotros</h2>
+          <p>
+            En <strong>PitStop Control</strong> somos un taller automotriz
+            especializado en la revisión, mantenimiento y reparación integral de
+            vehículos. Desde nuestros inicios, nos hemos enfocado en brindar un
+            servicio honesto, ágil y con tecnología de diagnóstico avanzado para
+            garantizar la seguridad y óptimo rendimiento de tu automóvil en todo
+            momento.
+          </p>
+        </div>
+        <div class="hero-image">
+          <!-- Puedes cambiar la URL de la imagen por una local tuya, ej: "img/taller.jpg" -->
+          <img
+            src="img/taller/1.webp"
+            alt="Taller Automotriz PitStop Control"
+          />
+        </div>
+      </section>
 
-      <!-- Formulario de Registro -->
-      <section class="formulario-seccion">
-        <h2>Registrar Nuevo Cliente</h2>
-        <form>
-          <div class="campo">
-            <label for="nombre">Nombre completo:</label>
-            <input type="text" id="nombre" placeholder="Ej. Juan Pérez" />
+      <!-- Sección Experiencia -->
+      <section class="info-card highlight">
+        <h3>+15 Años de Experiencia en el Rubro Automotriz</h3>
+        <p>
+          Contamos con más de 15 años de trayectoria sólida, adaptándonos a las
+          nuevas tecnologías del mercado para atender tanto a clientes
+          particulares como a flotas comerciales con máxima eficiencia y
+          garantía.
+        </p>
+      </section>
+
+      <!-- Sección Lo Que Hacemos -->
+      <section class="info-card">
+        <h2>Lo Que Hacemos</h2>
+        <div class="services-grid">
+          <div class="service-item">
+            <h3>Mantenimiento Preventivo</h3>
+            <p>
+              Cambio de aceite, sustitución de filtros, afinamiento electrónico
+              y revisión de puntos de seguridad.
+            </p>
           </div>
-
-          <div class="campo">
-            <label for="telefono">Teléfono:</label>
-            <input type="tel" id="telefono" placeholder="Ej. 987654321" />
+          <div class="service-item">
+            <h3>Diagnóstico Computarizado</h3>
+            <p>
+              Escaneo completo del sistema electrónico del vehículo para
+              detectar fallas con precisión.
+            </p>
           </div>
-
-          <div class="campo">
-            <label for="correo">Correo electrónico:</label>
-            <input type="email" id="email" placeholder="ejemplo@correo.com" />
+          <div class="service-item">
+            <h3>Mecánica General</h3>
+            <p>
+              Reparación de sistemas de frenos, suspensión, dirección,
+              transmisión y reparación de motores.
+            </p>
           </div>
+        </div>
+      </section>
 
-          <button type="submit">Guardar Cliente</button>
-        </form>
+      <!-- Nueva Sección: Galería / Nuestro Espacio de Trabajo -->
+      <section class="info-card">
+        <h2>Nuestro Taller en Acción</h2>
+        <p class="section-desc">
+          Contamos con infraestructura moderna y herramientas de última
+          generación para cuidar de tu vehículo.
+        </p>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="img/taller/2.avif" alt="Área de diagnóstico" />
+            <p>Área de Diagnóstico Electrónico</p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/taller/3.avif" alt="Mecánica de motores" />
+            <p>Reparación y Mantenimiento de Motor</p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/taller/4.avif" alt="Revisión de frenos" />
+            <p>Banco de Frenos y Suspensión</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nueva Sección: ¿Por qué elegirnos? -->
+      <section class="info-card">
+        <h2>¿Por qué Elegir PitStop Control?</h2>
+        <ul class="benefits-list">
+          <li>
+            ✔ **Garantía por escrito** en todos nuestros servicios de reparación
+            y mantenimiento.
+          </li>
+          <li>
+            ✔ **Presupuestos transparentes** y sin sorpresas ocultas antes de
+            iniciar cualquier trabajo.
+          </li>
+          <li>
+            ✔ **Técnicos certificados** en constante actualización con las
+            marcas líderes del mercado.
+          </li>
+          <li>
+            ✔ **Rapidez y puntualidad** en la entrega de cada unidad vehicular.
+          </li>
+        </ul>
       </section>
     </main>
+
+    <!-- Pie de Página -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>
+          &copy; 2026 PitStop Control - Taller Automotriz. Todos los derechos
+          reservados.
+        </p>
+        <p>
+          Horario: Lunes a Sábado de 8:00 AM a 6:00 PM | Contacto:
+          soporte@pitstopcontrol.com
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
