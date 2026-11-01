@@ -7,11 +7,23 @@
 }
 
 body {
-  font-family: Arial, sans-serif; /* Tipo de letra */
-  background-color: #f4f4f4; /* Color de fondo gris claro */
-  color: #333333; /* Color de texto gris oscuro */
-  font-size: 16px; /* Tamaño base fijo (fácil de entender) */
-  line-height: 1.5; /* Espacio entre líneas (1.5x el tamaño de letra) */
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333333;
+  font-size: 16px;
+  line-height: 1.5;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* al menos la altura de la ventana */
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+  flex: 1; /* ocupa el espacio sobrante y empuja el footer abajo */
 }
 
 /* 2. ENCABEZADO (HEADER) Y NAVEGACIÓN */
@@ -57,19 +69,15 @@ body {
   background-color: #1abc9c; /* Verde menta para la página actual */
 }
 
-/* ----------------------------------------
-   3. CONTENEDOR PRINCIPAL
-   ---------------------------------------- */
+/* 3. CONTENEDOR PRINCIPAL */
 .container {
   width: 90%; /* Ocupa 90% del ancho de pantalla */
-  max-width: 1200px; /* Pero no más de 1200px (en pantallas grandes) */
+  max-width: 1800px; /* Pero no más de 1200px (en pantallas grandes) */
   margin: 0 auto; /* Centra el contenedor horizontalmente */
   padding: 20px 0; /* Espacio arriba/abajo, 0 a los lados */
 }
 
-/* ----------------------------------------
-   4. TARJETAS DE INFORMACIÓN (INFO-CARD)
-   ---------------------------------------- */
+/* 4. TARJETAS DE INFORMACIÓN (INFO-CARD) */
 .info-card {
   background-color: white; /* Fondo blanco */
   border: 1px solid #ddd; /* Borde gris claro */
@@ -109,9 +117,7 @@ body {
   color: #2980b9;
 }
 
-/* ----------------------------------------
-   5. SECCIÓN HERO (SOBRE NOSOTROS)
-   ---------------------------------------- */
+/*5. SECCIÓN HERO (SOBRE NOSOTROS)*/
 .hero-section {
   display: flex; /* Flexbox: pone texto e imagen lado a lado */
   gap: 30px; /* Espacio entre las dos columnas */
@@ -143,9 +149,7 @@ body {
   border-radius: 6px;
 }
 
-/* ----------------------------------------
-   6. GRILLAS: SERVICIOS Y GALERÍA
-   ---------------------------------------- */
+/* 6. GRILLAS: SERVICIOS Y GALERÍA */
 /* Usamos Grid para hacer columnas que se adaptan solas */
 .services-grid,
 .gallery-grid {
@@ -185,9 +189,7 @@ body {
   margin: 0;
 }
 
-/* ----------------------------------------
-   7. LISTA DE BENEFICIOS
-   ---------------------------------------- */
+/* 7. LISTA DE BENEFICIOS */
 .benefits-list {
   list-style: none; /* Quita viñetas */
   padding: 0;
@@ -203,9 +205,7 @@ body {
   border-bottom: none; /* Quita la línea del último item */
 }
 
-/* ----------------------------------------
-   8. FORMULARIO
-   ---------------------------------------- */
+/* 8. FORMULARIO */
 #formulario-index {
   background-color: white;
   border: 1px solid #ddd;
@@ -270,9 +270,7 @@ body {
   background-color: #2980b9;
 }
 
-/* ----------------------------------------
-   9. PIE DE PÁGINA (FOOTER)
-   ---------------------------------------- */
+/* 9. PIE DE PÁGINA (FOOTER) */
 .footer {
   background-color: #2c3e50;
   color: white;
@@ -286,9 +284,7 @@ body {
   margin: 5px 0;
 }
 
-/* ----------------------------------------
-   10. CLASES DE UTILIDAD (OPCIONALES)
-   ---------------------------------------- */
+/* 10. CLASES DE UTILIDAD (OPCIONALES) */
 /* Para centrar texto */
 .text-center {
   text-align: center;
@@ -312,16 +308,3 @@ body {
 .mb-20 {
   margin-bottom: 20px;
 }
-
-/* ----------------------------------------
-   NOTAS PARA APRENDER:
-   ----------------------------------------
-   1. box-sizing: border-box -> Hace que width incluya padding y border
-   2. flexbox (display: flex) -> Para alinear cosas en fila/columna fácilmente
-   3. grid (display: grid) -> Para layouts de 2 dimensiones (filas Y columnas)
-   4. margin: 0 auto -> Centra un elemento de ancho fijo horizontalmente
-   5. width: 100% + max-width -> Responsive simple sin clamp()
-   6. :hover / :focus -> Estados interactivos (ratón / teclado)
-   7. Unidades: px (fijo), % (relativo al padre), rem (relativo al root)
-   8. margin = espacio AFUERA del elemento, padding = espacio ADENTRO
-*/
