@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PitStop Control - Inicio</title>
-    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/index.css" />
   </head>
   <body>
     <!-- Encabezado y Navegación -->
@@ -128,10 +128,98 @@
           </li>
         </ul>
       </section>
-      <section class="info-card">
-        <form action="#host">
+      <section class="info-card" id="formulario-index">
+        <form action="#" method="post">
           <fieldset>
-            <h2>Registrate:</h2>
+            <legend>Informacion</legend>
+            <p>
+              Pide informacion para poder ver si tenemos las piezas o si tenemos
+              horario para revisarlo
+            </p>
+            <label for="nombre">Nombre:</label>
+            <input
+              type="text"
+              name="nombre"
+              id="nombre"
+              placeholder="Ingrese su Nombre:"
+            />
+            <label for="apellido">Apellido:</label>
+            <input
+              type="text"
+              name="apellido"
+              id="apellido"
+              placeholder="Ingrese su Apellido"
+            />
+            <label for="celular">Celular:</label>
+            <input
+              type="number"
+              name="celular"
+              id="celular"
+              placeholder="Ingrese su Numero:"
+            />
+            <label for="identificacion">Identificacion</label>
+            <input
+              type="number"
+              name="identificacion"
+              id="identificacion"
+              placeholder="Ingrese su numero de identidad"
+            />
+            <label for="correo">Correo:</label>
+            <input
+              type="email"
+              name="correo"
+              id="correo"
+              placeholder="Ingrese su correo electrónico"
+            />
+            <label for="distrito"></label>
+            <select name="distrito" id="distrito">
+              <option value="" disabled selected>Seleccione su distrito</option>
+              <option value="ancon">Ancón</option>
+              <option value="ate">Ate</option>
+              <option value="barranco">Barranco</option>
+              <option value="brena">Breña</option>
+              <option value="carabayllo">Carabayllo</option>
+              <option value="chaclacayo">Chaclacayo</option>
+              <option value="chorrillos">Chorrillos</option>
+              <option value="cieneguilla">Cieneguilla</option>
+              <option value="comas">Comas</option>
+              <option value="el-agustino">El Agustino</option>
+              <option value="independencia">Independencia</option>
+              <option value="jesus-maria">Jesús María</option>
+              <option value="la-molina">La Molina</option>
+              <option value="la-victoria">La Victoria</option>
+              <option value="lima">Cercado de Lima</option>
+              <option value="lince">Lince</option>
+              <option value="los-olivos">Los Olivos</option>
+              <option value="lurigancho">Lurigancho-Chosica</option>
+              <option value="lurin">Lurín</option>
+              <option value="magdalena">Magdalena del Mar</option>
+              <option value="miraflores">Miraflores</option>
+              <option value="pachacamac">Pachacámac</option>
+              <option value="pucusana">Pucusana</option>
+              <option value="pueblo-libre">Pueblo Libre</option>
+              <option value="puente-piedra">Puente Piedra</option>
+              <option value="punta-hermosa">Punta Hermosa</option>
+              <option value="punta-negra">Punta Negra</option>
+              <option value="rimac">Rímac</option>
+              <option value="san-bartolo">San Bartolo</option>
+              <option value="san-borja">San Borja</option>
+              <option value="san-isidro">San Isidro</option>
+              <option value="sjl">San Juan de Lurigancho</option>
+              <option value="sjm">San Juan de Miraflores</option>
+              <option value="san-luis">San Luis</option>
+              <option value="smp">San Martín de Porres</option>
+              <option value="san-miguel">San Miguel</option>
+              <option value="santa-anita">Santa Anita</option>
+              <option value="santa-maria">Santa María del Mar</option>
+              <option value="santa-rosa">Santa Rosa</option>
+              <option value="surco">Santiago de Surco</option>
+              <option value="surquillo">Surquillo</option>
+              <option value="villa-el-salvador">Villa El Salvador</option>
+              <option value="vmt">Villa María del Triunfo</option>
+            </select>
+
+            <button type="submit">Enviar</button>
           </fieldset>
         </form>
       </section>
