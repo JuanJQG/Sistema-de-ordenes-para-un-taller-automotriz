@@ -34,3 +34,83 @@
     </main>
   </body>
 </html>
+
+
+de aca empieza mi cod
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial Automotriz</title>
+  <link rel="stylesheet" href="historial.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Historial del Vehículo y Autopartes</h1>
+
+    <!-- Sección 1: Filtros de búsqueda -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrar('todos')">Todos</button>
+      <button class="filter-btn" onclick="filtrar('mantenimiento')">Mantenimientos</button>
+      <button class="filter-btn" onclick="filtrar('exportacion')">Exportación / Piezas</button>
+    </div>
+
+    <!-- Sección 2: Lista / Timeline de Registro -->
+    <div class="history-list">
+      
+      <!-- Registro 1: Mantenimiento -->
+      <div class="history-card mantenimiento">
+        <div class="card-header">
+          <span class="badge badge-service">Mantenimiento</span>
+          <span class="date">12 Oct 2026</span>
+        </div>
+        <h3>Cambio de Kit de Distribución y Aceite</h3>
+        <p><strong>Vehículo:</strong> Toyota Corolla 2020 (Placa: ABC-123)</p>
+        <p><strong>Kilometraje:</strong> 45,000 km</p>
+        <p><strong>Taller:</strong> Central Motors Lima</p>
+        <div class="card-footer">
+          <span class="status completed">Completado</span>
+          <button class="btn-detail">Ver Factura</button>
+        </div>
+      </div>
+
+      <!-- Registro 2: Exportación / Pieza -->
+      <div class="history-card exportacion">
+        <div class="card-header">
+          <span class="badge badge-export">Pieza / Exportación</span>
+          <span class="date">28 Sep 2026</span>
+        </div>
+        <h3>Envío de Turbocompresor Garret GT28</h3>
+        <p><strong>Origen:</strong> Yokohama, Japón</p>
+        <p><strong>Destino:</strong> Callao, Perú</p>
+        <p><strong>Tracking:</strong> #EXP-889402-JP</p>
+        <div class="card-footer">
+          <span class="status transit">En Tránsito</span>
+          <button class="btn-detail">Rastrear</button>
+        </div>
+      </div>
+
+      <!-- Registro 3: Mantenimiento -->
+      <div class="history-card mantenimiento">
+        <div class="card-header">
+          <span class="badge badge-service">Mantenimiento</span>
+          <span class="date">05 Ago 2026</span>
+        </div>
+        <h3>Reemplazo de Pastillas de Freno delanteras</h3>
+        <p><strong>Vehículo:</strong> Honda Civic 2018 (Placa: XYZ-789)</p>
+        <p><strong>Kilometraje:</strong> 62,100 km</p>
+        <p><strong>Taller:</strong> Taller Autotec</p>
+        <div class="card-footer">
+          <span class="status completed">Completado</span>
+          <button class="btn-detail">Ver Factura</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="historial.js"></script>
+</body>
+</html>
