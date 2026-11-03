@@ -19,98 +19,90 @@
         </ul>
       </nav>
     </header>
-
-    <main>
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15611.213075701047!2d-77.06960769243744!3d-11.988110566652585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105ce518d66053f%3A0x7626f999653d75ed!2sMetro!5e0!3m2!1ses-419!2spe!4v1793581150069!5m2!1ses-419!2spe"
-        width="600"
-        height="450"
-        style="border: 0"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe
-      >>
-    </main>
-  </body>
-</html>
-
-
-de aca empieza mi cod
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historial Automotriz</title>
-  <link rel="stylesheet" href="historial.css">
-</head>
-<body>
   <div class="container">
-    <h1>Historial del Vehículo y Autopartes</h1>
+   
+  <h1>Historial de Envíos</h1>
 
-    <!-- Sección 1: Filtros de búsqueda -->
-    <div class="filters">
-      <button class="filter-btn active" onclick="filtrar('todos')">Todos</button>
-      <button class="filter-btn" onclick="filtrar('mantenimiento')">Mantenimientos</button>
-      <button class="filter-btn" onclick="filtrar('exportacion')">Exportación / Piezas</button>
-    </div>
-
-    <!-- Sección 2: Lista / Timeline de Registro -->
-    <div class="history-list">
-      
-      <!-- Registro 1: Mantenimiento -->
-      <div class="history-card mantenimiento">
-        <div class="card-header">
-          <span class="badge badge-service">Mantenimiento</span>
-          <span class="date">12 Oct 2026</span>
-        </div>
-        <h3>Cambio de Kit de Distribución y Aceite</h3>
-        <p><strong>Vehículo:</strong> Toyota Corolla 2020 (Placa: ABC-123)</p>
-        <p><strong>Kilometraje:</strong> 45,000 km</p>
-        <p><strong>Taller:</strong> Central Motors Lima</p>
-        <div class="card-footer">
-          <span class="status completed">Completado</span>
-          <button class="btn-detail">Ver Factura</button>
-        </div>
-      </div>
-
-      <!-- Registro 2: Exportación / Pieza -->
-      <div class="history-card exportacion">
-        <div class="card-header">
-          <span class="badge badge-export">Pieza / Exportación</span>
-          <span class="date">28 Sep 2026</span>
-        </div>
-        <h3>Envío de Turbocompresor Garret GT28</h3>
-        <p><strong>Origen:</strong> Yokohama, Japón</p>
-        <p><strong>Destino:</strong> Callao, Perú</p>
-        <p><strong>Tracking:</strong> #EXP-889402-JP</p>
-        <div class="card-footer">
-          <span class="status transit">En Tránsito</span>
-          <button class="btn-detail">Rastrear</button>
-        </div>
-      </div>
-
-      <!-- Registro 3: Mantenimiento -->
-      <div class="history-card mantenimiento">
-        <div class="card-header">
-          <span class="badge badge-service">Mantenimiento</span>
-          <span class="date">05 Ago 2026</span>
-        </div>
-        <h3>Reemplazo de Pastillas de Freno delanteras</h3>
-        <p><strong>Vehículo:</strong> Honda Civic 2018 (Placa: XYZ-789)</p>
-        <p><strong>Kilometraje:</strong> 62,100 km</p>
-        <p><strong>Taller:</strong> Taller Autotec</p>
-        <div class="card-footer">
-          <span class="status completed">Completado</span>
-          <button class="btn-detail">Ver Factura</button>
-        </div>
-      </div>
-
-    </div>
+  <div class="filters">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Servicios</button>
+    <button class="filter-btn">Exportaciones</button>
   </div>
 
-  <script src="historial.js"></script>
-</body>
-</html>
+  <div class="history-list">
+    <!-- Ejemplo 1: Servicio Local (Completado) -->
+    <article class="history-card">
+      <header class="card-header">
+        <span class="badge badge-service">Servicio</span>
+        <span class="date">01 Nov 2026</span>
+      </header>
+      <h3>Envío Urbano - Paquete Pesado</h3>
+      <p>Origen: Lima Centro</p>
+      <p>Destino: Miraflores</p>
+      <footer class="card-footer">
+        <span class="status completed">Completado</span>
+        <button class="btn-detail">Ver detalle</button>
+      </footer>
+    </article>
+
+    <!-- Ejemplo 2: Exportación (En Tránsito) -->
+    <article class="history-card exportacion">
+      <header class="card-header">
+        <span class="badge badge-export">Exportación</span>
+        <span class="date">28 Oct 2026</span>
+      </header>
+      <h3>Carga Aérea - Mecanismo</h3>
+      <p>Origen: Callao (PE)</p>
+      <p>Destino: Santiago (CL)</p>
+      <footer class="card-footer">
+        <span class="status transit">En Tránsito</span>
+        <button class="btn-detail">Ver detalle</button>
+      </footer>
+    </article>
+
+    <!-- Ejemplo 3: Servicio Exprés (En Tránsito) -->
+    <article class="history-card">
+      <header class="card-header">
+        <span class="badge badge-service">Servicio</span>
+        <span class="date">25 Oct 2026</span>
+      </header>
+      <h3></h3>
+      <p>Origen: San Isidro</p>
+      <p>Destino: Surco</p>
+      <footer class="card-footer">
+        <span class="status transit">En Tránsito</span>
+        <button class="btn-detail">Ver detalle</button>
+      </footer>
+    </article>
+
+    <!-- Ejemplo 4: Exportación Marítima (Completado) -->
+    <article class="history-card exportacion">
+      <header class="card-header">
+        <span class="badge badge-export">Exportación</span>
+        <span class="date">15 Oct 2026</span>
+      </header>
+      <h3>Contenedor 20ft - Mantenimiento</h3>
+      <p>Origen: Puerto del Callao (PE)</p>
+      <p>Destino: Hamburgo (DE)</p>
+      <footer class="card-footer">
+        <span class="status completed">Completado</span>
+        <button class="btn-detail">Ver detalle</button>
+      </footer>
+    </article>
+
+    <!-- Ejemplo 5: Servicio Regional (Completado) -->
+    <article class="history-card">
+      <header class="card-header">
+        <span class="badge badge-service">Servicio</span>
+        <span class="date">10 Oct 2026</span>
+      </header>
+      <h3>Flete Terrestre - Maquinaria</h3>
+      <p>Origen: Lima</p>
+      <p>Destino: Arequipa</p>
+      <footer class="card-footer">
+        <span class="status completed">Completado</span>
+        <button class="btn-detail">Ver detalle</button>
+      </footer>
+    </article>
+  </div>
+</div>
