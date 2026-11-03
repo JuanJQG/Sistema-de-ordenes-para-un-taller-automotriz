@@ -56,3 +56,7 @@ body {
 .navbar a.active {
   background-color: #1abc9c; /* Verde menta para la página actual */
 }
+
+.vehiculos h3 {
+  font-size: 30px;
+}
