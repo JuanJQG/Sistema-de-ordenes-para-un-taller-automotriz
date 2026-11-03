@@ -6,6 +6,7 @@
     <title>Historial</title>
     <link rel="stylesheet" href="/css/ordenes.css" />
   </head>
+
   <body>
     <header class="header">
       <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
@@ -14,12 +15,51 @@
           <li><a href="index.html">Inicio</a></li>
           <li><a href="clientes.html">Clientes</a></li>
           <li><a href="vehiculos.html">Vehículos</a></li>
-          <li><a href="ordenes.html" class="active">Órdenez</a></li>
+          <li><a href="ordenes.html" class="active">Órdenes de servicio</a></li>
           <li><a href="historial.html">Historial</a></li>
         </ul>
       </nav>
     </header>
 
-    <main></main>
+    <main>
+      <form action="#" method="post">
+        <fieldset>
+          <legend><b>Introduzca sus datos:</b></legend><br>
+          
+          <label for="nombre">Nombre completo:</label><br>
+          <input type="text" name="nombre" id="nombre" placeholder="Ej: Samir Padilla Cruz" required><br><br>
+          
+          <label for="correo">Correo:</label><br>
+          <input type="text" name="correo" id="correo" placeholder="Ej:ejemplo@gmail.com" required><br><br>
+
+          <label for="marca">Marca de vehiculo:</label><br>
+          <select name="marca" id="marca">
+            <option value="seleccionar">--Selecciona una marca--</option>
+            <option value="To">Toyota</option>
+            <option value="Kia">Kia</option>
+            <option value="Hy">Hyundai</option>
+            <option value="Che">Chevrolet</option>
+            <option value="Ni">Nissan</option>
+          </select><br><br>
+
+
+          <label for="placa">Placa:</label><br>
+          <input type="text" name="placa" id="placa" placeholder="XYZ-123" required><br><br>
+          
+          <label for="fecha">Fecha de servicio:</label><br>
+          <input type="date" name="fecha" id="fecha" required><br><br>
+
+          <label for="extra">Detalle adicional:</label><br>
+          <textarea name="extra" id="extra" rows="5" cols="50"></textarea><br><br>
+
+          <P class="aviso">Por favor verifique que sus datos esten correctos, <br> 
+            cualquier incumplimiento con la fecha sera sancionado.</P> <br>
+          <input type="submit" value="Enviar datos">
+
+        </fieldset>
+      </form>
+
+    </main>
+
   </body>
 </html>

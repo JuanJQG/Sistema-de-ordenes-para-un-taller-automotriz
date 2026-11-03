@@ -56,3 +56,9 @@ body {
 .navbar a.active {
   background-color: #1abc9c; /* Verde menta para la página actual */
 }
+
+
+.aviso{
+  color: red;
+  font-weight: bold;
+}
