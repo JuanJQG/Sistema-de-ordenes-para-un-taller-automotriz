@@ -1,0 +1,159 @@
+DOCUMENTACION DE ESTILOS CSS
+============================
+
+Aqui tienes la explicacion detallada de cada selector y clase que compone tu hoja de estilos, explicada de forma sencilla y directa.
+
+---
+
+Selector Universal (*)
+Que hace: Aplica una configuracion inicial a todos los elementos de la pagina. Quita los margenes y rellenos por defecto (margin: 0; padding: 0) y hace que las medidas incluyan los bordes (box-sizing: border-box), facilitando el diseno.
+
+Etiqueta HTML (html)
+Que hace: Define el tamano base de la fuente para todo el documento (font-size: 16px). Sirve como referencia para usar medidas relativas como rem.
+
+Etiqueta Body (body)
+Que hace: Es la estructura principal de la pagina. Define la tipografia general, un color de fondo gris claro, un color de texto oscuro, asegura que ocupe al menos toda la altura de la pantalla (min-height: 100vh) y organiza el contenido en columna para que el pie de pagina siempre quede abajo.
+
+.main
+Que hace: Es el contenedor principal del contenido central. Ocupa el 90% del ancho (con un limite maximo de 1200px), se centra automaticamente y tiene un espacio superior e inferior.
+
+.footer
+Que hace: Da estilo al pie de pagina con un fondo oscuro, texto blanco centrado, un espacio de relleno y asegura que se mantenga al final gracias al margen automatico superior.
+
+.header
+Que hace: Define la cabecera superior de la pagina con un fondo oscuro, texto blanco y un relleno interno para que no quede pegado a los bordes.
+
+.header-inner
+Que hace: Limita el ancho maximo del contenido dentro de la cabecera a 1200px, lo centra y le anade un pequeno espacio inferior.
+
+.site-title
+Que hace: Da estilo al titulo principal del sitio web, haciendolo grande y con mucha negrita para que destaque.
+
+.site-tagline
+Que hace: Controla el subtitulo o lema del sitio, dandole un tamano estandar y reduciendo ligeramente su opacidad para que sea mas sutil.
+
+.nav
+Que hace: Crea la barra de navegacion con un fondo de color gris-azulado y un espacio interno superior e inferior.
+
+.nav-list
+Que hace: Organiza los elementos de la lista del menu en una fila flexible centrada, con un pequeno espacio entre ellos, permitiendo que bajen de linea si no caben y quitando los puntos de lista por defecto.
+
+.nav-link
+Que hace: Da estilo a los enlaces del menu con fondo azul, texto blanco, esquinas redondeadas y una transicion suave de color cuando el cursor pasa por encima.
+
+.nav-link:hover
+Que hace: Hace que cuando le pases el cursor por encima al enlace del menu, su color de fondo cambie a un tono azul mas oscuro para indicar interactividad.
+
+.nav-link.active
+Que hace: Cambia el color de fondo del enlace a un tono verde/turquesa para indicar visualmente en que pagina o seccion se encuentra actualmente el usuario.
+
+.card
+Que hace: Crea un contenedor en forma de tarjeta con fondo blanco, un borde sutil, esquinas redondeadas, relleno interno y separacion respecto a otros elementos.
+
+.card h2
+Que hace: Da estilo a los titulos principales dentro de las tarjetas con un color oscuro, tamano especifico, separacion inferior y una linea azul decorativa abajo.
+
+.card h3
+Que hace: Da estilo a los subtitulos dentro de las tarjetas, poniendolos de color azul y con un tamano mas pequeno que el titulo principal.
+
+.card p
+Que hace: Define el color grisaceo y el margen inferior para los parrafos de texto dentro de las tarjetas.
+
+.card.highlight-card
+Que hace: Convierte una tarjeta normal en una tarjeta destacada, cambiando su fondo a un tono azul muy claro, anadiendo una franja azul gruesa a la izquierda y centrando el texto.
+
+.card.highlight-card h3
+Que hace: Ajusta especificamente el tamano del subtitulo dentro de la tarjeta destacada para que sea un poco mas grande.
+
+.hero
+Que hace: Anade un margen inferior a la seccion principal de bienvenida o presentacion (hero).
+
+.hero-content
+Que hace: Organiza los elementos de la seccion de bienvenida en filas flexibles con espacio entre ellos, alineados al centro y permitiendo que se adapten en pantallas pequenas.
+
+.hero-text
+Que hace: Hace que el bloque de texto del heroe ocupe el espacio disponible y asegura un ancho minimo para que no se deforme.
+
+.hero-text h2
+Que hace: Define el tamano y color del titulo principal dentro de la seccion de bienvenida.
+
+.hero-image
+Que hace: Asegura que el contenedor de la imagen en la seccion de bienvenida sea flexible, tenga un ancho minimo y centre su contenido.
+
+.hero-image img
+Que hace: Hace que la imagen sea totalmente responsiva (ocupa el 100% de su contenedor con un limite de 500px), mantiene su proporcion automatica y redondea sus esquinas.
+
+.services-grid y .gallery-grid
+Que hace: Crean una cuadricula automatica (grid) para servicios o galerias, donde las columnas se adaptan solas midiendo al menos 250px, con separacion entre ellas y un margen superior.
+
+.service-card
+Que hace: Da estilo a las tarjetas individuales de servicios con fondo ligeramente gris, bordes, esquinas redondeadas y una transicion suave para prepararlas para efectos de movimiento.
+
+.service-card:hover
+Que hace: Hace que cuando le pases el cursor por encima a la tarjeta de servicio, esta se eleve ligeramente hacia arriba (translateY) y proyecte una suave sombra.
+
+.service-card h3
+Que hace: Da color y separacion inferior al titulo de cada tarjeta de servicio.
+
+.gallery-item
+Que hace: Da estilo a cada elemento individual de la galeria con un fondo claro, bordes, esquinas redondeadas y oculta cualquier contenido que sobresalga.
+
+.gallery-item img
+Que hace: Ajusta la imagen de la galeria para que cubra todo el espacio asignado con una altura fija de 180px, recortandose de forma ordenada sin deformarse.
+
+.gallery-item figcaption
+Que hace: Anade un espacio de relleno, texto en negrita y color oscuro al texto descriptivo que acompaña a la imagen de la galeria.
+
+.benefits-list
+Que hace: Quita los estilos por defecto y el relleno de la lista de beneficios.
+
+.benefits-list li
+Que hace: Organiza cada elemento de la lista de beneficios en fila, alineados al principio, con un pequeno espacio, separacion vertical, una linea divisoria sutil abajo y un tamano de letra especifico.
+
+.benefits-list li:last-child
+Que hace: Elimina la linea divisoria inferior unicamente del ultimo elemento de la lista para que no quede un borde sobrante.
+
+.check
+Que hace: Da color verde, negrita y un pequeno ajuste superior al icono o simbolo de verificacion (check) dentro de la lista de beneficios.
+
+.contact-form
+Que hace: Organiza los elementos del formulario de contacto en una columna vertical con espacio uniforme entre ellos.
+
+.form-row
+Que hace: Agrupa los campos del formulario en una fila horizontal flexible con espacio entre ellos, adaptandose si la pantalla es pequena.
+
+.form-group
+Que hace: Define cada grupo individual de etiqueta y campo de entrada como una columna flexible con un ancho minimo de 250px y separacion interna.
+
+.form-group label
+Que hace: Da estilo a las etiquetas de texto de los campos del formulario, poniendolas en negrita, con un color gris oscuro y tamano pequeno.
+
+.form-group input y .form-group select
+Que hace: Dan estilo a las cajas de texto y desplegables del formulario con ancho completo, relleno interno, bordes sutiles, esquinas redondeadas, la misma tipografia del sitio y transiciones suaves en los bordes.
+
+.form-group input:focus y .form-group select:focus
+Que hace: Modifican el aspecto cuando el usuario hace clic dentro del campo: eliminan el contorno por defecto, cambian el borde a azul y proyectan un resplandor luminoso alrededor.
+
+.form-group input::placeholder
+Que hace: Cambia el color del texto de guia (placeholder) dentro de los campos de entrada a un gris mas claro.
+
+.btn
+Que hace: Es la clase base para los botones, creando un estilo de boton en bloque con relleno generoso, tamano de letra adecuado, sin bordes, esquinas redondeadas, cursor de tipo puntero y transiciones suaves.
+
+.btn-primary
+Que hace: Da el color de fondo azul principal y texto blanco a los botones principales, alineandolos al inicio del contenedor.
+
+.btn-primary:hover
+Que hace: Hace que cuando le pases el cursor por encima al boton principal, su color cambie a un tono azul mas oscuro.
+
+.footer-inner
+Que hace: Limita el ancho maximo del contenido del pie de pagina a 1200px y lo centra automaticamente.
+
+.copyright
+Que hace: Ajusta el tamano de la letra del texto de derechos de autor y le anade un pequeno margen inferior.
+
+.footer-info
+Que hace: Ajusta el tamano de la letra de la informacion adicional del pie de pagina y reduce un poco su opacidad.
+
+Media Query (@media (max-width: 600px))
+Que hace: Es una regla de diseno responsivo que se activa automaticamente en pantallas de telefonos moviles (de 600 pixeles de ancho o menos), reestructurando la cabecera, los textos, el menu, las imagenes, el formulario y los botones para que se adapten verticalmente y ocupen todo el ancho disponible.
