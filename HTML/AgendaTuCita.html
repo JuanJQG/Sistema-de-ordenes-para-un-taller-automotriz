@@ -13,17 +13,19 @@
       <nav class="navbar">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="servicios_de_mantenimiento.html">Servicios de Mantenimiento/a></li>
+          <li><a href="servicios_de_mantenimiento.html">Servicios de Mantenimiento</a></li>
           <li><a href="vehiculos.html">Vehículos</a></li>
           <li><a href="AgendaTuCita.html" class="active">Agenda tu cita</a></li>
           <li><a href="historial.html">Historial</a></li>
         </ul>
       </nav>
     </header>
+   
     <div class="form-container">
       <h2>Agendar Orden de Servicio - PitStop Control</h2>
 
       <form action="#" method="POST">
+
         <!-- Nombre -->
         <div class="form-group">
           <label for="nombre">Nombre *</label>
@@ -80,22 +82,31 @@
               Seleccione el tipo de vehículo
             </option>
             <option value="carro">Carro / Automóvil</option>
-            <option value="camioneta">Camioneta / SUV</option>
+            <option value="camioneta">Camioneta</option>
             <option value="trailer">Tráiler / Vehículo Pesado</option>
             <option value="motocicleta">Motocicleta</option>
           </select>
         </div>
 
+        <!-- Placa / Matrícula del Vehículo (NUEVO CAMPO) -->
+        <div class="form-group">
+            <label for="placa-vehiculo">Placa / Matrícula *</label>
+            <input type="text" id="placa-vehiculo" name="placa_vehiculo" placeholder="Ej. ABC-123" required style="text-transform: uppercase;">
+        </div>
+
         <!-- Marca del Vehículo -->
         <div class="form-group">
-          <label for="marca-vehiculo">Marca del Vehículo *</label>
-          <input
-            type="text"
-            id="marca-vehiculo"
-            name="marca_vehiculo"
-            placeholder="Ej. Toyota, Hyundai, Nissan..."
-            required
-          />
+          <label for="marca-vehiculo">Maca del vehiculo *</label>
+          <select id="marca-vehiculo" name="marca_vehiculo" required>
+            <option value="" disabled selected>
+              Seleccione la marca de vehículo
+            </option>
+            <option value="Toyota">Toyota</option>
+            <option value="Kia">Kia</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Chevrolet">Chevrolet</option>
+            <option value="Nissan">Nissan</option>
+          </select>
         </div>
 
         <!-- Repuesto o Sistema de Interés -->
@@ -155,17 +166,16 @@
 
         <!-- Cuadro de texto para el problema -->
         <div class="form-group">
-          <label for="problema">Descripción del Problema del Vehículo *</label>
-          <textarea
-            id="problema"
-            name="problema"
-            rows="4"
-            placeholder="Describa detalladamente los ruidos, fallas o el mantenimiento que necesita..."
-            required
-          ></textarea>
+            <label for="problema">Descripción del Problema del Vehículo *</label>
+            <textarea id="problema" name="problema" rows="4" placeholder="Describa detalladamente los ruidos, fallas o el mantenimiento que necesita..." required></textarea>
         </div>
 
-          <p class="alerta-texto">⚠️ Advertencia: Por favor, verifique que toda la información...</p>
+        <!-- Advertencia en letras rojas -->
+        <div class="form-group">
+            <p class="advertencia">
+                ⚠️ Advertencia: Por favor, verifique que toda la información ingresada sea correcta antes de enviar el formulario para evitar retrasos en su atención.
+            </p>  
+        </div>
           
         <!-- Botón de Enviar -->
         <button type="submit" class="btn-enviar">
