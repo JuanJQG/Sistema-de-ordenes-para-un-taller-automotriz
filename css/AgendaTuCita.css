@@ -167,3 +167,9 @@ body {
   padding: 24px;
   margin-top: auto;
 }
+
+.alerta-texto {
+  color: red;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
