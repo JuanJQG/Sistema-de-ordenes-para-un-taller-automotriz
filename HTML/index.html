@@ -7,172 +7,192 @@
     <link rel="stylesheet" href="/css/index.css" />
   </head>
   <body>
-    <!-- Encabezado y Navegación -->
     <header class="header">
-      <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
-      <nav class="navbar">
-        <ul>
-          <li><a href="index.html" class="active">Inicio</a></li>
-          <li><a href="clientes.html">Clientes</a></li>
-          <li><a href="vehiculos.html">Vehículos</a></li>
-          <li><a href="ordenes.html">Órdenes</a></li>
-          <li><a href="historial.html">Historial</a></li>
+      <div class="header-inner">
+        <h1 class="site-title">PitStop Control</h1>
+        <p class="site-tagline">Sistema de Órdenes Automotrices</p>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Inicio</a></li>
+          <li>
+            <a href="servicios_de_mantenimiento.html" class="nav-link"
+              >Servicios de Mantenimiento</a
+            >
+          </li>
+          <li><a href="vehiculos.html" class="nav-link">Vehículos</a></li>
+          <li><a href="ordenes.html" class="nav-link">Órdenes</a></li>
+          <li><a href="historial.html" class="nav-link">Historial</a></li>
         </ul>
       </nav>
     </header>
-
-    <!-- Contenido Principal de Inicio -->
-    <main class="container">
-      <!-- Sección Banner / Presentación con Imagen -->
-      <section class="hero-section">
-        <div class="hero-text">
-          <h2>Sobre Nosotros</h2>
-          <p>
-            En <strong>PitStop Control</strong> somos un taller automotriz
-            especializado en la revisión, mantenimiento y reparación integral de
-            vehículos. Desde nuestros inicios, nos hemos enfocado en brindar un
-            servicio honesto, ágil y con tecnología de diagnóstico avanzado para
-            garantizar la seguridad y óptimo rendimiento de tu automóvil en todo
-            momento.
-          </p>
-        </div>
-        <div class="hero-image">
-          <!-- Puedes cambiar la URL de la imagen por una local tuya, ej: "img/taller.jpg" -->
-          <img
-            src="/img/taller/1.webp"
-            alt="Taller Automotriz PitStop Control"
-          />
+    <main class="main">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h2>Sobre Nosotros</h2>
+            <p>
+              En <strong>PitStop Control</strong> somos un taller automotriz
+              especializado en la revisión, mantenimiento y reparación integral
+              de vehículos. Desde nuestros inicios, nos hemos enfocado en
+              brindar un servicio honesto, ágil y con tecnología de diagnóstico
+              avanzado para garantizar la seguridad y óptimo rendimiento de tu
+              automóvil.
+            </p>
+          </div>
+          <div class="hero-image">
+            <img
+              src="/img/index/1.webp"
+              alt="Taller Automotriz PitStop Control"
+            />
+          </div>
         </div>
       </section>
-
-      <!-- Sección Experiencia -->
-      <section class="info-card highlight">
-        <h3>+15 Años de Experiencia en el Rubro Automotriz</h3>
+      <section class="card highlight-card">
+        <h3>+15 Años de Experiencia</h3>
         <p>
           Contamos con más de 15 años de trayectoria sólida, adaptándonos a las
-          nuevas tecnologías del mercado para atender tanto a clientes
-          particulares como a flotas comerciales con máxima eficiencia y
-          garantía.
+          nuevas tecnologías para atender a clientes particulares y flotas
+          comerciales con máxima eficiencia y garantía.
         </p>
       </section>
-
-      <!-- Sección Lo Que Hacemos -->
-      <section class="info-card">
+      <section class="card services-section">
         <h2>Lo Que Hacemos</h2>
         <div class="services-grid">
-          <div class="service-item">
+          <article class="service-card">
             <h3>Mantenimiento Preventivo</h3>
             <p>
               Cambio de aceite, sustitución de filtros, afinamiento electrónico
               y revisión de puntos de seguridad.
             </p>
-          </div>
-          <div class="service-item">
+          </article>
+          <article class="service-card">
             <h3>Diagnóstico Computarizado</h3>
             <p>
               Escaneo completo del sistema electrónico del vehículo para
               detectar fallas con precisión.
             </p>
-          </div>
-          <div class="service-item">
+          </article>
+          <article class="service-card">
             <h3>Mecánica General</h3>
             <p>
               Reparación de sistemas de frenos, suspensión, dirección,
-              transmisión y reparación de motores.
+              transmisión y motores.
             </p>
-          </div>
+          </article>
         </div>
       </section>
-
-      <!-- Nueva Sección: Galería / Nuestro Espacio de Trabajo -->
-      <section class="info-card">
+      <section class="card gallery-section">
         <h2>Nuestro Taller en Acción</h2>
         <p class="section-desc">
-          Contamos con infraestructura moderna y herramientas de última
-          generación para cuidar de tu vehículo.
+          Infraestructura moderna y herramientas de última generación.
         </p>
         <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="/img/taller/2.avif" alt="Área de diagnóstico" />
-            <p>Área de Diagnóstico Electrónico</p>
-          </div>
-          <div class="gallery-item">
-            <img src="/img/taller/3.avif" alt="Mecánica de motores" />
-            <p>Reparación y Mantenimiento de Motor</p>
-          </div>
-          <div class="gallery-item">
-            <img src="/img/taller/4.avif" alt="Revisión de frenos" />
-            <p>Banco de Frenos y Suspensión</p>
-          </div>
+          <figure class="gallery-item">
+            <img
+              src="/img/index/2.avif"
+              alt="Área de diagnóstico electrónico"
+            />
+            <figcaption>Área de Diagnóstico Electrónico</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="/img/index/3.avif" alt="Mecánica de motores" />
+            <figcaption>Reparación y Mantenimiento de Motor</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="/img/index/4.avif" alt="Revisión de frenos" />
+            <figcaption>Banco de Frenos y Suspensión</figcaption>
+          </figure>
         </div>
       </section>
-
-      <!-- Nueva Sección: ¿Por qué elegirnos? -->
-      <section class="info-card">
+      <section class="card benefits-section">
         <h2>¿Por qué Elegir PitStop Control?</h2>
         <ul class="benefits-list">
           <li>
-            ✔ **Garantía por escrito** en todos nuestros servicios de reparación
-            y mantenimiento.
+            <span class="check">✔</span> Garantía por escrito en todos nuestros
+            servicios.
           </li>
           <li>
-            ✔ **Presupuestos transparentes** y sin sorpresas ocultas antes de
-            iniciar cualquier trabajo.
+            <span class="check">✔</span> Presupuestos transparentes y sin
+            sorpresas ocultas.
           </li>
           <li>
-            ✔ **Técnicos certificados** en constante actualización con las
-            marcas líderes del mercado.
+            <span class="check">✔</span> Técnicos certificados en constante
+            actualización.
           </li>
           <li>
-            ✔ **Rapidez y puntualidad** en la entrega de cada unidad vehicular.
+            <span class="check">✔</span> Rapidez y puntualidad en la entrega de
+            cada unidad.
           </li>
         </ul>
       </section>
-      <section class="info-card" id="formulario-index">
-        <form action="#" method="post">
-          <fieldset>
-            <legend>Informacion</legend>
-            <p>
-              Pide informacion para poder ver si tenemos las piezas o si tenemos
-              horario para revisarlo
-            </p>
-            <label for="nombre">Nombre:</label>
-            <input
-              type="text"
-              name="nombre"
-              id="nombre"
-              placeholder="Ingrese su Nombre:"
-            />
-            <label for="apellido">Apellido:</label>
-            <input
-              type="text"
-              name="apellido"
-              id="apellido"
-              placeholder="Ingrese su Apellido"
-            />
-            <label for="celular">Celular:</label>
-            <input
-              type="number"
-              name="celular"
-              id="celular"
-              placeholder="Ingrese su Numero:"
-            />
-            <label for="identificacion">Identificacion</label>
-            <input
-              type="number"
-              name="identificacion"
-              id="identificacion"
-              placeholder="Ingrese su numero de identidad"
-            />
-            <label for="correo">Correo:</label>
+      <section class="card contact-section" id="contacto">
+        <h2>Solicitar Información</h2>
+        <p class="section-desc">
+          Consulta disponibilidad de piezas u horarios de revisión.
+        </p>
+
+        <form class="contact-form" action="#" method="post" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Tu nombre"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="apellido">Apellido *</label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                placeholder="Tu apellido"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="celular">Celular *</label>
+              <input
+                type="tel"
+                id="celular"
+                name="celular"
+                placeholder="999 123 456"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="identificacion">DNI / Identificación *</label>
+              <input
+                type="text"
+                id="identificacion"
+                name="identificacion"
+                placeholder="12345678"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo electrónico *</label>
             <input
               type="email"
-              name="correo"
               id="correo"
-              placeholder="Ingrese su correo electrónico"
+              name="correo"
+              placeholder="tu@email.com"
+              required
             />
-            <label for="distrito"></label>
-            <select name="distrito" id="distrito">
+          </div>
+
+          <div class="form-group">
+            <label for="distrito">Distrito *</label>
+            <select id="distrito" name="distrito" required>
               <option value="" disabled selected>Seleccione su distrito</option>
               <option value="ancon">Ancón</option>
               <option value="ate">Ate</option>
@@ -218,23 +238,22 @@
               <option value="villa-el-salvador">Villa El Salvador</option>
               <option value="vmt">Villa María del Triunfo</option>
             </select>
+          </div>
 
-            <button type="submit">Enviar</button>
-          </fieldset>
+          <button type="submit" class="btn btn-primary">
+            Enviar solicitud
+          </button>
         </form>
       </section>
     </main>
-
-    <!-- Pie de Página -->
     <footer class="footer">
-      <div class="footer-content">
-        <p>
+      <div class="footer-inner">
+        <p class="copyright">
           &copy; 2026 PitStop Control - Taller Automotriz. Todos los derechos
           reservados.
         </p>
-        <p>
-          Horario: Lunes a Sábado de 8:00 AM a 6:00 PM | Contacto:
-          soporte@pitstopcontrol.com
+        <p class="footer-info">
+          Lunes a Sábado 8:00 AM – 6:00 PM | soporte@pitstopcontrol.com
         </p>
       </div>
     </footer>

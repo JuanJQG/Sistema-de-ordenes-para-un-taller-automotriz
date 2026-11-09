@@ -7,52 +7,148 @@
 }
 
 body {
-  font-family: Arial, sans-serif; /* Tipo de letra */
-  background-color: #f4f4f4; /* Color de fondo gris claro */
-  color: #333333; /* Color de texto gris oscuro */
-  font-size: 16px; /* Tamaño base fijo (fácil de entender) */
-  line-height: 1.5; /* Espacio entre líneas (1.5x el tamaño de letra) */
+  font-family: Arial, sans-serif;
+  /* Tipo de letra */
+  background-color: #f4f4f4;
+  /* Color de fondo gris claro */
+  color: #333333;
+  /* Color de texto gris oscuro */
+  font-size: 16px;
+  /* Tamaño base fijo (fácil de entender) */
+  line-height: 1.5;
+  /* Espacio entre líneas (1.5x el tamaño de letra) */
 }
 
 /* 2. ENCABEZADO (HEADER) Y NAVEGACIÓN */
 .header {
-  background-color: #2c3e50; /* Azul oscuro */
-  color: white; /* Texto blanco */
-  padding: 20px; /* Espacio interno alrededor del contenido */
-  text-align: center; /* Centra el texto horizontalmente */
+  background-color: #2c3e50;
+  /* Azul oscuro */
+  color: white;
+  /* Texto blanco */
+  padding: 20px;
+  /* Espacio interno alrededor del contenido */
+  text-align: center;
+  /* Centra el texto horizontalmente */
 }
 
 .header h1 {
-  font-size: 28px; /* Tamaño fijo para el título principal */
-  margin-bottom: 15px; /* Espacio debajo del título */
+  font-size: 28px;
+  /* Tamaño fijo para el título principal */
+  margin-bottom: 15px;
+  /* Espacio debajo del título */
 }
 
 /* Barra de navegación */
 .navbar ul {
-  list-style: none; /* Quita los puntitos de la lista */
-  display: flex; /* Flexbox: pone los items en fila */
-  justify-content: center; /* Centra los items horizontalmente */
-  gap: 10px; /* Espacio entre cada botón */
-  flex-wrap: wrap; /* Si no caben, bajan a la siguiente línea */
-  background-color: #34495e; /* Fondo un poco más claro que el header */
+  list-style: none;
+  /* Quita los puntitos de la lista */
+  display: flex;
+  /* Flexbox: pone los items en fila */
+  justify-content: center;
+  /* Centra los items horizontalmente */
+  gap: 10px;
+  /* Espacio entre cada botón */
+  flex-wrap: wrap;
+  /* Si no caben, bajan a la siguiente línea */
+  background-color: #34495e;
+  /* Fondo un poco más claro que el header */
   padding: 15px;
 }
 
 .navbar a {
   color: white;
-  text-decoration: none; /* Quita el subrayado del enlace */
-  padding: 8px 16px; /* Espacio interno: arriba/abajo 8px, izq/der 16px */
-  background-color: #3498db; /* Azul bonito para los botones */
-  border-radius: 4px; /* Esquinas redondeadas */
+  text-decoration: none;
+  /* Quita el subrayado del enlace */
+  padding: 8px 16px;
+  /* Espacio interno: arriba/abajo 8px, izq/der 16px */
+  background-color: #3498db;
+  /* Azul bonito para los botones */
+  border-radius: 4px;
+  /* Esquinas redondeadas */
   font-size: 14px;
 }
 
 /* Efecto al pasar el ratón por encima */
 .navbar a:hover {
-  background-color: #2980b9; /* Azul más oscuro al hover */
+  background-color: #2980b9;
+  /* Azul más oscuro al hover */
 }
 
 /* Enlace activo (página actual) */
 .navbar a.active {
-  background-color: #1abc9c; /* Verde menta para la página actual */
+  background-color: #1abc9c;
+  /* Verde menta para la página actual */
+}
+
+/* SECCION DE SERVICIOS */
+
+.seccion {
+  text-align: center;
+  padding: 30px;
+  background-color: #202020;
+  color: white;
+}
+
+.seccion h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.seccion p {
+  margin: 10px;
+}
+
+/* TARJETAS DE MANTENIMIENTO */
+
+.servicios {
+  background-color: #202020;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+.tarjeta {
+  background-color: #111111;
+  color: white;
+  width: 300px;
+  padding: 20px;
+  margin: 0;
+  border: 2px solid #444444;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.tarjeta h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.tarjeta p {
+  color: #cccccc;
+}
+
+/* IMAGEN DE SERVICIOS */
+
+.tarjeta img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+
+/* NUMEROS DE SERVICIOS */
+
+.tarjeta .numero {
+  color: #bb3657;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
 }

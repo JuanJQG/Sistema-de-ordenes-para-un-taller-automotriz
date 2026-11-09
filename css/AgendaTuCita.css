@@ -80,23 +80,82 @@ body {
   color: #333;
 }
 
-.imagen-contenedor {
-  flex-shrink: 0;
-  width: 300px;
-  height: 200px;
-  overflow: hidden;
-  border-radius: 6px;
+/* Estilos generales del cuerpo y contenedor */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 20px;
 }
 
-.imagen-contenedor img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.form-container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+/* Agrupación de cada campo */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Etiquetas (Labels) */
+.form-group label {
   display: block;
-}
-
-.aviso{
-  color: red;
+  margin-bottom: 8px;
   font-weight: bold;
+  color: #334155;
 }
 
+/* Campos de entrada, selects y áreas de texto */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+  background-color: #f8fafc;
+  transition: border-color 0.2s;
+}
+
+/* Efecto al hacer foco (clic) en los inputs */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0d9488; /* Tono verde/azulado similar al botón activo de tu menú */
+  background-color: #ffffff;
+}
+
+/* Estilo del botón de enviar */
+.btn-enviar {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background-color: #0d9488; /* Color verde corporativo */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-enviar:hover {
+  background-color: #0f766e; /* Un tono un poco más oscuro al pasar el mouse */
+}
