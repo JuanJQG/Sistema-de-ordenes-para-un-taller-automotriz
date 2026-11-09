@@ -20,112 +20,167 @@
         </ul>
       </nav>
     </header>
-<div class="form-container">
-    <h2>Agendar Orden de Servicio - PitStop Control</h2>
-    
-    <form action="#" method="POST">
+    <div class="form-container">
+      <h2>Agendar Orden de Servicio - PitStop Control</h2>
+
+      <form action="#" method="POST">
         <!-- Nombre -->
         <div class="form-group">
-            <label for="nombre">Nombre *</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required>
+          <label for="nombre">Nombre *</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ingresa tu nombre"
+            required
+          />
         </div>
 
         <!-- Apellido -->
         <div class="form-group">
-            <label for="apellido">Apellido *</label>
-            <input type="text" id="apellido" name="apellido" placeholder="Ingresa tu apellido" required>
+          <label for="apellido">Apellido *</label>
+          <input
+            type="text"
+            id="apellido"
+            name="apellido"
+            placeholder="Ingresa tu apellido"
+            required
+          />
         </div>
 
         <!-- Documento de Identidad -->
         <div class="form-group">
-            <label for="documento">Documento de Identidad *</label>
-            <input type="text" id="documento" name="documento" placeholder="DNI o Carnet de Extranjería" required>
+          <label for="documento">Documento de Identidad *</label>
+          <input
+            type="text"
+            id="documento"
+            name="documento"
+            placeholder="DNI o Carnet de Extranjería"
+            required
+          />
         </div>
 
         <!-- Correo Electrónico -->
         <div class="form-group">
-            <label for="correo">Correo Electrónico *</label>
-            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+          <label for="correo">Correo Electrónico *</label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="ejemplo@correo.com"
+            required
+          />
         </div>
 
         <!-- Tipo de Vehículo -->
         <div class="form-group">
-            <label for="tipo-vehiculo">Tipo de Vehículo *</label>
-            <select id="tipo-vehiculo" name="tipo_vehiculo" required>
-                <option value="" disabled selected>Seleccione el tipo de vehículo</option>
-                <option value="carro">Carro / Automóvil</option>
-                <option value="camioneta">Camioneta / SUV</option>
-                <option value="trailer">Tráiler / Vehículo Pesado</option>
-                <option value="motocicleta">Motocicleta</option>
-            </select>
+          <label for="tipo-vehiculo">Tipo de Vehículo *</label>
+          <select id="tipo-vehiculo" name="tipo_vehiculo" required>
+            <option value="" disabled selected>
+              Seleccione el tipo de vehículo
+            </option>
+            <option value="carro">Carro / Automóvil</option>
+            <option value="camioneta">Camioneta / SUV</option>
+            <option value="trailer">Tráiler / Vehículo Pesado</option>
+            <option value="motocicleta">Motocicleta</option>
+          </select>
         </div>
 
         <!-- Marca del Vehículo -->
         <div class="form-group">
-            <label for="marca-vehiculo">Marca del Vehículo *</label>
-            <input type="text" id="marca-vehiculo" name="marca_vehiculo" placeholder="Ej. Toyota, Hyundai, Nissan..." required>
+          <label for="marca-vehiculo">Marca del Vehículo *</label>
+          <input
+            type="text"
+            id="marca-vehiculo"
+            name="marca_vehiculo"
+            placeholder="Ej. Toyota, Hyundai, Nissan..."
+            required
+          />
         </div>
 
         <!-- Repuesto o Sistema de Interés -->
         <div class="form-group">
-            <label for="repuesto">Pieza o Sistema de Repuesto Relacionado</label>
-            <select id="repuesto" name="repuesto">
-                <option value="" disabled selected>Seleccione la pieza o repuesto principal</option>
-                <!-- Sistema de Motor -->
-                <optgroup label="Motor y Componentes">
-                    <option value="filtro-aceite">Filtro de aceite</option>
-                    <option value="bujias">Bujías de encendido</option>
-                    <option value="correa-distribucion">Correa / Faja de distribución</option>
-                    <option value="junta-culata">Junta de culata</option>
-                </optgroup>
-                <!-- Sistema de Frenos -->
-                <optgroup label="Frenos y Suspensión">
-                    <option value="pastillas-freno">Pastillas de freno</option>
-                    <option value="discos-freno">Discos de freno</option>
-                    <option value="amortiguadores">Amortiguadores</option>
-                    <option value="suspension-general">Componentes de suspensión</option>
-                </optgroup>
-                <!-- Transmisión y Dirección -->
-                <optgroup label="Transmisión y Dirección">
-                    <option value="embrague">Kit de embrague</option>
-                    <option value="caja-cambios">Caja de cambios</option>
-                    <option value="liquido-direccion">Líquido y terminales de dirección</option>
-                </optgroup>
-                <!-- Sistema Eléctrico -->
-                <optgroup label="Sistema Eléctrico">
-                    <option value="bateria">Batería</option>
-                    <option value="alternador">Alternador</option>
-                    <option value="motor-arranque">Motor de arranque</option>
-                    <option value="luces-focos">Focos y sistema de luces</option>
-                </optgroup>
-                <option value="otro">Otro repuesto / No estoy seguro</option>
-            </select>
+          <label for="repuesto">Pieza o Sistema de Repuesto Relacionado</label>
+          <select id="repuesto" name="repuesto">
+            <option value="" disabled selected>
+              Seleccione la pieza o repuesto principal
+            </option>
+            <!-- Sistema de Motor -->
+            <optgroup label="Motor y Componentes">
+              <option value="filtro-aceite">Filtro de aceite</option>
+              <option value="bujias">Bujías de encendido</option>
+              <option value="correa-distribucion">
+                Correa / Faja de distribución
+              </option>
+              <option value="junta-culata">Junta de culata</option>
+            </optgroup>
+            <!-- Sistema de Frenos -->
+            <optgroup label="Frenos y Suspensión">
+              <option value="pastillas-freno">Pastillas de freno</option>
+              <option value="discos-freno">Discos de freno</option>
+              <option value="amortiguadores">Amortiguadores</option>
+              <option value="suspension-general">
+                Componentes de suspensión
+              </option>
+            </optgroup>
+            <!-- Transmisión y Dirección -->
+            <optgroup label="Transmisión y Dirección">
+              <option value="embrague">Kit de embrague</option>
+              <option value="caja-cambios">Caja de cambios</option>
+              <option value="liquido-direccion">
+                Líquido y terminales de dirección
+              </option>
+            </optgroup>
+            <!-- Sistema Eléctrico -->
+            <optgroup label="Sistema Eléctrico">
+              <option value="bateria">Batería</option>
+              <option value="alternador">Alternador</option>
+              <option value="motor-arranque">Motor de arranque</option>
+              <option value="luces-focos">Focos y sistema de luces</option>
+            </optgroup>
+            <option value="otro">Otro repuesto / No estoy seguro</option>
+          </select>
         </div>
 
         <!-- Agendar Cita (Día y Hora) -->
         <div class="form-group">
-            <label for="fecha-cita">Agendar tu Cita (Día y Hora) *</label>
-            <input type="datetime-local" id="fecha-cita" name="fecha_cita" required>
+          <label for="fecha-cita">Agendar tu Cita (Día y Hora) *</label>
+          <input
+            type="datetime-local"
+            id="fecha-cita"
+            name="fecha_cita"
+            required
+          />
         </div>
 
         <!-- Cuadro de texto para el problema -->
         <div class="form-group">
-            <label for="problema">Descripción del Problema del Vehículo *</label>
-            <textarea id="problema" name="problema" rows="4" placeholder="Describa detalladamente los ruidos, fallas o el mantenimiento que necesita..." required></textarea>
+          <label for="problema">Descripción del Problema del Vehículo *</label>
+          <textarea
+            id="problema"
+            name="problema"
+            rows="4"
+            placeholder="Describa detalladamente los ruidos, fallas o el mantenimiento que necesita..."
+            required
+          ></textarea>
         </div>
 
         <!-- Advertencia en letras rojas -->
         <div class="form-group">
-            <p style="color: red; font-weight: bold; font-size: 0.9rem;">
-                ⚠️ Advertencia: Por favor, verifique que toda la información ingresada sea correcta antes de enviar el formulario para evitar retrasos en su atención.
-            </p>
+          <p style="color: red; font-weight: bold; font-size: 0.9rem">
+            ⚠️ Advertencia: Por favor, verifique que toda la información
+            ingresada sea correcta antes de enviar el formulario para evitar
+            retrasos en su atención.
+          </p>
         </div>
 
         <!-- Botón de Enviar -->
-        <button type="submit" class="btn-enviar">Enviar Orden de Servicio</button>
-    </form>
-</div>
-<footer class="footer">
+        <button type="submit" class="btn-enviar">
+          Enviar Orden de Servicio
+        </button>
+      </form>
+    </div>
+    <footer class="footer">
       <div class="footer-inner">
         <p class="copyright">
           &copy; 2026 PitStop Control - Taller Automotriz. Todos los derechos
