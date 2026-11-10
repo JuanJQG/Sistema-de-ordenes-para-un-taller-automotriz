@@ -53,7 +53,7 @@ body {
 :root {
   --primary: #2c3e50;
   --bg-main: #f4f6f9;
-  --text: #333;
+  --text: #f5f4f4;
   --gray: #7f8c8d;
 }
 
@@ -164,6 +164,7 @@ h1 {
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
+  color: #fff;
 }
 
 .btn-detail:hover { background: #f2f2f2; }
@@ -174,6 +175,7 @@ footer {
   padding: 25px;
   margin-top: 40px;
   font-size: 14px;
+  color: #fff;
 }
 
 .footer p {
