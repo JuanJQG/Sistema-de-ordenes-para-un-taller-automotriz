@@ -3,179 +3,209 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Historial</title>
+    <title>Marcas que Atendemos</title>
     <link rel="stylesheet" href="/css/vehiculos.css" />
   </head>
   <body>
-    <header class="header">
-      <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
-      <nav class="navbar">
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
+<header class="header">
+      <div class="header-inner">
+        <h1 class="site-title">Marcas que Atendemos</h1>
+        <p class="site-tagline">Marcas y mantenimientos</p>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Inicio</a></li>
           <li>
-            <a href="servicios_de_mantenimiento.html"
+            <a href="servicios_de_mantenimiento.html" class="nav-link"
               >Servicios de Mantenimiento</a
             >
           </li>
-          <li><a href="vehiculos.html" class="active">Vehículos</a></li>
-          <li><a href="AgendaTuCita.html">Agenda tu Cita</a></li>
-          <li><a href="historial.html">Historial</a></li>
+          <li><a href="vehiculos.html" class="nav-link">Vehículos</a></li>
+          <li>
+            <a href="AgendaTuCita.html" class="nav-link">Agenda tu Cita</a>
+          </li>
+          <li><a href="historial.html" class="nav-link">Historial</a></li>
         </ul>
       </nav>
     </header>
-    <main>
-      <h2>Las marcas de vehículos que Atendemos</h2>
-      <p>
-        <strong>Nosotros estamos trabajando con las siguientes marcas:</strong>
-      </p>
-      <p class="sub-descripcion">
-        Contamos con diagnóstico computarizado y repuestos garantizados para
-        cada marca.
-      </p>
-      <ul class="vehiculos">
-        <li>
-          <h3>Toyota</h3>
-          <ul>
-            <li>
-              <img src="/img/vehiculos/TOYOTA.jpg" alt="Toyota" />
-            </li>
-          </ul>
-        </li>
-        <li>
-          <h3>Kia</h3>
-          <ul>
-            <li>
-              <img src="/img/vehiculos/Kia.jpg" alt="Kia" />
-            </li>
-          </ul>
-        </li>
-        <li>
-          <h3>Hyundai</h3>
-          <ul>
-            <li>
-              <img src="/img/vehiculos/Hyundai.png" alt="Hyundai" />
-            </li>
-          </ul>
-        </li>
-        <li>
-          <h3>Chevrolet</h3>
-          <ul>
-            <li>
-              <img src="/img/vehiculos/Chevrolet.jpg" alt="Chevrolet" />
-            </li>
-          </ul>
-        </li>
-        <li>
-          <h3>Nissan</h3>
-          <ul>
-            <li>
-              <img src="/img/vehiculos/Nissan.jpg" alt="Nissan" />
-            </li>
-          </ul>
-        </li>
-      </ul>
 
-      <section class="seccion-mantenimiento">
-        <h3>Mantenimiento que realizamos a los autos</h3>
-        <p class="sub-descripcion">
-          Contamos con un equipo de mecánicos altamente capacitados y
-          herramientas de última generación para garantizar que su vehículo
-          reciba el mejor cuidado posible.
-        </p>
 
-        <!-- Lista de los 4 pasos / categorías de servicios -->
-        <ol class="lista-pasos">
-          <li>
-            <h4>Mantenimiento Preventivo (Kilometraje / Rutina)</h4>
-            <ul>
-              <li>
-                <strong>Cambio de aceite y filtros:</strong> Sustitución de
-                aceite de motor (sintético o semisintético), filtro de aceite,
-                filtro de aire y de aire acondicionado (cabina).
-              </li>
-              <li>
-                <strong
-                  >Mantenimiento por kilometraje (10k, 20k, 50k km):</strong
-                >
-                Revisión general según el manual de fábrica de cada marca.
-              </li>
-              <li>
-                <strong>Afinamiento Electrónico:</strong> Limpieza de inyectores
-                por ultrasonido, cambio de bujías (platino o Iridio) y escaneo
-                computarizado.
-              </li>
-              <li>
-                <strong>Revisión y cambio de fluidos:</strong> Líquido de
-                frenos, refrigerante de radiador, líquido de dirección
-                hidráulica y aceite de transmisión (mecánica/automática).
-              </li>
-            </ul>
-          </li>
+    <section class="multibrand-section">
+        
+        <div class="header-image-container">
+            <img src="/img/vehiculos/Logo41.jpeg" alt="Taller mecánico PitStop Control" class="workshop-banner">
+        </div>
 
-          <li>
-            <h4>Frenos y Suspensión</h4>
-            <ul>
-              <li>
-                <strong>Mantenimiento de sistema de frenos:</strong>
-                Rectificación de discos, cambio de pastillas de freno, revisión
-                de zapatas y purgado del sistema.
-              </li>
-              <li>
-                <strong>Reparación y ajuste de suspensión:</strong> Cambio de
-                amortiguadores, muelles, mesas/parres, bujes y terminales de
-                dirección.
-              </li>
-              <li>
-                <strong>Alineación y balanceo computarizado:</strong> Geometría
-                de dirección y balanceo de neumáticos para evitar el desgaste
-                irregular.
-              </li>
-            </ul>
-          </li>
+        <div class="content-container">
+            <div class="section-title">
+                <h2>AUTOS Y CAMIONETAS MULTIMARCA</h2>
+                <p>Especialistas en mantenimiento y reparación para las principales marcas del mercado</p>
+            </div>
 
-          <li>
-            <h4>Motor y Transmisión (Mantenimiento Correctivo)</h4>
-            <ul>
-              <li>
-                <strong>Diagnóstico computarizado avanzado:</strong> Lectura y
-                borrado de códigos de falla (DTC) con escáner original o
-                multimarca.
-              </li>
-              <li>
-                <strong>Reparación de motor:</strong> Ajuste completo de motor,
-                cambio de faja/cadena de distribución, empaques y retenes.
-              </li>
-              <li>
-                <strong>Servicio de transmisión:</strong> Mantenimiento de cajas
-                automáticas (CVT / convencionales) y mecánicas, cambio de
-                embrague (kit de embrague y volante).
-              </li>
-            </ul>
-          </li>
+            <!-- Grilla de marcas -->
+            <div class="brands-grid">
+                <div class="brand-card"><span class="check-icon">✓</span> Kia</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Hyundai</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Mazda</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Volkswagen</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Toyota</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Nissan</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Mitsubishi</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Mini</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Seat</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Suzuki</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Chevrolet</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Honda</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Ford</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Jeep</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Dodge</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Renault</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Peugeot</div>
+                <div class="brand-card"><span class="check-icon">✓</span> Citroën</div>
+            </div>
+        </div>
+    </section>
 
-          <li>
-            <h4>Sistema Eléctrico y Climatización</h4>
-            <ul>
-              <li>
-                <strong>Sistema de arranque y carga:</strong> Diagnóstico y
-                reparación de alternador, motor de arranque y comprobación de
-                batería.
-              </li>
-              <li>
-                <strong>Mantenimiento de aire acondicionado:</strong> Carga de
-                gas refrigerante (R134a / R1234yf), limpieza de ductos y cambio
-                de filtro de cabina.
-              </li>
-              <li>
-                <strong>Instalación de accesorios y electrónica:</strong>
-                Revisión de luces LED/HID, sensores de oxígeno, módulos ABS y
-                sistemas de seguridad (alarmas, cámaras de retroceso).
-              </li>
-            </ul>
-          </li>
-        </ol>
-      </section>
+</body>
+
+      <section class="maintenance-section">
+        <div class="maintenance-container">
+            
+            
+            <div class="maintenance-header">
+                <h2>Mantenimiento que realizamos a los autos</h2>
+                <p>Contamos con un equipo de mecánicos altamente capacitados y herramientas de última generación para garantizar que su vehículo reciba el mejor cuidado posible.</p>
+            </div>
+
+          
+            <div class="maintenance-content">
+                
+                
+                <div class="maintenance-category">
+                    <h3>1. Mantenimiento Preventivo (Kilometraje / Rutina)</h3>
+                    <ul>
+                        <li><strong>Cambio de aceite y filtros:</strong> Sustitución de aceite de motor (sintético o semisintético), filtro de aceite, filtro de aire y de aire acondicionado (cabina).</li>
+                        <li><strong>Mantenimiento por kilometraje (10k, 20k, 50k km):</strong> Revisión general según el manual de fábrica de cada marca.</li>
+                        <li><strong>Afinamiento Electrónico:</strong> Limpieza de inyectores por ultrasonido, cambio de bujías (platino o Iridio) y escaneo computarizado.</li>
+                        <li><strong>Revisión y cambio de fluidos:</strong> Líquido de frenos, refrigerante de radiador, líquido de dirección hidráulica y aceite de transmisión (mecánica/automática).</li>
+                    </ul>
+                </div>
+
+                
+                <div class="maintenance-category">
+                    <h3>2. Frenos y Suspensión</h3>
+                    <ul>
+                        <li><strong>Mantenimiento de sistema de frenos:</strong> Rectificación de discos, cambio de pastillas de freno, revisión de zapatas y purgado del sistema.</li>
+                        <li><strong>Reparación y ajuste de suspensión:</strong> Cambio de amortiguadores, muelles, mesas/parres, bujes y terminales de dirección.</li>
+                        <li><strong>Alineación y balanceo computarizado:</strong> Geometría de dirección y balanceo de neumáticos para evitar el desgaste irregular.</li>
+                    </ul>
+                </div>
+
+                
+                <div class="maintenance-category">
+                    <h3>3. Motor y Transmisión (Mantenimiento Correctivo)</h3>
+                    <ul>
+                        <li><strong>Diagnóstico computarizado avanzado:</strong> Lectura y borrado de códigos de falla (DTC) con escáner original o multimarca.</li>
+                        <li><strong>Reparación de motor:</strong> Ajuste completo de motor, cambio de faja/cadena de distribución, empaques y retenes.</li>
+                        <li><strong>Servicio de transmisión:</strong> Mantenimiento de cajas automáticas (CVT / convencionales) y mecánicas, cambio de embrague (kit de embrague y volante).</li>
+                    </ul>
+                </div>
+
+               
+                <div class="maintenance-category">
+                    <h3>4. Sistema Eléctrico y Climatización</h3>
+                    <ul>
+                        <li><strong>Sistema de arranque y carga:</strong> Diagnóstico y reparación de alternador, motor de arranque y comprobación de batería.</li>
+                        <li><strong>Mantenimiento de aire acondicionado:</strong> Carga de gas refrigerante (R134a / R1234yf), limpieza de ductos y cambio de filtro de cabina.</li>
+                        <li><strong>Instalación de accesorios y electrónica:</strong> Revisión de luces LED/HID, sensores de oxígeno, módulos ABS y sistemas de seguridad (alarmas, cámaras de retroceso).</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
     </main>
+    <header class="header-section">
+        <h1>¡ La experiencia PitStop Control en 6 pasos !</h1>
+        <h2>SI CHOCASTE O SE MALOGRO TU CARRO, NO TE PREOCUPES QUE PITSTOP CONTROL ES TU TALLER DE CONFIANZA !!!</h2>
+    </header>
+
+    <main class="experience-container">
+        <!-- Escudo central -->
+        <div class="center-shield">
+            <div class="shield-graphic">
+                <div class="shield-top"></div>
+                <div class="shield-left"></div>
+                <div class="shield-right"></div>
+            </div>
+        </div>
+
+      
+        <div class="step-card step-1">
+            <div class="step-badge">1</div>
+            <h3>INGRESO</h3>
+            <ul>
+                <li>* Recepción e inventario de su vehículo.</li>
+                <li>* Usted debe reportar a su aseguradora el ingreso de su vehículo en la sede respectiva.</li>
+            </ul>
+        </div>
+
+       
+        <div class="step-card step-2">
+            <div class="step-badge">2</div>
+            <h3>PRESUPUESTO</h3>
+            <ul>
+                <li>* Evaluaremos los daños de su vehículo y elaboraremos el presupuesto.</li>
+                <li>* Le enviaremos el presupuesto a su Compañía de Seguros.</li>
+            </ul>
+        </div>
+
+  
+        <div class="step-card step-3">
+            <div class="step-badge">3</div>
+            <h3>APROBACIÓN</h3>
+            <ul>
+                <li>* Su aseguradora revisará y aprobará el presupuesto. Le informaremos la aprobación de su siniestro y el deducible indicado por su aseguradora.</li>
+                <li>* Usted dará su conformidad para poder iniciar los trabajos.</li>
+            </ul>
+        </div>
+
+        <div class="step-card step-4">
+            <div class="step-badge">4</div>
+            <h3>REPUESTOS</h3>
+            <ul>
+                <li>* Solicitaremos los repuestos a los proveedores designados por su Compañía de Seguros.</li>
+                <li>* Le informaremos el tiempo de entrega de los repuestos solicitados.</li>
+            </ul>
+        </div>
+
+     
+        <div class="step-card step-5">
+            <div class="step-badge">5</div>
+            <h3>REPARACIÓN</h3>
+            <ul>
+                <li>* Recibidos los repuestos en el taller iniciaremos los trabajos programados.</li>
+                <li>* Le informaremos la fecha de entrega aproximada.</li>
+            </ul>
+        </div>
+
+ 
+        <div class="step-card step-6">
+            <div class="step-badge">6</div>
+            <h3>ENTREGA</h3>
+            <ul>
+                <li>* Le informaremos el monto exacto de su deducible.</li>
+                <li>* Revisaremos con usted la reparación realizada y el inventario final.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer-bar">
+        <div class="color-band black"></div>
+        <div class="color-band red"></div>
+        <div class="color-band yellow"></div>
+    </footer>
     <footer class="footer">
       <div class="footer-content">
         <p>
