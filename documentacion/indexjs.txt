@@ -1,0 +1,181 @@
+
+---
+
+ESTRUCTURA GENERAL
+------------------
+
+Evento DOMContentLoaded
+Que hace: Envuelve todo el código para que se ejecute solo cuando el HTML ha terminado de cargarse completamente. Esto evita errores al intentar manipular elementos que aún no existen en la página.
+
+console.log final
+Que hace: Muestra un mensaje en la consola del navegador ("PitStop Control - JS básico cargado") confirmando que el script se ha ejecutado sin errores. Útil para depuración básica.
+
+---
+
+FUNCIONALIDAD 1: AÑO ACTUAL EN FOOTER
+-------------------------------------
+
+Selección del elemento .copyright
+Que hace: Busca en el documento el elemento con clase "copyright" (el párrafo del pie de página que contiene el año) y lo guarda en una variable para poder modificarlo.
+
+Reemplazo del año
+Que hace: Toma el texto actual del copyright, busca un patrón de 4 dígitos (el año hardcodeado) y lo sustituye por el año real obtenido con new Date().getFullYear(). Así el copyright siempre muestra el año actual sin tocar el HTML cada enero.
+
+---
+
+FUNCIONALIDAD 2: SMOOTH SCROLL (DESPLAZAMIENTO SUAVE)
+-----------------------------------------------------
+
+Selección de enlaces internos
+Que hace: Busca todos los enlaces (<a>) cuyo href empiece por "#" (anclas hacia secciones de la misma página como #contacto, #servicios, etc.).
+
+Evento click en cada ancla
+Que hace: Cuando el usuario hace click en uno de esos enlaces, intercepta el comportamiento por defecto (salto brusco) y lo reemplaza por una animación suave.
+
+Prevención del salto brusco
+Que hace: e.preventDefault() cancela la navegación instantánea del navegador para tomar el control nosotros.
+
+Búsqueda del destino
+Que hace: Obtiene el id del href (ej. "#contacto") y busca el elemento correspondiente en la página con querySelector.
+
+Desplazamiento animado
+Que hace: Si el destino existe, usa scrollIntoView con behavior: 'smooth' y block: 'start' para que la página se deslice suavemente hasta esa sección, alineando su inicio con el borde superior de la ventana.
+
+---
+
+FUNCIONALIDAD 3: NAV ACTIVO SEGÚN SCROLL
+----------------------------------------
+
+Selección de secciones con id
+Que hace: Busca todas las etiquetas <section> que tengan un atributo id (hero, stats, servicios, galería, marcas, beneficios, horarios, contacto, cta-final).
+
+Selección de enlaces del nav con ancla
+Que hace: Busca los enlaces del menú (.nav-link) que apunten a anclas internas (href que empiece por #).
+
+Evento scroll en ventana
+Que hace: Escucha cada vez que el usuario hace scroll vertical y ejecuta la lógica para saber qué sección está visible.
+
+Cálculo de posición de scroll
+Que hace: Suma 100px a window.scrollY (posición actual del scroll) para crear un pequeño margen y que el cambio de activo ocurra un poco antes de llegar exactamente al borde.
+
+Recorrido de secciones
+Que hace: Para cada sección, verifica si la posición de scroll está entre el inicio de la sección (offsetTop) y su final (offsetTop + offsetHeight).
+
+Activación del enlace correspondiente
+Que hace: Cuando encuentra la sección visible, obtiene su id y recorre todos los enlaces del nav añadiendo la clase .active solo al que coincida (href === '#' + id) y quitándola de los demás con classList.toggle.
+
+---
+
+FUNCIONALIDAD 4: MENÚ HAMBURGUESA (MÓVIL)
+-----------------------------------------
+
+Selección del botón toggle y lista del nav
+Que hace: Busca el botón con clase .nav-toggle (el icono ☰) y la lista .nav-list que contiene los enlaces del menú.
+
+Evento click en el botón
+Que hace: Al pulsar el botón, alterna (toggle) la clase .nav-open en la lista del menú, mostrándola u ocultándola.
+
+Actualización de atributo ARIA
+Que hace: Cambia aria-expanded del botón a "true" si el menú está abierto o "false" si está cerrado, para que lectores de pantalla anuncien el estado correctamente.
+
+Cierre automático al click en enlace
+Que hace: Añade un evento click a cada enlace del menú para que, al pulsar uno, el menú se cierre (quita .nav-open) y el botón vuelva a aria-expanded="false". Mejora la UX en móvil.
+
+---
+
+FUNCIONALIDAD 5: MEJORA VISUAL FORMULARIO
+-----------------------------------------
+
+Selección del formulario
+Que hace: Busca el formulario ya sea por clase .formulario (nombre en español) o .contact-form (nombre en inglés), para compatibilidad con ambas versiones del HTML.
+
+Recorrido de campos
+Que hace: Encuentra todos los inputs, selects y textareas dentro del formulario.
+
+Evento blur (salida de foco)
+Que hace: Cuando el usuario sale de un campo (click fuera, tab, enter), se dispara este evento.
+
+Añadido de clase .touched
+Que hace: Marca el campo con la clase "touched". Esto permite en CSS mostrar mensajes de error o bordes rojos SOLO después de que el usuario haya interactuado con el campo, no al cargar la página. Ejemplo CSS: .campo.touched input:invalid { border-color: red; }
+
+---
+
+CONCEPTOS CLAVE USADOS (PARA ESTUDIAR)
+--------------------------------------
+
+document.addEventListener('DOMContentLoaded', ...)
+  Punto de entrada seguro: el DOM está listo.
+
+document.querySelector / querySelectorAll
+  Selección de elementos con selectores CSS (clases, ids, atributos).
+
+element.addEventListener('evento', function)
+  Escucha interacciones del usuario (click, scroll, blur, etc.).
+
+e.preventDefault()
+  Cancela la acción por defecto del navegador (enlace, submit, etc.).
+
+element.scrollIntoView({ behavior: 'smooth' })
+  Desplazamiento nativo suave sin librerías externas.
+
+element.classList.add / remove / toggle
+  Manipulación de clases CSS desde JS para cambiar estilos dinámicamente.
+
+element.setAttribute('aria-expanded', 'true/false')
+  Accesibilidad: informa a tecnologías de asistencia el estado de componentes interactivos.
+
+window.scrollY, element.offsetTop, element.offsetHeight
+  Medidas de posición y tamaño para cálculos de scroll.
+
+new Date().getFullYear()
+  Obtiene el año actual del sistema (4 dígitos).
+
+.replace(/regex/, nuevoValor)
+  Manipulación de texto con expresiones regulares básicas.
+
+forEach en NodeList
+  Itera sobre listas de elementos devueltas por querySelectorAll.
+
+Operador && y comprobación if (variable)
+  Patrón defensivo: verifica que el elemento existe antes de usarlo (evita errores "cannot read property of null").
+
+---
+
+REQUISITOS EN HTML Y CSS PARA QUE FUNCIONE TODO
+------------------------------------------------
+
+HTML - Botón hamburguesa (dentro de .nav, antes de .nav-list):
+  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+CSS - Estilos para menú móvil (en @media max-width: 768px):
+  .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+  @media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    .nav-list { display: none; flex-direction: column; width: 100%; }
+    .nav-list.nav-open { display: flex; }
+  }
+
+CSS - Estilos para validación visual "touched":
+  .campo.touched input:invalid,
+  .campo.touched select:invalid,
+  .campo.touched textarea:invalid {
+    border-color: #e74c3c;
+  }
+  .campo.touched input:valid,
+  .campo.touched select:valid,
+  .campo.touched textarea:valid {
+    border-color: #1abc9c;
+  }
+
+---
+
+BUENAS PRÁCTICAS APLICADAS
+--------------------------
+
+Código defensivo: siempre verifica if (elemento) antes de usarlo.
+Nombres de variables descriptivos en español (yearEl, navToggle, navList, etc.).
+Comentarios explicando QUÉ hace cada bloque, no CÓMO (el código ya muestra el cómo).
+Separación clara de funcionalidades con comentarios de sección.
+Uso de var/let/const básico (var por compatibilidad antigua, se puede modernizar a const/let).
+Sin dependencias externas: todo JavaScript nativo (Vanilla JS).
+Accesibilidad básica: aria-expanded, aria-label, focus management implícito.

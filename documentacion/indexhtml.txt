@@ -1,0 +1,232 @@
+DOCUMENTACIÓN DE CLASES HTML - INDEX.HTML
+==========================================
+
+Este documento explica cada clase y atributo usado en el HTML de la página de inicio,
+de forma didáctica y ordenada por secciones.
+
+---
+
+ESTRUCTURA GENERAL
+------------------
+
+<header class="header">          Cabecera principal de la página (fondo oscuro)
+<main class="main">              Contenedor principal del contenido (centrado, ancho max 1200px)
+<footer class="footer">          Pie de página (fondo oscuro, se queda abajo)
+
+---
+
+HEADER Y NAVEGACIÓN
+-------------------
+
+.header              Contenedor visual del header (color #2c3e50, padding)
+.header-inner        Limita el ancho del contenido del header a 1200px y lo centra
+.site-title          Título principal "PitStop Control" (grande, negrita)
+.site-tagline        Subtítulo "Sistema de Órdenes Automotrices" (opacidad reducida)
+
+.nav                 Barra de navegación (fondo #34495e)
+.nav-list            Lista <ul> del menú (flex, centrada, gap, sin viñetas)
+.nav-link            Cada enlace <a> del menú (fondo azul, esquinas redondeadas, padding)
+  .nav-link.active   Enlace de la página actual (fondo verde/turquesa, negrita)
+  aria-current="page" Indica a lectores de pantalla que este es el enlace activo
+
+---
+
+HERO (SECCIÓN DE BIENVENIDA)
+----------------------------
+
+.hero                Sección principal con margen inferior
+.hero-content        Contenedor flex (texto a la izquierda, imagen a la derecha, responsive)
+.hero-text           Bloque de texto (flex: 1, min-width 280px)
+.hero-text h2        Título "Sobre Nosotros"
+.hero-botones        Contenedor de los dos botones (flex, gap, wrap)
+.hero-imagen         Contenedor de la imagen (flex: 1, min-width 280px, centrado)
+.hero-imagen img     Imagen del taller (100% ancho, max 500px, border-radius)
+
+Botones del hero:
+  .btn               Clase base botón (inline-block, padding, border-radius, etc.)
+  .btn-oscuro        Botón principal (fondo #2c3e50 = color del título, texto blanco)
+  .btn-azul          Botón secundario (fondo #3498db, texto blanco)
+
+---
+
+ESTADÍSTICAS (STATS)
+--------------------
+
+.stats               Sección con padding lateral
+.stats-grid          Grid automático (auto-fit, minmax 150px, gap 20px)
+.stat                Cada tarjeta de estadística (fondo blanco, borde, border-radius, centrado)
+.stat-num            Número grande (display block, 2rem, negrita, color azul)
+.stat-txt            Texto descriptivo (display block, 0.85rem, gris)
+
+Ejemplo: +15 / Años experiencia
+
+---
+
+EXPERIENCIA (TARJETA DESTACADA)
+-------------------------------
+
+.card                Tarjeta base (blanco, borde, border-radius, padding, margin-bottom)
+.highlight-card      Variante destacada (fondo azul claro, borde izquierdo azul grueso, texto centrado)
+.card h3             Título "+15 Años de Experiencia" (color azul)
+.card p              Texto descriptivo
+
+---
+
+SERVICIOS
+---------
+
+.services-section    Sección contenedora (hereda .card)
+.services-grid       Grid de servicios (auto-fit, minmax 250px, gap 20px)
+.service-card        Cada tarjeta de servicio (fondo gris muy claro, borde, border-radius, padding, centrado)
+.service-card h3     Nombre del servicio
+.service-card p      Descripción corta
+.service-link        Enlace "Ver más →" (color azul, negrita, sin subrayado, hover subrayado)
+.ver-todos           Contenedor centrado para botón "Ver todos los servicios"
+
+---
+
+GALERÍA
+-------
+
+.gallery-section     Sección contenedora (hereda .card)
+.subtitulo           Texto descriptivo centrado, gris
+.galeria             Grid de imágenes (auto-fit, minmax 280px, gap 20px)
+.galeria figure      Cada item (fondo gris claro, borde, border-radius, overflow hidden, centrado)
+.galeria img         Imagen (100% ancho, altura fija 180px, object-fit cover)
+.galeria figcaption  Pie de foto (padding, negrita, color oscuro, borde superior)
+
+---
+
+MARCAS
+------
+
+.marcas              Grid fijo 3 columnas (repeat(3, 1fr), gap 10px, sin viñetas)
+.marcas li           Cada marca (fondo blanco, borde, border-radius, padding, negrita, centrado)
+  hover              Cambia borde y texto a azul al pasar ratón
+.ver-todos > .btn-oscuro.btn-grande  Botón grande "Ver marcas y mantenimientos"
+
+---
+
+BENEFICIOS
+----------
+
+.benefits-section    Sección contenedora (hereda .card)
+.beneficios          Grid automático (auto-fit, minmax 250px, gap 10px)
+.beneficios li       Cada beneficio (fondo gris claro, borde, border-radius, padding, flex)
+.check               Check verde (✔) antes del texto (color #1abc9c, negrita, margin-right)
+
+---
+
+HORARIOS Y UBICACIÓN
+--------------------
+
+.horarios-ubicacion  Grid 2 columnas (1fr 1fr, gap 30px)
+.horarios            Columna izquierda
+.horarios h3         Título con borde inferior azul
+.horarios p          Cada línea de horario
+.nota                Nota en cursiva, gris, tamaño pequeño
+.ubicacion           Columna derecha
+.ubicacion address   Dirección (estilo normal, color gris, line-height)
+.ubicacion a         Enlace Google Maps (color azul)
+.contactos           Contenedor flex vertical (gap 8px)
+.contactos a         Botones de contacto (tel, WhatsApp, email) con clases .btn .btn-oscuro
+
+---
+
+CONTACTO (FORMULARIO)
+---------------------
+
+.contact-section     Sección con id="contacto" (hereda .card)
+.formulario / .contact-form  Formulario (flex columna, gap 16px)
+.fila / .form-row    Fila de campos (flex, gap, wrap)
+.campo / .form-group Cada grupo label+input (flex columna, min-width 240px, flex:1)
+.campo label         Etiqueta (negrita, gris oscuro, tamaño pequeño)
+.required            Asterisco rojo (*) para campos obligatorios
+.campo input         Inputs (padding, borde, border-radius, font-family inherit)
+.campo select        Selects (mismos estilos que input)
+.campo textarea      Textarea (resize vertical, min-height 80px)
+.campo input:focus   Foco (borde azul, box-shadow azul)
+button.btn.btn-oscuro  Botón enviar (hereda estilos .btn .btn-oscuro)
+.aviso               Texto legal pequeño, centrado, gris, con enlace privacidad
+
+---
+
+CTA FINAL (LLAMADA A LA ACCIÓN)
+-------------------------------
+
+.cta-final           Sección fondo oscuro (#2c3e50), texto blanco, padding, margen negativo lateral
+.cta-final h2        Título "¿Listo para Cuidar tu Auto?"
+.cta-final > p       Texto descriptivo (opacity 0.9)
+.cta-botones         Contenedor flex centrado (gap, wrap)
+.cta-final .btn      Botones grandes (regla específica: padding 12px 40px, 1.1rem, fondo #2c3e50, blanco)
+.confianza           Badges de confianza (tamaño pequeño, opacity 0.7)
+
+---
+
+FOOTER
+------
+
+.footer-inner        Limita ancho a 1200px, centra
+.copyright           Copyright (tamaño 0.875rem, margin-bottom)
+.footer-info         Info horario + email (tamaño 0.875rem, opacity 0.8)
+.footer nav          Contenedor enlaces legales (margin-top)
+.footer nav a        Cada enlace legal (tamaño 0.8rem, opacity 0.7, blanco, hover opacity 1)
+.footer a            Regla general: todos los enlaces del footer en blanco
+
+---
+
+ACCESIBILIDAD (ATRIBUTOS IMPORTANTES)
+-------------------------------------
+
+aria-label           Etiqueta para lectores de pantalla (nav, footer nav)
+aria-labelledby      Conecta sección con su título (id en h2/h3)
+aria-current="page"  Marca enlace activo en navegación
+aria-hidden="true"   Oculta elemento decorativo de lectores (ej: checks ✔)
+role="list"          Indica lista semántica (marcas, beneficios)
+role="contentinfo"   Marca footer como información de contacto
+alt=""               Texto alternativo en imágenes (descriptivo)
+loading="eager"      Carga prioritaria (imagen hero)
+loading="lazy"       Carga perezosa (imágenes galería)
+width/height         Dimensiones en img (evita layout shift)
+autocomplete         Ayuda a navegadores a rellenar (given-name, family-name, tel, email)
+pattern              Validación HTML5 (ej: [0-9]{9} para celular)
+required             Campo obligatorio (navegador valida)
+novalidate           Desactiva validación nativa del form (se maneja custom si se desea)
+
+---
+
+RESPONSIVE (BREAKPOINTS)
+------------------------
+
+@media (max-width: 768px)  Tablet y móvil
+  - Header centrado, título más pequeño
+  - Nav links más compactos
+  - Hero apilado (columna), texto centrado
+  - Cards con menos padding
+  - Grids a 1 columna (servicios, galería, beneficios)
+  - Marcas mantiene 3 columnas
+  - Horarios/ubicación a 1 columna
+  - Formulario apilado (columnas a filas)
+  - Botones ancho 100%
+  - CTA final margen ajustado, botones en columna
+
+@media (max-width: 480px)  Móvil pequeño
+  - Main 95% ancho
+  - Stats grid 2 columnas
+
+---
+
+ENLACES PRINCIPALES (href)
+--------------------------
+
+index.html / index2.html          Inicio
+servicios_de_mantenimiento.html   Servicios
+vehiculos.html                    Vehículos / Marcas
+AgendaTuCita.html                 Agendar cita
+historial.html                    Historial
+tel:+51946256429                  Llamar teléfono
+https://wa.me/51999123456         WhatsApp (target="_blank" rel="noopener")
+mailto:soporte@pitstopcontrol.com Email
+https://maps.google.com/...       Google Maps (target="_blank" rel="noopener")
+#                                 Formulario (action placeholder)
+#privacidad                       Política de privacidad (placeholder)

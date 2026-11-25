@@ -1,0 +1,426 @@
+DOCUMENTACIÓN DE CLASES CSS - INDEX.CSS
+========================================
+
+Explicación didáctica de cada selector y regla del CSS actual,
+organizada por secciones en el mismo orden que el archivo.
+Formato: Selector → Que hace: explicación en palabras.
+
+---
+
+RESET Y BASE
+------------
+
+Selector Universal (*)
+Que hace: Aplica una configuración inicial a todos los elementos de la página. Quita los márgenes y rellenos por defecto (margin: 0; padding: 0) y hace que las medidas incluyan los bordes (box-sizing: border-box), facilitando el diseño.
+
+Etiqueta HTML (html)
+Que hace: Define el tamaño base de la fuente para todo el documento (16px). Sirve como referencia para usar medidas relativas como rem.
+
+Etiqueta Body (body)
+Que hace: Es la estructura principal de la página. Define la tipografía general ("Segoe UI", Arial, sans-serif), un color de fondo gris claro (#f4f4f4), un color de texto oscuro (#333), asegura que ocupe al menos toda la altura de la pantalla (min-height: 100vh) y organiza el contenido en columna para que el pie de página siempre quede abajo.
+
+---
+
+ACCESIBILIDAD
+-------------
+
+Clase .sr-only
+Que hace: Oculta visualmente el elemento pero lo mantiene accesible para lectores de pantalla. Usa position absolute, ancho y alto de 1px, clip rect y overflow hidden para que no se vea pero sí se lea.
+
+Pseudo-clase :focus
+Que hace: Muestra un contorno visible (outline) de 3px color azul (#3498db) con 2px de separación (outline-offset) en cualquier elemento que reciba el foco por teclado, mejorando la navegación sin ratón.
+
+---
+
+LAYOUT PRINCIPAL
+----------------
+
+Clase .main
+Que hace: Contenedor principal del contenido. Ocupa el 90% del ancho con máximo 1200px, se centra automáticamente (margin: 0 auto), tiene espacio vertical (padding 20px 0) y crece (flex: 1) para empujar el footer al final de la página.
+
+---
+
+HEADER
+------
+
+Clase .header
+Que hace: Cabecera visual con fondo azul oscuro (#2c3e50), texto blanco, relleno interno (padding 30px 20px) y texto centrado.
+
+Clase .header-inner
+Que hace: Limita el ancho del contenido dentro del header a 1200px, lo centra y añade un pequeño espacio inferior.
+
+Clase .site-title
+Que hace: Título principal del sitio ("PitStop Control") con tamaño grande (2rem) y espacio debajo.
+
+Clase .site-tagline
+Que hace: Subtítulo o lema del sitio con opacidad reducida (0.9) para que sea más sutil visualmente.
+
+---
+
+NAVEGACIÓN
+----------
+
+Clase .nav
+Que hace: Barra de navegación con fondo gris azulado (#34495e) y relleno vertical.
+
+Clase .nav-list
+Que hace: Organiza los elementos del menú en una fila flexible centrada, con espacio entre ellos (gap), permitiendo que bajen de línea si no caben (flex-wrap) y quitando los puntos de lista. Tiene ancho máximo 1200px y padding lateral.
+
+Clase .nav-link
+Que hace: Estiliza cada enlace del menú como un botón: texto blanco, sin subrayado, relleno (padding 6px 16px), fondo azul (#3498db), esquinas redondeadas (4px), tamaño 0.9rem y transición suave de color.
+
+Clase .nav-link:hover
+Que hace: Al pasar el ratón por encima, oscurece el fondo del enlace a un azul más intenso (#2980b9) indicando interactividad.
+
+Clase .nav-link.active
+Que hace: Marca el enlace de la página actual cambiando su fondo a verde/turquesa (#1abc9c) y poniéndolo en negrita.
+
+---
+
+BOTONES (SISTEMA .btn)
+----------------------
+
+Clase .btn
+Que hace: Clase base para todos los botones. Crea un elemento en línea (inline-block) con relleno generoso (8px 32px), texto de 1rem en negrita (600), sin bordes, esquinas redondeadas (4px), cursor de puntero, centrado, sin subrayado y transición suave de fondo (0.2s).
+
+Clase .btn-oscuro
+Que hace: Botón principal con el color del título (#2c3e50) y texto blanco.
+
+Clase .btn-oscuro:hover
+Que hace: Al pasar ratón, oscurece aún más el fondo a casi negro (#1a252f).
+
+Clase .btn-azul
+Que hace: Botón secundario con fondo azul brillante (#3498db) y texto blanco.
+
+Clase .btn-azul:hover
+Que hace: Al pasar ratón, oscurece el azul a #2980b9.
+
+Clase .btn-verde
+Que hace: Botón de éxito/verde con fondo turquesa (#1abc9c) y texto blanco.
+
+Clase .btn-verde:hover
+Que hace: Al pasar ratón, oscurece el verde a #15967e.
+
+Clase .btn-borde
+Que hace: Botón con estilo "outline": fondo transparente, texto azul, borde de 2px azul.
+
+Clase .btn-borde:hover
+Que hace: Al pasar ratón, se rellena de azul y el texto pasa a blanco.
+
+Clase .btn-grande
+Que hace: Modificador para botones grandes (CTAs principales): aumenta el relleno (12px 40px) y el tamaño de fuente (1.1rem).
+
+Selector .cta-final .btn
+Que hace: Regla específica para los botones dentro de la sección CTA final. Fuerza todos los estilos de botón (display, padding, fuente, bordes, color de fondo #2c3e50, texto blanco, cursor, transición) para evitar conflictos de especificidad con otras reglas.
+
+Selector .cta-final .btn:hover
+Que hace: Oscurece el fondo de los botones del CTA final al pasar ratón (#1a252f).
+
+---
+
+TARJETAS (.card)
+----------------
+
+Clase .card
+Que hace: Contenedor tipo tarjeta base: fondo blanco, borde gris suave (1px #ddd), esquinas redondeadas (6px), relleno interno (24px) y margen inferior (24px) para separar de la siguiente.
+
+Clase .card h2
+Que hace: Título principal dentro de la tarjeta: color azul oscuro (#2c3e50), tamaño 1.375rem, espacio debajo, línea decorativa azul (border-bottom 2px #3498db) con un poco de padding.
+
+Clase .card h3
+Que hace: Subtítulo dentro de la tarjeta: color azul intermedio (#3498db), tamaño 1.125rem, margen inferior.
+
+Clase .card p
+Que hace: Texto normal dentro de la tarjeta: color gris medio (#555), margen inferior.
+
+Clase .highlight-card
+Que hace: Variante de tarjeta destacada: fondo azul muy claro (#eaf2f8), barra lateral izquierda gruesa azul (4px #3498db) y texto centrado.
+
+Clase .highlight-card h3
+Que hace: Ajusta el tamaño del subtítulo en la tarjeta destacada a 1.25rem.
+
+---
+
+HERO (SECCIÓN DE BIENVENIDA)
+----------------------------
+
+Clase .hero
+Que hace: Añade margen inferior a la sección principal de bienvenida.
+
+Clase .hero-content
+Que hace: Organiza el contenido del hero en filas flexibles con espacio entre elementos (gap 32px), alineados al centro verticalmente y permitiendo que se adapten en pantallas pequeñas (flex-wrap).
+
+Clase .hero-text
+Que hace: Bloque de texto que ocupa el espacio disponible (flex: 1) con ancho mínimo de 280px para que no se deforme.
+
+Clase .hero-text h2
+Que hace: Título del hero ("Sobre Nosotros") con tamaño 1.375rem, color azul oscuro y margen inferior.
+
+Clase .hero-botones
+Que hace: Contenedor de los dos botones del hero: flex horizontal, espacio entre ellos (gap 12px), permite salto de línea y margen superior.
+
+Clase .hero-imagen
+Que hace: Contenedor de la imagen que ocupa espacio disponible (flex: 1), ancho mínimo 280px y centra su contenido.
+
+Clase .hero-imagen img
+Que hace: Imagen totalmente responsiva (100% ancho, máximo 500px), mantiene proporción automática (height: auto) y esquinas redondeadas (6px).
+
+---
+
+ESTADÍSTICAS
+------------
+
+Clase .stats
+Que hace: Sección contenedora con margen inferior y padding lateral pequeño.
+
+Clase .stats-grid
+Que hace: Crea una cuadrícula automática (grid) donde las columnas se adaptan solas midiendo al menos 150px (auto-fit, minmax), con espacio entre ellas (gap 20px).
+
+Clase .stat
+Que hace: Cada tarjeta de estadística: fondo blanco, borde gris muy claro, esquinas redondeadas (6px), relleno (20px) y texto centrado.
+
+Clase .stat-num
+Que hace: El número grande de la estadística: se muestra en bloque (display block), tamaño 2rem, negrita, color azul (#3498db).
+
+Clase .stat-txt
+Que hace: Texto descriptivo debajo del número: se muestra en bloque, tamaño 0.85rem, color gris (#666).
+
+---
+
+SERVICIOS
+---------
+
+Clase .services-grid
+Que hace: Cuadrícula automática para servicios: columnas mínimas 250px, se reparten el espacio, con gap 24px y margen superior.
+
+Clase .service-card
+Que hace: Tarjeta individual de servicio: fondo gris muy claro (#fafafa), borde, esquinas redondeadas (6px), relleno (24px), texto centrado y transición suave para efectos hover.
+
+Clase .service-card:hover
+Que hace: Al pasar ratón, la tarjeta se eleva ligeramente hacia arriba (translateY -2px) y proyecta una sombra suave.
+
+Clase .service-card h3
+Que hace: Nombre del servicio con color azul oscuro y margen inferior.
+
+Clase .service-card p
+Que hace: Descripción del servicio: color gris medio, margen inferior.
+
+Clase .service-link
+Que hace: Enlace "Ver más →": color azul oscuro (#2c3e50), negrita, sin subrayado, tamaño 0.875rem.
+
+Clase .service-link:hover
+Que hace: Subraya el enlace al pasar ratón.
+
+Clase .ver-todos
+Que hace: Contenedor centrado para el botón "Ver todos los servicios" con margen superior.
+
+---
+
+GALERÍA
+-------
+
+Clase .subtitulo
+Que hace: Texto descriptivo centrado, color gris (#666), margen inferior.
+
+Clase .galeria
+Que hace: Cuadrícula automática para imágenes: columnas mínimas 280px, gap 24px.
+
+Clase .galeria figure
+Que hace: Cada elemento de la galería: fondo gris claro, borde, esquinas redondeadas (6px), oculta desbordamiento, texto centrado, sin margen.
+
+Clase .galeria img
+Que hace: Imagen que cubre todo su contenedor (width 100%), altura fija 180px, se recorta sin deformarse (object-fit: cover) y se muestra como bloque.
+
+Clase .galeria figcaption
+Que hace: Pie de foto: relleno interno (16px), negrita, color azul oscuro, borde superior gris muy claro.
+
+---
+
+MARCAS
+------
+
+Clase .marcas
+Que hace: Cuadrícula FIJA de 3 columnas (repeat 3, 1fr) para Toyota, Nissan, Hyundai. Sin viñetas, gap 10px, margen inferior.
+
+Clase .marcas li
+Que hace: Cada marca como tarjeta: fondo blanco, borde gris muy claro, esquinas redondeadas (6px), relleno (12px), negrita, centrado, color gris oscuro.
+
+Clase .marcas li:hover
+Que hace: Al pasar ratón, el borde y el texto cambian a azul (#3498db).
+
+---
+
+BENEFICIOS
+----------
+
+Clase .beneficios
+Que hace: Lista de beneficios en cuadrícula automática (mínimo 250px por columna), sin viñetas, gap 10px, margen superior pequeño.
+
+Clase .beneficios li
+Que hace: Cada beneficio: flex horizontal para alinear check y texto, relleno (12px 16px), fondo gris muy claro, borde, esquinas redondeadas (6px), tamaño 0.9375rem.
+
+Clase .check
+Que hace: Símbolo de verificación (✔) en verde (#1abc9c), negrita, con margen derecho (10px) y pequeño ajuste superior (2px) para centrar visualmente con el texto.
+
+---
+
+HORARIOS Y UBICACIÓN
+--------------------
+
+Clase .horarios-ubicacion
+Que hace: Cuadrícula de 2 columnas iguales (1fr 1fr) con gap 30px y margen superior.
+
+Clase .horarios h3 y .ubicacion h3
+Que hace: Títulos de cada columna: color azul oscuro, margen inferior, línea decorativa azul abajo (padding-bottom 6px, border-bottom 2px #3498db).
+
+Clase .horarios p
+Que hace: Cada línea de horario con margen inferior.
+
+Clase .nota
+Que hace: Nota en cursiva, color gris claro (#888), tamaño 0.8rem.
+
+Clase .ubicacion address
+Que hace: Dirección con estilo normal (no cursiva), color gris, altura de línea 1.6, margen inferior.
+
+Clase .ubicacion a
+Que hace: Enlace a Google Maps en color azul, sin subrayado.
+
+Clase .contactos
+Que hace: Contenedor de botones de contacto (teléfono, WhatsApp, email) en columna vertical con gap 8px.
+
+Clase .contactos a
+Que hace: Estilos base para los enlaces de contacto (ahora usan clases .btn .btn-oscuro en el HTML).
+
+---
+
+FORMULARIO
+----------
+
+Clase .formulario
+Que hace: Organiza todo el formulario en columna vertical con espacio uniforme entre campos (gap 16px).
+
+Clase .fila
+Que hace: Agrupa campos en fila horizontal flexible con espacio entre ellos (gap 16px), se adapta en móvil (flex-wrap).
+
+Clase .campo
+Que hace: Cada grupo etiqueta+input: columna flexible, crece para llenar espacio (flex: 1), ancho mínimo 240px, gap interno pequeño (4px).
+
+Clase .campo label
+Que hace: Etiquetas de los campos: negrita, color gris oscuro, tamaño 0.9rem.
+
+Clase .required
+Que hace: Asterisco de campo obligatorio en rojo (#e74c3c).
+
+Clase .campo input, .campo select, .campo textarea
+Que hace: Estilo unificado para inputs, selects y textareas: relleno (10px 12px), borde gris, esquinas redondeadas (4px), tipografía heredada, tamaño 0.9rem.
+
+Clase .campo input:focus, .campo select:focus, .campo textarea:focus
+Que hace: Estilo al enfocar: quita outline por defecto, pone borde azul (#3498db).
+
+Clase .campo textarea
+Que hace: Textarea redimensionable solo verticalmente, altura mínima 80px.
+
+Clase .aviso
+Que hace: Texto legal pequeño (0.75rem), gris, centrado, margen superior negativo para acercarlo al botón.
+
+Clase .aviso a
+Que hace: Enlace a política de privacidad en azul, sin subrayado.
+
+Clase .aviso a:hover
+Que hace: Subraya el enlace al pasar ratón.
+
+---
+
+CTA FINAL (LLAMADA A LA ACCIÓN)
+-------------------------------
+
+Clase .cta-final
+Que hace: Sección de llamada a la acción: fondo azul oscuro (#2c3e50), texto blanco, relleno generoso (40px 20px), margen negativo lateral (-20px) para sangrar hasta los bordes de la pantalla, texto centrado.
+
+Clase .cta-final h2
+Que hace: Título "¿Listo para Cuidar tu Auto?" tamaño 1.5rem, margen inferior.
+
+Clase .cta-final > p
+Que hace: Texto descriptivo con opacidad 0.9 y margen inferior.
+
+Clase .cta-botones
+Que hace: Contenedor de los dos botones principales: flex centrado, gap 12px, permite salto de línea, margen inferior.
+
+Clase .confianza
+Que hace: Línea de badges de confianza: tamaño 0.875rem, opacidad 0.7.
+
+---
+
+FOOTER
+------
+
+Clase .footer
+Que hace: Pie de página: fondo azul oscuro (#2c3e50), texto blanco, centrado, relleno (24px), margen superior automático (margin-top: auto) para que se quede al final gracias al flex column del body.
+
+Clase .footer-inner
+Que hace: Limita el ancho del contenido del footer a 1200px y lo centra.
+
+Clase .copyright
+Que hace: Texto de copyright: tamaño 0.875rem, margen inferior pequeño.
+
+Clase .footer-info
+Que hace: Información de horario y email: tamaño 0.875rem, opacidad 0.8.
+
+Clase .footer nav
+Que hace: Contenedor de enlaces legales con margen superior.
+
+Clase .footer nav a
+Que hace: Cada enlace legal (Privacidad, Términos, Cookies): tamaño 0.8rem, opacidad 0.7, color blanco, sin subrayado.
+
+Clase .footer nav a:hover
+Que hace: Al pasar ratón, opacidad total (1) y subrayado.
+
+Clase .footer a
+Que hace: Regla general: TODOS los enlaces dentro del footer en blanco, sin subrayado.
+
+Clase .footer a:hover
+Que hace: Subrayado al pasar ratón en cualquier enlace del footer.
+
+---
+
+RESPONSIVE (MEDIA QUERIES)
+--------------------------
+
+Media Query @media (max-width: 768px)
+Que hace: Reglas para tablet y móvil: reduce título del header (1.5rem), compacta enlaces del nav, apila el hero en columna con texto centrado, reduce padding de tarjetas, pasa grids a 1 columna (servicios, galería, beneficios), mantiene marcas en 3 columnas, apila horarios/ubicación, apila formulario, botones a ancho completo, ajusta márgenes del CTA final y pone sus botones en columna.
+
+Media Query @media (max-width: 480px)
+Que hace: Reglas para móvil pequeño: main al 95% de ancho, grid de estadísticas en 2 columnas.
+
+---
+
+PALETA DE COLORES PRINCIPAL
+---------------------------
+
+#2c3e50 - Azul oscuro principal: títulos, header, footer, botón principal, CTA final
+#3498db - Azul brillante: acentos, hover nav, números stats, bordes focus, enlaces
+#1abc9c - Verde/turquesa: nav active, checks beneficios
+#e74c3c - Rojo: asteriscos required
+#f4f4f4 - Gris muy claro: fondo body
+#ffffff - Blanco: tarjetas, texto sobre fondos oscuros
+#333333 - Gris oscuro: texto principal
+#555555 - Gris medio: texto secundario en tarjetas
+#666666 - Gris: subtítulos, placeholders
+#888888 - Gris claro: notas, avisos, texto secundario
+#eeeeee / #dddddd - Bordes sutiles grises
+
+---
+
+PATRONES Y BUENAS PRÁCTICAS USADAS
+----------------------------------
+
+Unidades rem para tipografía (basado en html 16px)
+Unidades px para padding, border-radius, gaps fijos
+Grid con auto-fit + minmax() para cuadrículas responsivas sin media queries
+Flexbox para alineaciones unidimensionales (nav, hero, formularios, botones)
+Gap en flex/grid en lugar de margins para espaciado consistente
+Transiciones suaves: background 0.2s, transform 0.2s, box-shadow 0.2s
+Shorthand en font, border, padding, margin donde aplica
+Selectores de clase preferidos sobre etiquetas o IDs
+Organización por secciones siguiendo el orden del HTML
+Comentarios de sección para navegación fácil en el archivo
