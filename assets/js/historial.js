@@ -1,11 +1,12 @@
-
 function filtrar(categoria) {
   const tarjetas = document.querySelectorAll('.history-card');
   const botones = document.querySelectorAll('.filter-btn');
 
   // Quitar la clase active de los botones y ponerla al presionado
   botones.forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
+  // Encontrar el botón correspondiente por su onclick
+  const btnActivo = document.querySelector(`.filter-btn[onclick*="${categoria}"]`);
+  if (btnActivo) btnActivo.classList.add('active');
 
   tarjetas.forEach(tarjeta => {
     if (categoria === 'todos') {
