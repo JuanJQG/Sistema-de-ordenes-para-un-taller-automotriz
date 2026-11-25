@@ -1,9 +1,3 @@
-DOCUMENTACIÓN DE JAVASCRIPT - INDEX.JS
-=======================================
-
-Explicación didáctica de cada parte del archivo JavaScript básico,
-organizada en el orden en que aparece en el código.
-Formato: Nombre de la funcionalidad → Qué hace: explicación en palabras.
 
 ---
 
