@@ -79,5 +79,3 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
-
-console.log("PitStop Control - JS básico cargado");
