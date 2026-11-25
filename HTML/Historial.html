@@ -1,121 +1,126 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registro de Clientes - Taller Automotriz</title>
-    <link rel="stylesheet" href="/css/historial.css" />
-  </head>
-  <body>
-    <header class="header">
-      <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
-      <nav class="navbar">
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li>
-            <a href="servicios_de_mantenimiento.html"
-              >Servicios de Mantenimiento</a
-            >
-          </li>
-          <li><a href="vehiculos.html">Vehículos</a></li>
-          <li><a href="AgendaTuCita.html">Agenda tu Cita</a></li>
-          <li><a href="historial.html" class="active">Historial</a></li>
-        </ul>
-      </nav>
-    </header>
-    <div class="container">
-      <h1>Historial de Envíos</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitStop Control - Historial</title>
+  <link rel="stylesheet" href="historial.css" />
+</head>
+<body>
 
-      <div class="filters">
-        <button class="filter-btn active">Todos</button>
-        <button class="filter-btn">Servicios</button>
-        <button class="filter-btn">Exportaciones</button>
-      </div>
+  <header class="header">
+    <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios_de_mantenimiento.html">Servicios de Mantenimiento</a></li>
+        <li><a href="vehiculos.html">Vehículos</a></li>
+        <li><a href="AgendaTuCita.html">Agenda tu Cita</a></li>
+        <li><a href="historial.html" class="active">Historial</a></li>
+      </ul>
+    </nav>
+  </header>
 
-      <div class="history-list">
-        <!-- Ejemplo 1: Servicio Local (Completado) -->
-        <article class="history-card">
-          <header class="card-header">
-            <span class="badge badge-service">Servicio</span>
-            <span class="date">01 Nov 2026</span>
-          </header>
-          <h3>Envío - • Cambio de bujías.</h3>
-          <p>Origen: Lima Centro</p>
-          <p>Destino: Miraflores</p>
-          <footer class="card-footer">
-            <span class="status completed">Completado</span>
-            <button class="btn-detail">Ver detalle</button>
-          </footer>
-        </article>
+  <div class="container">
+    <h1>Historial de Envíos</h1>
 
-        <article class="history-card exportacion">
-          <header class="card-header">
-            <span class="badge badge-export">Exportación</span>
-            <span class="date">28 Oct 2026</span>
-          </header>
-          <h3>Carga - Mecanismo</h3>
-          <p>Origen: Callao (PE)</p>
-          <p>Destino: Santiago (CL)</p>
-          <footer class="card-footer">
-            <span class="status transit">En Tránsito</span>
-            <button class="btn-detail">Ver detalle</button>
-          </footer>
-        </article>
-
-        <article class="history-card">
-          <header class="card-header">
-            <span class="badge badge-service">Servicio</span>
-            <span class="date">25 Oct 2026</span>
-          </header>
-          <h3></h3>
-          <p>Origen: San Isidro</p>
-          <p>Destino: Surco</p>
-          <footer class="card-footer">
-            <span class="status transit">En Tránsito</span>
-            <button class="btn-detail">Ver detalle</button>
-          </footer>
-        </article>
-
-        <article class="history-card exportacion">
-          <header class="card-header">
-            <span class="badge badge-export">Exportación</span>
-            <span class="date">15 Oct 2026</span>
-          </header>
-          <h3>Mantenimiento - Cambio de la correa o faja de distribución</h3>
-          <p>Origen: Puerto del Callao (PE)</p>
-          <p>Destino: Hamburgo (DE)</p>
-          <footer class="card-footer">
-            <span class="status completed">Completado</span>
-            <button class="btn-detail">Ver detalle</button>
-          </footer>
-        </article>
-
-        <article class="history-card">
-          <header class="card-header">
-            <span class="badge badge-service">Servicio</span>
-            <span class="date">10 Oct 2026</span>
-          </header>
-          <h3>Maquinaria - Reemplazo del filtro de aire del motor</h3>
-          <p>Origen: Lima</p>
-          <p>Destino: Arequipa</p>
-          <footer class="card-footer">
-            <span class="status completed">Completado</span>
-            <button class="btn-detail">Ver detalle</button>
-          </footer>
-        </article>
-      </div>
+    <div class="resumen-container">
+      <div class="card-resumen">Completados: <span id="cntCompletado">0</span></div>
+      <div class="card-resumen">En Tránsito: <span id="cntTransito">0</span></div>
     </div>
-    <footer class="footer">
-      <div class="footer-content">
-        <p>
-          &copy; 2026 PitStop Control - Taller Automotriz. Todos los derechos
-          reservados.
-        </p>
-        <p>
-          Horario: Lunes a Sábado de 8:00 AM a 6:00 PM | Contacto:
-          soporte@pitstopcontrol.com
-        </p>
-      </div>
-    </footer>
-  </body>
+
+    <div class="buscador-container">
+      <input type="text" id="inputBuscador" placeholder="Buscar servicio, origen o destino..." />
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrar('todos')">Todos</button>
+      <button class="filter-btn" onclick="filtrar('servicio')">Servicios</button>
+      <button class="filter-btn" onclick="filtrar('exportacion')">Exportaciones</button>
+    </div>
+
+    <div class="history-list">
+
+      <article class="history-card servicio">
+        <header class="card-header">
+          <span class="badge badge-service">Servicio</span>
+          <span class="date">01 Nov 2026</span>
+        </header>
+        <h3>Envío - Cambio de bujías</h3>
+        <p>Origen: Lima Centro</p>
+        <p>Destino: Miraflores</p>
+        <footer class="card-footer">
+          <span class="status completed">Completado</span>
+          <button class="btn-detail">Ver detalle</button>
+        </footer>
+      </article>
+
+      <article class="history-card exportacion">
+        <header class="card-header">
+          <span class="badge badge-export">Exportación</span>
+          <span class="date">28 Oct 2026</span>
+        </header>
+        <h3>Carga - Mecanismo</h3>
+        <p>Origen: Callao (PE)</p>
+        <p>Destino: Santiago (CL)</p>
+        <footer class="card-footer">
+          <span class="status transit">En Tránsito</span>
+          <button class="btn-detail">Ver detalle</button>
+        </footer>
+      </article>
+
+      <article class="history-card servicio">
+        <header class="card-header">
+          <span class="badge badge-service">Servicio</span>
+          <span class="date">25 Oct 2026</span>
+        </header>
+        <h3>Servicio - Cambio de aceite y filtro</h3>
+        <p>Origen: San Isidro</p>
+        <p>Destino: Surco</p>
+        <footer class="card-footer">
+          <span class="status transit">En Tránsito</span>
+          <button class="btn-detail">Ver detalle</button>
+        </footer>
+      </article>
+
+      <article class="history-card exportacion">
+        <header class="card-header">
+          <span class="badge badge-export">Exportación</span>
+          <span class="date">15 Oct 2026</span>
+        </header>
+        <h3>Mantenimiento - Cambio de faja de distribución</h3>
+        <p>Origen: Puerto del Callao (PE)</p>
+        <p>Destino: Hamburgo (DE)</p>
+        <footer class="card-footer">
+          <span class="status completed">Completado</span>
+          <button class="btn-detail">Ver detalle</button>
+        </footer>
+      </article>
+
+      <article class="history-card servicio">
+        <header class="card-header">
+          <span class="badge badge-service">Servicio</span>
+          <span class="date">10 Oct 2026</span>
+        </header>
+        <h3>Maquinaria - Reemplazo de filtro de aire</h3>
+        <p>Origen: Lima</p>
+        <p>Destino: Arequipa</p>
+        <footer class="card-footer">
+          <span class="status completed">Completado</span>
+          <button class="btn-detail">Ver detalle</button>
+        </footer>
+      </article>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 PitStop Control - Taller Automotriz. Todos los derechos reservados.</p>
+      <p>Horario: Lunes a Sábado de 8:00 AM a 6:00 PM | Contacto: soporte@pitstopcontrol.com</p>
+    </div>
+  </footer>
+
+  <script src="historial.js"></script>
+</body>
 </html>
