@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
   // 1. AÑO ACTUAL EN FOOTER
   // Actualiza automáticamente el año del copyright
-  const yearEl = document.querySelector(".copyright");
-  if (yearEl) {
-    yearEl.textContent = yearEl.textContent.replace(
+  const copyright = document.querySelector(".copyright");
+  if (copyright) {
+    copyright.textContent = yearEl.textContent.replace(
       /\d{4}/,
       new Date().getFullYear(),
     );
