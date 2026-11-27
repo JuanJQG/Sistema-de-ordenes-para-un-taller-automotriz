@@ -42,8 +42,7 @@ body {
 
 .header-inner {
   max-width: 1200px;
-  margin: 0 auto;
-  margin-bottom: 20px;
+  margin: 0 auto 20px;
 }
 
 .site-title {
@@ -101,7 +100,6 @@ body {
   background-color: #f8f9fa;
 }
 
-/* Imagen superior */
 .header-image-container {
   width: 100%;
   max-width: 800px;
@@ -118,7 +116,6 @@ body {
   object-fit: cover;
 }
 
-/* Títulos */
 .content-container {
   max-width: 1000px;
   width: 100%;
@@ -138,36 +135,83 @@ body {
   margin-bottom: 35px;
 }
 
-/* Cuadrícula de marcas tipo tarjetas */
+/* CSS DE LOS LOGOS */
 .brands-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 15px;
   padding: 10px;
 }
 
-.brand-card {
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  padding: 15px 20px;
+.brand-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.brand-search {
+  width: 100%;
+  max-width: 380px;
+  padding: 10px 14px;
+  border: 1px solid #d0d7de;
   border-radius: 8px;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-search:focus {
+  border-color: #e63946;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+
+.selected-brand-label {
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #444;
+  color: #2c3e50;
+}
+
+.brand-card.selected {
+  border-color: #e63946;
+  background-color: #fff5f5;
+  box-shadow: 0 6px 15px rgba(230, 57, 70, 0.18);
+}
+
+.brand-card {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  padding: 12px 16px;
+  min-height: 64px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.brand-card img,
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  max-width: 36px;
+  max-height: 36px;
+  min-width: 0;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
 }
 
 .check-icon {
-  color: #e63946; /* Color rojo dinámico acorde al estilo automotriz */
+  color: #e63946;
   font-size: 1rem;
+  margin-left: auto;
 }
 
-/* Efecto hover interactivo */
 .brand-card:hover {
   background-color: #ffffff;
   border-color: #e63946;
@@ -176,7 +220,33 @@ body {
   color: #111;
 }
 
-/* Adaptabilidad móvil */
+.btn-agendar-marca {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background-color: #cccccc;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  pointer-events: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-agendar-marca.is-ready {
+  background-color: #e63946;
+  pointer-events: auto;
+}
+
+.btn-agendar-marca.is-ready:hover {
+  background-color: #c92a37;
+  transform: translateY(-2px);
+}
+
+.brand-card.is-hidden {
+  display: none !important;
+}
+
 @media (max-width: 600px) {
   .brands-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -222,7 +292,6 @@ body {
   margin: 0 auto;
 }
 
-/* Bloques de categorías */
 .maintenance-category {
   margin-bottom: 30px;
 }
@@ -300,7 +369,7 @@ body {
   background: #ffffff;
   border-radius: 8px;
   padding: 25px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -322,7 +391,7 @@ body {
   justify-content: center;
   font-weight: bold;
   font-size: 1.1rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 .step-card h3 {
@@ -369,7 +438,7 @@ body {
   height: 140px;
   background: linear-gradient(135deg, #e63946 50%, #ffb703 50%);
   clip-path: polygon(50% 100%, 0 0, 100% 0);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   position: relative;
 }
 
