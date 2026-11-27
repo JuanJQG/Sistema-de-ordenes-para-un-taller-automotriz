@@ -9,7 +9,8 @@
 
   <body>
     <header class="header">
-      <h1>Bienvenidos al PitStop Control - Sistema de Órdenes Automotrices</h1>
+      <h1>PitStop Control</h1>
+      <p>Sistema de Órdenes Automotrices</p>
 
       <nav class="navbar">
         <ul>
@@ -29,146 +30,141 @@
       </nav>
     </header>
 
-    <main>
-      <section class="seccion">
-        <h2>Servicios de Mantenimiento</h2>
-
-        <p>Todo lo que tu auto necesita, en un solo taller.</p>
-
-        <p>
-          Cuidamos tu vehículo con servicios de mantenimiento y revisión
-          automotriz.
-        </p>
+    <main class="contenido">
+      <section class="hero">
+        <div class="hero-texto">
+          <h2>
+            <span>Pon tu auto</span>
+            <span class="hero-acento">a punto</span>
+          </h2>
+          <p>Del cambio de aceite a la revisión general, encuentra el servicio que necesita tu vehículo.</p>
+          <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-agendar">Agenda tu cita</a>
+        </div>
+        <img
+          src="/assets/img/servicios_de_mantenimiento/general.jpg"
+          alt="Dos mecánicos revisan un auto en el taller"
+        />
       </section>
 
-      <section class="servicios">
-        <article class="tarjeta">
-          <img
-            src="/assets/img/servicios_de_mantenimiento/aceite.jpg"
-            alt="Cambio de aceite"
-          />
+      <section class="catalogo">
+        <h2>Servicios de mantenimiento</h2>
 
-          <p class="numero">01</p>
+        <div class="servicios">
+          <article class="tarjeta">
+            <img
+              src="/assets/img/servicios_de_mantenimiento/aceite.jpg"
+              alt="Cambio de aceite"
+            />
 
-          <h3>Cambio de aceite</h3>
+            <div class="contenido-tarjeta">
+              <p class="numero">01</p>
+              <h3>Cambio de aceite</h3>
+              <p>Cambiamos el aceite para mantener el motor en buen estado.</p>
+              <div class="precios">
+                <p class="precio-referencial">Precio referencial</p>
+                <p class="precio">Desde S/ <strong id="precio-aceite">—</strong></p>
+              </div>
+              <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-cotizar">Cotizar</a>
+            </div>
+          </article>
 
-          <p>
-            Realizamos el cambio de aceite para mantener el motor en buen
-            estado.
-          </p>
+          <article class="tarjeta">
+            <img
+              src="/assets/img/servicios_de_mantenimiento/frenos.jpg"
+              alt="Revisión de frenos"
+            />
 
-          <a
-            href="/pages/HTML/AgendaTuCita.html"
-            class="boton-cotizar"
-          >
-            Cotizar
-          </a>
-        </article>
+            <div class="contenido-tarjeta">
+              <p class="numero">02</p>
+              <h3>Revisión de frenos</h3>
+              <p>Revisamos el sistema de frenos para una conducción segura.</p>
+              <div class="precios">
+                <p class="precio-referencial">Precio referencial</p>
+                <p class="precio">Desde S/ <strong id="precio-frenos">—</strong></p>
+              </div>
+              <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-cotizar">Cotizar</a>
+            </div>
+          </article>
 
-        <article class="tarjeta">
-          <img
-            src="/assets/img/servicios_de_mantenimiento/frenos.jpg"
-            alt="Revisión de frenos"
-          />
+          <article class="tarjeta">
+            <img
+              src="/assets/img/servicios_de_mantenimiento/alineacion.jpg"
+              alt="Alineación y balanceo"
+            />
 
-          <p class="numero">02</p>
+            <div class="contenido-tarjeta">
+              <p class="numero">03</p>
+              <h3>Alineación y balanceo</h3>
+              <p>Ajustamos las ruedas para mejorar la estabilidad del vehículo.</p>
+              <div class="precios">
+                <p class="precio-referencial">Precio referencial</p>
+                <p class="precio">Desde S/ <strong id="precio-alineacion">—</strong></p>
+              </div>
+              <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-cotizar">Cotizar</a>
+            </div>
+          </article>
 
-          <h3>Revisión de frenos</h3>
+          <article class="tarjeta">
+            <img
+              src="/assets/img/servicios_de_mantenimiento/motor.jpg"
+              alt="Afinamiento de motor"
+            />
 
-          <p>
-            Revisamos el sistema de frenos para garantizar una conducción
-            segura.
-          </p>
+            <div class="contenido-tarjeta">
+              <p class="numero">04</p>
+              <h3>Afinamiento de motor</h3>
+              <p>Revisamos los componentes del motor para mejorar su funcionamiento.</p>
+              <div class="precios">
+                <p class="precio-referencial">Precio referencial</p>
+                <p class="precio">Desde S/ <strong id="precio-motor">—</strong></p>
+              </div>
+              <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-cotizar">Cotizar</a>
+            </div>
+          </article>
 
-          <a
-            href="/pages/HTML/AgendaTuCita.html"
-            class="boton-cotizar"
-          >
-            Cotizar
-          </a>
-        </article>
+          <article class="tarjeta">
+            <img
+              src="/assets/img/servicios_de_mantenimiento/suspension.jpg"
+              alt="Revisión de suspensión"
+            />
 
-        <article class="tarjeta">
-          <img
-            src="/assets/img/servicios_de_mantenimiento/alineacion.jpg"
-            alt="Alineación y balanceo"
-          />
+            <div class="contenido-tarjeta">
+              <p class="numero">05</p>
+              <h3>Revisión de suspensión</h3>
+              <p>Verificamos los amortiguadores y componentes de la suspensión.</p>
+              <div class="precios">
+                <p class="precio-referencial">Precio referencial</p>
+                <p class="precio">Desde S/ <strong id="precio-suspension">—</strong></p>
+              </div>
+              <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-cotizar">Cotizar</a>
+            </div>
+          </article>
 
-          <p class="numero">03</p>
+          <article id="tarjeta-general" class="tarjeta">
+            <img
+              src="/assets/img/servicios_de_mantenimiento/general.jpg"
+              alt="Mantenimiento general"
+            />
 
-          <h3>Alineación y balanceo</h3>
-
-          <p>Mejoramos la estabilidad y el rendimiento de tu vehículo.</p>
-
-          <a
-            href="/pages/HTML/AgendaTuCita.html"
-            class="boton-cotizar"
-          >
-            Cotizar
-          </a>
-        </article>
-
-        <article class="tarjeta">
-          <img
-            src="/assets/img/servicios_de_mantenimiento/motor.jpg"
-            alt="Afinamiento de motor"
-          />
-
-          <p class="numero">04</p>
-
-          <h3>Afinamiento de motor</h3>
-
-          <p>
-            Revisamos los componentes del motor para mejorar su funcionamiento.
-          </p>
-
-          <a
-            href="/pages/HTML/AgendaTuCita.html"
-            class="boton-cotizar"
-          >
-            Cotizar
-          </a>
-        </article>
-
-        <article class="tarjeta">
-          <img
-            src="/assets/img/servicios_de_mantenimiento/suspension.jpg"
-            alt="Revisión de suspensión"
-          />
-
-          <p class="numero">05</p>
-
-          <h3>Revisión de suspensión</h3>
-
-          <p>Verificamos los amortiguadores y componentes de la suspensión.</p>
-
-          <a
-            href="/pages/HTML/AgendaTuCita.html"
-            class="boton-cotizar"
-          >
-            Cotizar
-          </a>
-        </article>
-
-        <article class="tarjeta">
-          <img
-            src="/assets/img/servicios_de_mantenimiento/general.jpg"
-            alt="Mantenimiento general"
-          />
-
-          <p class="numero">06</p>
-
-          <h3>Mantenimiento general</h3>
-
-          <p>
-            Realizamos una revisión completa para mantener tu auto en buen
-            estado.
-          </p>
-
-          <a href="/pages/HTML/AgendaTuCita.html" class="boton-cotizar">
-            Cotizar
-          </a>
-        </article>
+            <div class="contenido-tarjeta">
+              <div class="encabezado-tarjeta">
+                <p class="numero">06</p>
+                <span id="etiqueta-recomendada" class="etiqueta-recomendada"></span>
+              </div>
+              <h3>Mantenimiento general</h3>
+              <p>Hacemos una revisión completa del estado de tu vehículo.</p>
+              <div class="precios">
+                <p class="precio-referencial">Precio referencial</p>
+                <div class="promocion">
+                  <p>Antes <del>S/ <span id="precio-anterior">—</span></del></p>
+                  <p class="ahorro">Ahorra S/ <span id="monto-descuento">—</span></p>
+                </div>
+                <p class="precio">Desde S/ <strong id="precio-general">—</strong></p>
+              </div>
+              <a href="/pages/HTML/AgendaTuCita.html" class="boton boton-cotizar">Cotizar</a>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
 
@@ -180,5 +176,7 @@
 
       <p>Lunes a Sábado 8:00 AM – 6:00 PM | soporte@pitstopcontrol.com</p>
     </footer>
+
+    <script src="/assets/js/servicios_de_mantenimiento.js"></script>
   </body>
 </html>
