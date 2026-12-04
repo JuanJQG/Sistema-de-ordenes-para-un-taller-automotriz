@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Agenda tu cita de mantenimiento vehicular en PitStop Control" />
     <title>Agenda Tu Cita</title>
     <link rel="stylesheet" href="/assets/css/AgendaTuCita.css" />
   </head>
@@ -32,52 +33,38 @@
     <div class="form-container">
       <h2>Agendar Orden de Servicio - PitStop Control</h2>
 
-      <form action="#" method="POST">
+      <!-- CAMBIADO: Se agregó id="form-cita" para usarlo en JS -->
+      <form action="#" method="POST" id="form-cita"> <!--POST mandar datos-->
+
         <!-- Nombre -->
         <div class="form-group">
           <label for="nombre">Nombre *</label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            placeholder="Ingresa tu nombre"
-            required
+          <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre"
+            required autocomplete="given-name"
           />
         </div>
 
         <!-- Apellido -->
         <div class="form-group">
           <label for="apellido">Apellido *</label>
-          <input
-            type="text"
-            id="apellido"
-            name="apellido"
-            placeholder="Ingresa tu apellido"
-            required
+          <input type="text" id="apellido" name="apellido" placeholder="Ingresa tu apellido" 
+            required autocomplete="family-name"
           />
         </div>
 
         <!-- Documento de Identidad -->
         <div class="form-group">
           <label for="documento">Documento de Identidad *</label>
-          <input
-            type="text"
-            id="documento"
-            name="documento"
-            placeholder="DNI o Carnet de Extranjería"
-            required
+          <input type="text" id="documento" name="documento" placeholder="DNI o Carnet de Extranjería"
+            required autocomplete="off" inputmode="numeric" maxlength="12"
           />
         </div>
 
         <!-- Correo Electrónico -->
         <div class="form-group">
           <label for="correo">Correo Electrónico *</label>
-          <input
-            type="email"
-            id="correo"
-            name="correo"
-            placeholder="ejemplo@correo.com"
-            required
+          <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com"
+            required autocomplete="email"
           />
         </div>
 
@@ -98,25 +85,37 @@
         <!-- Placa / Matrícula del Vehículo -->
         <div class="form-group">
           <label for="placa-vehiculo">Placa / Matrícula *</label>
-          <input
-            type="text"
-            id="placa-vehiculo"
-            name="placa_vehiculo"
-            placeholder="Ej. ABC-123"
-            required
-            style="text-transform: uppercase"
-          />
+          <input type="text" id="placa-vehiculo" name="placa_vehiculo" placeholder="Ej. ABC-123" 
+            required style="text-transform: uppercase;" maxlength="7" pattern="[A-Z0-9-]{6,7}" 
+            title="Ej. ABC-123" oninput="formatearPlaca(this)" 
+            />  <!--Sirve oninput para llamar solo al guion-->
         </div>
 
         <!-- Marca del Vehículo -->
         <div class="form-group">
-          <label for="marca-vehiculo">Maca del vehiculo *</label>
-          <input
-            type="text"
-            id="marca-vehiculo"
-            name="placa_vehiculo"
-            placeholder="EJ. Chevrolet"
-          />
+          <label for="marca-vehiculo">Marca de Vehículo *</label>
+          <select id="marca-vehiculo" name="marca_vehiculo" required>
+            <!-- CAMBIADO: Se agregó disabled selected para que funcione el required -->
+            <option value="" disabled selected>Selecciona una marca</option>
+            <option value="kia"         >Kia</option>
+            <option value="hyundai"     >Hyundai</option>
+            <option value="mazda"       >Mazda</option>
+            <option value="volkswagen"  >Volkswagen</option>
+            <option value="toyota"      >Toyota</option>
+            <option value="nissan"      >Nissan</option>
+            <option value="mitsubishi"  >Mitsubishi</option>
+            <option value="mini"        >Mini</option>
+            <option value="seat"        >Seat</option>
+            <option value="suzuki"      >Suzuki</option>
+            <option value="chevrolet"   >Chevrolet</option>
+            <option value="honda"       >Honda</option>
+            <option value="ford"        >Ford</option>
+            <option value="jeep"        >Jeep</option>
+            <option value="dodge"       >Dodge</option>
+            <option value="renault"     >Renault</option>
+            <option value="peugeot"     >Peugeot</option>
+            <option value="citroen"     >Citroën</option>
+          </select>
         </div>
 
         <!-- Repuesto o Sistema de Interés -->
@@ -126,6 +125,7 @@
             <option value="" disabled selected>
               Seleccione la pieza o repuesto principal
             </option>
+
             <!-- Sistema de Motor -->
             <optgroup label="Motor y Componentes">
               <option value="filtro-aceite">Filtro de aceite</option>
@@ -135,6 +135,7 @@
               </option>
               <option value="junta-culata">Junta de culata</option>
             </optgroup>
+
             <!-- Sistema de Frenos -->
             <optgroup label="Frenos y Suspensión">
               <option value="pastillas-freno">Pastillas de freno</option>
@@ -144,6 +145,7 @@
                 Componentes de suspensión
               </option>
             </optgroup>
+            
             <!-- Transmisión y Dirección -->
             <optgroup label="Transmisión y Dirección">
               <option value="embrague">Kit de embrague</option>
@@ -152,6 +154,7 @@
                 Líquido y terminales de dirección
               </option>
             </optgroup>
+
             <!-- Sistema Eléctrico -->
             <optgroup label="Sistema Eléctrico">
               <option value="bateria">Batería</option>
@@ -164,18 +167,15 @@
         </div>
 
         <!-- Agendar Cita (Día y Hora) -->
-        <div class="form-group">
+        <div class="form-group full-width">
           <label for="fecha-cita">Agendar tu Cita (Día y Hora) *</label>
-          <input
-            type="datetime-local"
-            id="fecha-cita"
-            name="fecha_cita"
-            required
+          <input type="datetime-local" id="fecha-cita"
+            name="fecha_cita" required
           />
         </div>
 
         <!-- Cuadro de texto para el problema -->
-        <div class="form-group">
+        <div class="form-group full-width">
           <label for="problema">Descripción del Problema del Vehículo *</label>
           <textarea
             id="problema"
@@ -187,7 +187,7 @@
         </div>
 
         <!-- Advertencia en letras rojas -->
-        <div class="form-group">
+        <div class="form-group full-width">
           <p class="advertencia">
             ⚠️ Advertencia: Por favor, verifique que toda la información
             ingresada sea correcta antes de enviar el formulario para evitar
@@ -196,9 +196,22 @@
         </div>
 
         <!-- Botón de Enviar -->
-        <button type="submit" class="btn-enviar">
+        <button type="submit" class="btn-enviar full-width">
           Enviar Orden de Servicio
         </button>
+
+        <!-- AGREGADO: Botones de Limpiar y Guardar -->
+        <div class="form-buttons full-width">
+          <!-- Botón Limpiar: type="reset" borra todo el formulario solo -->
+          <button type="reset" class="btn-limpiar">
+            Limpiar Formulario
+          </button>
+
+          <!-- AGREGADO: Botón Guardar YA FUNCIONAL, guarda en localStorage -->
+          <button type="button" id="btn-guardar" class="btn-guardar">
+            Guardar Borrador
+          </button>
+        </div>
       </form>
     </div>
     <footer class="footer">
@@ -212,5 +225,79 @@
         </p>
       </div>
     </footer>
+
+    <!-- AGREGADO: Script para marca, fecha min/max y Guardar Borrador con localStorage -->
+    <script>
+      const form = document.getElementById("form-cita");
+      const selectMarca = document.getElementById("marca-vehiculo");
+      const fechaInput = document.getElementById("fecha-cita");
+      const btnGuardar = document.getElementById("btn-guardar");
+
+      // Pone el "-" solo en la placa
+        function formatearPlaca(input) {
+          let v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+          if (v.length > 3) {
+            v = v.slice(0, 3) + '-' + v.slice(3);
+          }
+          input.value = v;
+        }
+
+      // 1. Lee ?marca=kia de la URL y lo selecciona en el form
+      const params = new URLSearchParams(window.location.search);
+      const marcaElegida = params.get("marca");
+      if (marcaElegida && selectMarca) {
+        selectMarca.value = marcaElegida.toLowerCase();
+      }
+
+      // 2. Fecha: mínimo = hoy, máximo = hoy + 3 meses
+      if (fechaInput) {
+        const ahora = new Date();
+        ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
+        fechaInput.min = ahora.toISOString().slice(0, 16);
+
+        // CAMBIADO: Máximo de 3 meses después de hoy
+        const maxFecha = new Date(ahora);
+        maxFecha.setMonth(maxFecha.getMonth() + 3);
+        fechaInput.max = maxFecha.toISOString().slice(0, 16);
+      }
+
+      // 3. Al entrar, si hay un borrador guardado, lo carga
+      const borradorGuardado = localStorage.getItem("borrador_cita");
+      if (borradorGuardado) {
+        const datos = JSON.parse(borradorGuardado);
+        // Recorre cada dato guardado y lo pone en su campo
+        for (const clave in datos) {
+          const campo = form.elements[clave];
+          if (campo) campo.value = datos[clave];
+        }
+        // Si venías de la página de marcas, la marca de la URL manda sobre el borrador
+        if (marcaElegida && selectMarca) {
+          selectMarca.value = marcaElegida.toLowerCase();
+        }
+      }
+
+      // 4. Botón Guardar Borrador: guarda todo el form en localStorage
+      btnGuardar.addEventListener("click", function () {
+        const datos = {};
+        // FormData agarra todos los campos con name="" del form
+        const formData = new FormData(form);
+        formData.forEach(function (valor, clave) {
+          datos[clave] = valor;
+        });
+        // JSON.stringify convierte el objeto a texto para poder guardarlo
+        localStorage.setItem("borrador_cita", JSON.stringify(datos));
+        alert("Borrador guardado. Puedes cerrar la página y volver después.");
+      });
+
+      // 5. Si aprietas Limpiar, también borra el borrador guardado
+      form.addEventListener("reset", function () {
+        localStorage.removeItem("borrador_cita");
+      });
+
+      // 6. Si envías el form, también borra el borrador porque ya no se necesita
+      form.addEventListener("submit", function () {
+        localStorage.removeItem("borrador_cita");
+      });
+    </script>
   </body>
 </html>
