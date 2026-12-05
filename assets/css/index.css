@@ -397,80 +397,6 @@ body {
   color: #3498db;
 }
 
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.form-row {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.form-group {
-  flex: 1;
-  min-width: 250px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.form-group label {
-  font-weight: 600;
-  color: #444444;
-  font-size: 0.875rem;
-}
-
-.required {
-  color: #e74c3c;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 8px 16px;
-  border: 1px solid #dddddd;
-  border-radius: 4px;
-  font-size: 0.9375rem;
-  font-family: inherit;
-  background-color: #ffffff;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #3498db;
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-.aviso {
-  font-size: 0.75rem;
-  color: #888888;
-  text-align: center;
-  margin-top: -8px;
-}
-
-.aviso a {
-  color: #3498db;
-  text-decoration: none;
-}
-
-.aviso a:hover {
-  text-decoration: underline;
-}
-
 .cta-final {
   background: #2c3e50;
   color: #ffffff;
@@ -641,15 +567,6 @@ body {
   .horarios-ubicacion {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  .form-row {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .form-group {
-    min-width: 100%;
   }
 
   .btn,

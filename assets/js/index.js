@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // 2. SMOOTH SCROLL PARA ANCLAS
-  // Desplazamiento suave al click en enlaces internos (#contacto, #servicios, etc.)
+  // Desplazamiento suave al hacer clic en enlaces internos con anclas
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
@@ -68,14 +68,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 5. MEJORA VISUAL FORMULARIO
-  // Añade clase 'touched' al salir del campo
-  const form = document.querySelector(".formulario, .contact-form");
-  if (form) {
-    form.querySelectorAll("input, select, textarea").forEach(function (field) {
-      field.addEventListener("blur", function () {
-        this.classList.add("touched");
-      });
-    });
-  }
 });
