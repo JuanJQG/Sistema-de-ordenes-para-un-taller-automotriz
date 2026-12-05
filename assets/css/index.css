@@ -434,7 +434,7 @@ body {
   color: #fff;
   text-decoration: none;
   cursor: pointer;
-  transition: background .2s;
+  transition: background 0.2s;
 }
 
 .cta-final .btn:hover {
