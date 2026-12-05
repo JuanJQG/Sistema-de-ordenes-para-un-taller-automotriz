@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
         marcaSeleccionadaTexto.textContent = "Haz clic en una marca para seleccionarla";
       }
       if (btnAgendarMarca) {
-        btnAgendarMarca.href = "/pages/HTML/AgendaTuCita.html";
+        btnAgendarMarca.href = "./AgendaTuCita.html";
         btnAgendarMarca.textContent = "Agendar cita";
         btnAgendarMarca.setAttribute("aria-disabled", "true");
         btnAgendarMarca.classList.remove("is-ready");
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         marcaSeleccionadaTexto.textContent = `Marca seleccionada: ${nombreLimpio}`;
       }
       if (btnAgendarMarca) {
-        btnAgendarMarca.href = `/pages/HTML/AgendaTuCita.html?marca=${encodeURIComponent(nombreLimpio)}`;
+        btnAgendarMarca.href = `./AgendaTuCita.html?marca=${encodeURIComponent(nombreLimpio)}`;
         btnAgendarMarca.textContent = `Agendar cita para ${nombreLimpio}`;
         btnAgendarMarca.setAttribute("aria-disabled", "false");
         btnAgendarMarca.classList.add("is-ready");
