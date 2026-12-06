@@ -13,8 +13,8 @@ body {
 }
 
 .header {
-  background-color: #ebedef;
-  color: #333333;
+  background-color: #2c3e50;
+  color: #ffffff;
   padding: 20px;
   text-align: center;
 }
@@ -22,6 +22,7 @@ body {
 .header h1 {
   font-size: 28px;
   margin-bottom: 15px;
+  color: #ffffff;
 }
 
 .navbar ul {
@@ -136,7 +137,7 @@ h1 {
 
 .date {
   font-size: 13px;
-  color: #7f8c8d;
+  color: #837f8d;
 }
 
 .history-card h3 {
