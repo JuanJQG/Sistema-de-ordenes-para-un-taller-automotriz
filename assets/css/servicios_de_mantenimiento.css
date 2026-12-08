@@ -58,10 +58,10 @@ body {
   background-color: #245d86;
   color: white;
   font-size: 0.875rem;
+  text-decoration: none;
   transition:
     background-color 0.3s,
     transform 0.3s;
-  list-style: none;
 }
 
 .navbar a.active {
@@ -253,6 +253,7 @@ body {
   border-radius: 8px;
   background-color: #08745e;
   color: white;
+  text-decoration: none;
   transition:
     background-color 0.3s,
     transform 0.3s;
