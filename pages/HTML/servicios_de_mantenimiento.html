@@ -262,6 +262,83 @@
           </article>
         </div>
       </section>
+
+      <section class="cotizador">
+        <h2>Arma tu mantenimiento</h2>
+        <p class="cotizador-intro">
+          Elige los servicios que necesitas. Si eliges los cinco, obtienes
+          <strong><span id="cotizador-porcentaje">—</span> % de descuento</strong>.
+        </p>
+
+        <div class="cotizador-contenido">
+          <div class="opciones">
+            <button type="button" class="opcion" id="opcion-aceite">
+              <span class="opcion-check">✓</span>
+              <span class="opcion-nombre">Cambio de aceite</span>
+              <span class="opcion-precio"
+                >S/ <span id="opcion-precio-aceite">—</span></span
+              >
+            </button>
+            <button type="button" class="opcion" id="opcion-frenos">
+              <span class="opcion-check">✓</span>
+              <span class="opcion-nombre">Revisión de frenos</span>
+              <span class="opcion-precio"
+                >S/ <span id="opcion-precio-frenos">—</span></span
+              >
+            </button>
+            <button type="button" class="opcion" id="opcion-alineacion">
+              <span class="opcion-check">✓</span>
+              <span class="opcion-nombre">Alineación y balanceo</span>
+              <span class="opcion-precio"
+                >S/ <span id="opcion-precio-alineacion">—</span></span
+              >
+            </button>
+            <button type="button" class="opcion" id="opcion-motor">
+              <span class="opcion-check">✓</span>
+              <span class="opcion-nombre">Afinamiento de motor</span>
+              <span class="opcion-precio"
+                >S/ <span id="opcion-precio-motor">—</span></span
+              >
+            </button>
+            <button type="button" class="opcion" id="opcion-suspension">
+              <span class="opcion-check">✓</span>
+              <span class="opcion-nombre">Revisión de suspensión</span>
+              <span class="opcion-precio"
+                >S/ <span id="opcion-precio-suspension">—</span></span
+              >
+            </button>
+          </div>
+
+          <div class="resumen" id="resumen-cotizador">
+            <h3>Tu cotización</h3>
+            <p class="resumen-contador">
+              <strong id="cantidad-seleccionada">0</strong> de
+              <span id="total-servicios">—</span> servicios seleccionados
+            </p>
+            <p class="resumen-estado" id="resumen-estado"></p>
+            <p class="resumen-fila">
+              Subtotal <strong id="resumen-subtotal">—</strong>
+            </p>
+            <p class="resumen-fila">
+              Descuento <strong id="resumen-descuento">—</strong>
+            </p>
+            <p class="resumen-fila resumen-ahorro">
+              Ahorro <strong id="resumen-ahorro">—</strong>
+            </p>
+            <p class="resumen-fila resumen-total">
+              Precio final <strong id="resumen-precio">—</strong>
+            </p>
+            <div class="resumen-acciones">
+              <button type="button" class="boton-limpiar" id="boton-limpiar">
+                Limpiar selección
+              </button>
+              <a href="./AgendaTuCita.html" class="boton boton-agendar"
+                >Agenda tu cita</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">

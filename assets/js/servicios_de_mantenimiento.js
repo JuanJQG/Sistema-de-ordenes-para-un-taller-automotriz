@@ -97,3 +97,108 @@ for (let i = 0; i < servicios.length; i++) {
     }
   });
 }
+
+// ===== Cotizador personalizado =====
+// Solo los cinco servicios individuales. El mantenimiento general no se
+// suma aparte: es el paquete que se forma al elegir los cinco.
+const serviciosCotizador = [
+  { clave: "aceite", precio: precioAceite, seleccionado: false },
+  { clave: "frenos", precio: precioFrenos, seleccionado: false },
+  { clave: "alineacion", precio: precioAlineacion, seleccionado: false },
+  { clave: "motor", precio: precioMotor, seleccionado: false },
+  { clave: "suspension", precio: precioSuspension, seleccionado: false },
+];
+
+const totalServicios = serviciosCotizador.length;
+const resumenCotizador = document.getElementById("resumen-cotizador");
+let paqueteCompleto = false;
+
+document.getElementById("cotizador-porcentaje").textContent = porcentajeDescuento;
+document.getElementById("total-servicios").textContent = totalServicios;
+
+// Recalcula la cotización cada vez que cambia la selección.
+function actualizarCotizacion() {
+  let cantidad = 0;
+  let subtotal = 0;
+
+  for (let i = 0; i < totalServicios; i++) {
+    if (serviciosCotizador[i].seleccionado) {
+      cantidad = cantidad + 1;
+      subtotal = subtotal + serviciosCotizador[i].precio;
+    }
+  }
+
+  // El descuento solo se aplica con los cinco servicios.
+  let porcentaje = 0;
+  if (promocionActiva && cantidad === totalServicios) {
+    porcentaje = porcentajeDescuento;
+  }
+
+  const ahorro = (subtotal * porcentaje) / 100;
+  const total = subtotal - ahorro;
+  const faltan = totalServicios - cantidad;
+
+  document.getElementById("cantidad-seleccionada").textContent = cantidad;
+  document.getElementById("resumen-subtotal").textContent = "S/ " + subtotal.toFixed(2);
+  document.getElementById("resumen-descuento").textContent = porcentaje + " %";
+  document.getElementById("resumen-ahorro").textContent = "S/ " + ahorro.toFixed(2);
+  document.getElementById("resumen-precio").textContent = "S/ " + total.toFixed(2);
+
+  const estado = document.getElementById("resumen-estado");
+  if (cantidad === 0) {
+    estado.textContent = "Elige al menos un servicio para empezar.";
+  } else if (porcentaje > 0) {
+    estado.textContent = "¡Paquete completo! Se aplicó el " + porcentaje + " % de descuento.";
+  } else if (faltan === 1) {
+    estado.textContent =
+      "Agrega 1 servicio más para obtener el " + porcentajeDescuento + " % de descuento.";
+  } else {
+    estado.textContent =
+      "Agrega " + faltan + " servicios más para obtener el " + porcentajeDescuento + " % de descuento.";
+  }
+
+  // Resalta el resumen solo cuando el paquete pasa de incompleto a completo o al revés.
+  const completoAhora = porcentaje > 0;
+  if (completoAhora !== paqueteCompleto) {
+    resumenCotizador.classList.toggle("con-descuento");
+    paqueteCompleto = completoAhora;
+  }
+}
+
+// Cada opción se marca o desmarca al hacer clic.
+for (let i = 0; i < totalServicios; i++) {
+  const servicio = serviciosCotizador[i];
+  const opcion = document.getElementById("opcion-" + servicio.clave);
+
+  document.getElementById("opcion-precio-" + servicio.clave).textContent =
+    servicio.precio.toFixed(2);
+
+  opcion.addEventListener("click", function () {
+    opcion.classList.toggle("seleccionado");
+
+    if (servicio.seleccionado) {
+      servicio.seleccionado = false;
+    } else {
+      servicio.seleccionado = true;
+    }
+
+    actualizarCotizacion();
+  });
+}
+
+// Limpiar: desmarca solo las opciones que estaban marcadas.
+document.getElementById("boton-limpiar").addEventListener("click", function () {
+  for (let i = 0; i < totalServicios; i++) {
+    const servicio = serviciosCotizador[i];
+
+    if (servicio.seleccionado) {
+      servicio.seleccionado = false;
+      document.getElementById("opcion-" + servicio.clave).classList.toggle("seleccionado");
+    }
+  }
+
+  actualizarCotizacion();
+});
+
+// Primer cálculo al abrir la página (todo en cero).
+actualizarCotizacion();
