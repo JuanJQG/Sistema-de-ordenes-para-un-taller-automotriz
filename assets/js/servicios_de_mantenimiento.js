@@ -36,3 +36,64 @@ if (promocionActiva && precioGeneral >= precioMinimoPromocion) {
 }
 
 document.getElementById("precio-general").textContent = precioFinal.toFixed(2);
+
+// Detalles de cada servicio: un array de objetos.
+const servicios = [
+  {
+    clave: "aceite",
+    incluye:
+      "Incluye aceite de motor, cambio del filtro de aceite y revisión de los niveles de líquidos.",
+    abierto: false,
+  },
+  {
+    clave: "frenos",
+    incluye:
+      "Incluye revisión de pastillas y discos, control del líquido de frenos y prueba del freno de mano.",
+    abierto: false,
+  },
+  {
+    clave: "alineacion",
+    incluye:
+      "Incluye alineación de las ruedas, balanceo de las cuatro llantas y control de la presión de aire.",
+    abierto: false,
+  },
+  {
+    clave: "motor",
+    incluye:
+      "Incluye cambio de bujías, limpieza de inyectores, revisión del filtro de aire y diagnóstico con escáner.",
+    abierto: false,
+  },
+  {
+    clave: "suspension",
+    incluye:
+      "Incluye revisión de amortiguadores, rótulas, terminales de dirección y bujes de la suspensión.",
+    abierto: false,
+  },
+  {
+    clave: "general",
+    incluye:
+      "Incluye los cinco servicios en una sola visita y un informe final del estado de tu vehículo.",
+    abierto: false,
+  },
+];
+
+// Recorremos el array para preparar el botón de cada tarjeta.
+for (let i = 0; i < servicios.length; i++) {
+  const servicio = servicios[i];
+  const boton = document.getElementById("boton-detalles-" + servicio.clave);
+  const detalles = document.getElementById("detalles-" + servicio.clave);
+
+  detalles.textContent = servicio.incluye;
+
+  boton.addEventListener("click", function () {
+    detalles.classList.toggle("visible");
+
+    if (servicio.abierto) {
+      servicio.abierto = false;
+      boton.textContent = "Ver detalles";
+    } else {
+      servicio.abierto = true;
+      boton.textContent = "Ocultar detalles";
+    }
+  });
+}
