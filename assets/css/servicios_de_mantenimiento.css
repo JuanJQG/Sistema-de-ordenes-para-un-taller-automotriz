@@ -233,16 +233,19 @@ body {
   color: white;
 }
 
+/* Tarjeta del paquete: borde verde más grueso para destacarla */
 .tarjeta.recomendada {
-  border-color: #08745e;
+  border: 2px solid #08745e;
 }
 
+/* Etiqueta de promoción: "15 % de descuento" */
 .recomendada .etiqueta-recomendada {
-  padding: 3px 8px;
-  border-radius: 12px;
-  background-color: #e4f5ef;
-  color: #15584e;
-  font-size: 0.8rem;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background-color: #08745e;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 /* Bloque de precios: siempre al fondo de la tarjeta */
@@ -282,15 +285,19 @@ body {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px 10px;
-  font-size: 0.85rem;
+  gap: 8px 10px;
+  font-size: 0.9rem;
 }
 
+/* Ahorro destacado: "Ahorra S/ 88.50" */
 .promocion .ahorro {
-  padding: 3px 7px;
-  border-radius: 6px;
+  padding: 6px 12px;
+  border: 1px solid #8bd0ba;
+  border-radius: 8px;
   background-color: #e4f5ef;
   color: #15584e;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .boton {
