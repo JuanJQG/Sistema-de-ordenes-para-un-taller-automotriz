@@ -80,7 +80,10 @@
                   Desde S/ <strong id="precio-aceite">—</strong>
                 </p>
               </div>
-              <a href="./AgendaTuCita.html" class="boton boton-cotizar"
+              <a
+                href="#cotizador"
+                class="boton boton-cotizar"
+                id="cotizar-aceite"
                 >Cotizar</a
               >
             </div>
@@ -110,7 +113,10 @@
                   Desde S/ <strong id="precio-frenos">—</strong>
                 </p>
               </div>
-              <a href="./AgendaTuCita.html" class="boton boton-cotizar"
+              <a
+                href="#cotizador"
+                class="boton boton-cotizar"
+                id="cotizar-frenos"
                 >Cotizar</a
               >
             </div>
@@ -142,7 +148,10 @@
                   Desde S/ <strong id="precio-alineacion">—</strong>
                 </p>
               </div>
-              <a href="./AgendaTuCita.html" class="boton boton-cotizar"
+              <a
+                href="#cotizador"
+                class="boton boton-cotizar"
+                id="cotizar-alineacion"
                 >Cotizar</a
               >
             </div>
@@ -175,7 +184,10 @@
                   Desde S/ <strong id="precio-motor">—</strong>
                 </p>
               </div>
-              <a href="./AgendaTuCita.html" class="boton boton-cotizar"
+              <a
+                href="#cotizador"
+                class="boton boton-cotizar"
+                id="cotizar-motor"
                 >Cotizar</a
               >
             </div>
@@ -207,7 +219,10 @@
                   Desde S/ <strong id="precio-suspension">—</strong>
                 </p>
               </div>
-              <a href="./AgendaTuCita.html" class="boton boton-cotizar"
+              <a
+                href="#cotizador"
+                class="boton boton-cotizar"
+                id="cotizar-suspension"
                 >Cotizar</a
               >
             </div>
@@ -255,7 +270,10 @@
                   Desde S/ <strong id="precio-general">—</strong>
                 </p>
               </div>
-              <a href="./AgendaTuCita.html" class="boton boton-cotizar"
+              <a
+                href="#cotizador"
+                class="boton boton-cotizar"
+                id="cotizar-general"
                 >Cotizar</a
               >
             </div>
@@ -263,7 +281,7 @@
         </div>
       </section>
 
-      <section class="cotizador">
+      <section class="cotizador" id="cotizador">
         <h2>Arma tu mantenimiento</h2>
         <p class="cotizador-intro">
           Elige los servicios que necesitas. Si eliges los cinco, obtienes
@@ -328,11 +346,18 @@
             <p class="resumen-fila resumen-total">
               Precio final <strong id="resumen-precio">—</strong>
             </p>
+            <div class="aviso-agenda" id="aviso-agenda">
+              <p id="aviso-titulo"></p>
+              <p class="aviso-resumen" id="aviso-resumen"></p>
+            </div>
             <div class="resumen-acciones">
               <button type="button" class="boton-limpiar" id="boton-limpiar">
                 Limpiar selección
               </button>
-              <a href="./AgendaTuCita.html" class="boton boton-agendar"
+              <a
+                href="./AgendaTuCita.html"
+                class="boton boton-agendar"
+                id="boton-agendar-cotizacion"
                 >Agenda tu cita</a
               >
             </div>

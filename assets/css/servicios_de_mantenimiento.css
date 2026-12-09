@@ -526,6 +526,26 @@ body {
   font-size: 1.6rem;
 }
 
+/* Aviso del cotizador: oculto hasta que JavaScript lo necesite */
+.aviso-agenda {
+  display: none;
+  padding: 12px 14px;
+  border-left: 4px solid #a5e0cc;
+  border-radius: 8px;
+  background-color: #e4f5ef;
+  color: #15584e;
+  font-size: 0.9rem;
+}
+
+.aviso-agenda.visible {
+  display: block;
+}
+
+.aviso-resumen {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
 .resumen-acciones {
   display: flex;
   flex-direction: column;

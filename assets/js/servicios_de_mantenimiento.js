@@ -8,6 +8,51 @@ const precioSuspension = 110;
 const precioGeneral =
   precioAceite + precioFrenos + precioAlineacion + precioMotor + precioSuspension;
 
+// ===== Promoción: una sola regla para la tarjeta y el cotizador =====
+const promocionActiva = true;
+const porcentajeDescuento = 15;
+
+// Los cinco servicios individuales que forman el paquete.
+const serviciosCotizador = [
+  { clave: "aceite", nombre: "Cambio de aceite", precio: precioAceite, seleccionado: false },
+  { clave: "frenos", nombre: "Revisión de frenos", precio: precioFrenos, seleccionado: false },
+  {
+    clave: "alineacion",
+    nombre: "Alineación y balanceo",
+    precio: precioAlineacion,
+    seleccionado: false,
+  },
+  { clave: "motor", nombre: "Afinamiento de motor", precio: precioMotor, seleccionado: false },
+  {
+    clave: "suspension",
+    nombre: "Revisión de suspensión",
+    precio: precioSuspension,
+    seleccionado: false,
+  },
+];
+
+const totalServicios = serviciosCotizador.length;
+
+// Calcula descuento, ahorro y total a partir de la cantidad y el subtotal.
+// El descuento solo se aplica cuando están los cinco servicios.
+function calcularCotizacion(cantidad, subtotal) {
+  let porcentaje = 0;
+  if (promocionActiva && cantidad === totalServicios) {
+    porcentaje = porcentajeDescuento;
+  }
+
+  const ahorro = (subtotal * porcentaje) / 100;
+
+  return {
+    cantidad: cantidad,
+    subtotal: subtotal,
+    porcentaje: porcentaje,
+    ahorro: ahorro,
+    total: subtotal - ahorro,
+  };
+}
+
+// ===== Precios de las tarjetas =====
 document.getElementById("precio-aceite").textContent = precioAceite.toFixed(2);
 document.getElementById("precio-frenos").textContent = precioFrenos.toFixed(2);
 document.getElementById("precio-alineacion").textContent = precioAlineacion.toFixed(2);
@@ -18,61 +63,61 @@ const tarjetaGeneral = document.querySelector("#tarjeta-general");
 tarjetaGeneral.classList.add("recomendada");
 const etiquetaPromocion = document.getElementById("etiqueta-recomendada");
 
-// La promoción del 15 % se aplica al paquete completo al abrir la página.
-const promocionActiva = true;
-const porcentajeDescuento = 15;
-const precioMinimoPromocion = 200;
-let precioFinal = precioGeneral;
+// La tarjeta del paquete usa la misma regla que el cotizador.
+const paquete = calcularCotizacion(totalServicios, precioGeneral);
 
-if (promocionActiva && precioGeneral >= precioMinimoPromocion) {
-  const descuento = (precioGeneral * porcentajeDescuento) / 100;
-  precioFinal = precioGeneral - descuento;
-  document.getElementById("precio-anterior").textContent = precioGeneral.toFixed(2);
-  document.getElementById("monto-descuento").textContent = descuento.toFixed(2);
+if (paquete.porcentaje > 0) {
+  document.getElementById("precio-anterior").textContent = paquete.subtotal.toFixed(2);
+  document.getElementById("monto-descuento").textContent = paquete.ahorro.toFixed(2);
   tarjetaGeneral.classList.add("con-promocion");
-  etiquetaPromocion.textContent = porcentajeDescuento + " % de descuento";
+  etiquetaPromocion.textContent = paquete.porcentaje + " % de descuento";
 } else {
   etiquetaPromocion.textContent = "Servicio recomendado";
 }
 
-document.getElementById("precio-general").textContent = precioFinal.toFixed(2);
+document.getElementById("precio-general").textContent = paquete.total.toFixed(2);
 
-// Detalles de cada servicio: un array de objetos.
+// Detalle del paquete: se arma con los mismos cálculos de la tarjeta.
+let detallePaquete =
+  "Los cinco servicios juntos cuestan S/ " + paquete.total.toFixed(2) + ".";
+
+if (paquete.porcentaje > 0) {
+  detallePaquete =
+    "Por separado, los cinco servicios suman S/ " + paquete.subtotal.toFixed(2) +
+    ". En paquete pagas S/ " + paquete.total.toFixed(2) +
+    " y ahorras S/ " + paquete.ahorro.toFixed(2) + ".";
+}
+
+// Detalles de cada servicio: lo que incluye, sin repetir la descripción.
 const servicios = [
   {
     clave: "aceite",
-    incluye:
-      "Incluye aceite de motor, cambio del filtro de aceite y revisión de los niveles de líquidos.",
+    incluye: "Incluye aceite de motor nuevo y cambio del filtro de aceite.",
     abierto: false,
   },
   {
     clave: "frenos",
-    incluye:
-      "Incluye revisión de pastillas y discos, control del líquido de frenos y prueba del freno de mano.",
+    incluye: "Incluye la revisión de pastillas, discos y líquido de frenos.",
     abierto: false,
   },
   {
     clave: "alineacion",
-    incluye:
-      "Incluye alineación de las ruedas, balanceo de las cuatro llantas y control de la presión de aire.",
+    incluye: "Incluye la alineación de la dirección y el balanceo de las cuatro llantas.",
     abierto: false,
   },
   {
     clave: "motor",
-    incluye:
-      "Incluye cambio de bujías, limpieza de inyectores, revisión del filtro de aire y diagnóstico con escáner.",
+    incluye: "Incluye la revisión de bujías, filtro de aire e inyectores.",
     abierto: false,
   },
   {
     clave: "suspension",
-    incluye:
-      "Incluye revisión de amortiguadores, rótulas, terminales de dirección y bujes de la suspensión.",
+    incluye: "Además de los amortiguadores, revisamos rótulas, terminales de dirección y bujes.",
     abierto: false,
   },
   {
     clave: "general",
-    incluye:
-      "Incluye los cinco servicios en una sola visita y un informe final del estado de tu vehículo.",
+    incluye: detallePaquete,
     abierto: false,
   },
 ];
@@ -99,19 +144,11 @@ for (let i = 0; i < servicios.length; i++) {
 }
 
 // ===== Cotizador personalizado =====
-// Solo los cinco servicios individuales. El mantenimiento general no se
-// suma aparte: es el paquete que se forma al elegir los cinco.
-const serviciosCotizador = [
-  { clave: "aceite", precio: precioAceite, seleccionado: false },
-  { clave: "frenos", precio: precioFrenos, seleccionado: false },
-  { clave: "alineacion", precio: precioAlineacion, seleccionado: false },
-  { clave: "motor", precio: precioMotor, seleccionado: false },
-  { clave: "suspension", precio: precioSuspension, seleccionado: false },
-];
-
-const totalServicios = serviciosCotizador.length;
+// Usa los cinco servicios de serviciosCotizador. El mantenimiento general
+// no se suma aparte: es el paquete que se forma al elegir los cinco.
 const resumenCotizador = document.getElementById("resumen-cotizador");
 let paqueteCompleto = false;
+let cotizacionActual = calcularCotizacion(0, 0);
 
 document.getElementById("cotizador-porcentaje").textContent = porcentajeDescuento;
 document.getElementById("total-servicios").textContent = totalServicios;
@@ -128,27 +165,26 @@ function actualizarCotizacion() {
     }
   }
 
-  // El descuento solo se aplica con los cinco servicios.
-  let porcentaje = 0;
-  if (promocionActiva && cantidad === totalServicios) {
-    porcentaje = porcentajeDescuento;
-  }
-
-  const ahorro = (subtotal * porcentaje) / 100;
-  const total = subtotal - ahorro;
+  // Misma regla de promoción que la tarjeta del paquete.
+  cotizacionActual = calcularCotizacion(cantidad, subtotal);
   const faltan = totalServicios - cantidad;
 
   document.getElementById("cantidad-seleccionada").textContent = cantidad;
-  document.getElementById("resumen-subtotal").textContent = "S/ " + subtotal.toFixed(2);
-  document.getElementById("resumen-descuento").textContent = porcentaje + " %";
-  document.getElementById("resumen-ahorro").textContent = "S/ " + ahorro.toFixed(2);
-  document.getElementById("resumen-precio").textContent = "S/ " + total.toFixed(2);
+  document.getElementById("resumen-subtotal").textContent =
+    "S/ " + cotizacionActual.subtotal.toFixed(2);
+  document.getElementById("resumen-descuento").textContent =
+    cotizacionActual.porcentaje + " %";
+  document.getElementById("resumen-ahorro").textContent =
+    "S/ " + cotizacionActual.ahorro.toFixed(2);
+  document.getElementById("resumen-precio").textContent =
+    "S/ " + cotizacionActual.total.toFixed(2);
 
   const estado = document.getElementById("resumen-estado");
   if (cantidad === 0) {
     estado.textContent = "Elige al menos un servicio para empezar.";
-  } else if (porcentaje > 0) {
-    estado.textContent = "¡Paquete completo! Se aplicó el " + porcentaje + " % de descuento.";
+  } else if (cotizacionActual.porcentaje > 0) {
+    estado.textContent =
+      "¡Paquete completo! Se aplicó el " + cotizacionActual.porcentaje + " % de descuento.";
   } else if (faltan === 1) {
     estado.textContent =
       "Agrega 1 servicio más para obtener el " + porcentajeDescuento + " % de descuento.";
@@ -158,47 +194,202 @@ function actualizarCotizacion() {
   }
 
   // Resalta el resumen solo cuando el paquete pasa de incompleto a completo o al revés.
-  const completoAhora = porcentaje > 0;
+  const completoAhora = cotizacionActual.porcentaje > 0;
   if (completoAhora !== paqueteCompleto) {
     resumenCotizador.classList.toggle("con-descuento");
     paqueteCompleto = completoAhora;
   }
+
+  // Cada cambio queda guardado en el navegador.
+  guardarSeleccion();
+
+  // Si la selección cambió, el aviso anterior ya no sirve.
+  ocultarAviso();
 }
 
-// Cada opción se marca o desmarca al hacer clic.
+// ===== Guardar y recuperar la selección (localStorage + JSON) =====
+const claveCotizacion = "cotizacion_servicios";
+
+// Guarda un array con las claves marcadas, por ejemplo ["aceite","frenos"].
+function guardarSeleccion() {
+  const claves = [];
+  for (let i = 0; i < totalServicios; i++) {
+    if (serviciosCotizador[i].seleccionado) {
+      claves.push(serviciosCotizador[i].clave);
+    }
+  }
+  localStorage.setItem(claveCotizacion, JSON.stringify(claves));
+}
+
+// Al abrir la página, vuelve a marcar los servicios guardados.
+function restaurarSeleccion() {
+  const guardado = localStorage.getItem(claveCotizacion);
+
+  if (guardado !== null) {
+    const claves = JSON.parse(guardado);
+    for (let i = 0; i < claves.length; i++) {
+      for (let j = 0; j < totalServicios; j++) {
+        if (serviciosCotizador[j].clave === claves[i]) {
+          marcarServicio(serviciosCotizador[j]);
+        }
+      }
+    }
+  }
+}
+
+// Marca un servicio. Si ya estaba marcado, no hace nada (no se desmarca ni se duplica).
+function marcarServicio(servicio) {
+  if (servicio.seleccionado === false) {
+    servicio.seleccionado = true;
+    document.getElementById("opcion-" + servicio.clave).classList.toggle("seleccionado");
+  }
+}
+
+// Desmarca un servicio. Si ya estaba desmarcado, no hace nada.
+function desmarcarServicio(servicio) {
+  if (servicio.seleccionado) {
+    servicio.seleccionado = false;
+    document.getElementById("opcion-" + servicio.clave).classList.toggle("seleccionado");
+  }
+}
+
 for (let i = 0; i < totalServicios; i++) {
   const servicio = serviciosCotizador[i];
-  const opcion = document.getElementById("opcion-" + servicio.clave);
 
   document.getElementById("opcion-precio-" + servicio.clave).textContent =
     servicio.precio.toFixed(2);
 
-  opcion.addEventListener("click", function () {
-    opcion.classList.toggle("seleccionado");
-
+  // Clic en la opción del cotizador: marca o desmarca.
+  document.getElementById("opcion-" + servicio.clave).addEventListener("click", function () {
     if (servicio.seleccionado) {
-      servicio.seleccionado = false;
+      desmarcarServicio(servicio);
     } else {
-      servicio.seleccionado = true;
+      marcarServicio(servicio);
     }
+    actualizarCotizacion();
+  });
 
+  // Clic en "Cotizar" de la tarjeta: el enlace baja al cotizador
+  // y el servicio queda marcado.
+  document.getElementById("cotizar-" + servicio.clave).addEventListener("click", function () {
+    marcarServicio(servicio);
     actualizarCotizacion();
   });
 }
 
-// Limpiar: desmarca solo las opciones que estaban marcadas.
-document.getElementById("boton-limpiar").addEventListener("click", function () {
+// "Cotizar" del mantenimiento general: marca los cinco servicios.
+document.getElementById("cotizar-general").addEventListener("click", function () {
   for (let i = 0; i < totalServicios; i++) {
-    const servicio = serviciosCotizador[i];
-
-    if (servicio.seleccionado) {
-      servicio.seleccionado = false;
-      document.getElementById("opcion-" + servicio.clave).classList.toggle("seleccionado");
-    }
+    marcarServicio(serviciosCotizador[i]);
   }
-
   actualizarCotizacion();
 });
 
-// Primer cálculo al abrir la página (todo en cero).
+// Limpiar: desmarca todos los servicios.
+document.getElementById("boton-limpiar").addEventListener("click", function () {
+  for (let i = 0; i < totalServicios; i++) {
+    desmarcarServicio(serviciosCotizador[i]);
+  }
+  actualizarCotizacion();
+});
+
+// ===== Integración con Agenda tu Cita =====
+// Agenda guarda su formulario en localStorage con la clave "borrador_cita"
+// y, al abrirse, llena cada campo con ese borrador. Aquí solo escribimos
+// el campo "problema"; el resto de datos del cliente no se toca.
+const claveBorradorAgenda = "borrador_cita";
+const claveResumenEnviado = "cotizacion_enviada";
+
+const aviso = document.getElementById("aviso-agenda");
+const botonAgendarCotizacion = document.getElementById("boton-agendar-cotizacion");
+let avisoVisible = false;
+let esperandoConfirmacion = false;
+
+function mostrarAviso(titulo, resumen) {
+  document.getElementById("aviso-titulo").textContent = titulo;
+  document.getElementById("aviso-resumen").textContent = resumen;
+  if (avisoVisible === false) {
+    aviso.classList.toggle("visible");
+    avisoVisible = true;
+  }
+}
+
+function ocultarAviso() {
+  if (avisoVisible) {
+    aviso.classList.toggle("visible");
+    avisoVisible = false;
+  }
+  esperandoConfirmacion = false;
+  botonAgendarCotizacion.textContent = "Agenda tu cita";
+}
+
+// Arma el texto: servicios, subtotal, descuento y total.
+function armarResumen() {
+  let nombres = "";
+  for (let i = 0; i < totalServicios; i++) {
+    if (serviciosCotizador[i].seleccionado) {
+      if (nombres !== "") {
+        nombres = nombres + ", ";
+      }
+      nombres = nombres + serviciosCotizador[i].nombre;
+    }
+  }
+
+  return (
+    "Servicios cotizados: " + nombres +
+    ". Subtotal: S/ " + cotizacionActual.subtotal.toFixed(2) +
+    ". Descuento: " + cotizacionActual.porcentaje +
+    " % (S/ " + cotizacionActual.ahorro.toFixed(2) + ")" +
+    ". Total: S/ " + cotizacionActual.total.toFixed(2) + "."
+  );
+}
+
+botonAgendarCotizacion.addEventListener("click", function (evento) {
+  if (cotizacionActual.cantidad === 0) {
+    // Sin servicios no se continúa.
+    evento.preventDefault();
+    mostrarAviso("Selecciona al menos un servicio antes de agendar tu cita.", "");
+  } else if (esperandoConfirmacion) {
+    // Segundo clic: el cliente ya vio el resumen. El enlace abre Agenda.
+  } else {
+    const resumen = armarResumen();
+
+    // Leemos el borrador de Agenda (si existe) para no perder sus datos.
+    let borrador = {};
+    const borradorGuardado = localStorage.getItem(claveBorradorAgenda);
+    if (borradorGuardado !== null) {
+      borrador = JSON.parse(borradorGuardado);
+    }
+
+    const problema = borrador.problema;
+    const resumenAnterior = localStorage.getItem(claveResumenEnviado);
+
+    // Se escribe solo si el campo está vacío o contiene una cotización
+    // nuestra anterior. Así no se duplica ni se borra lo escrito por el cliente.
+    if (
+      problema === undefined ||
+      problema === "" ||
+      problema === resumenAnterior ||
+      problema === resumen
+    ) {
+      borrador.problema = resumen;
+      localStorage.setItem(claveBorradorAgenda, JSON.stringify(borrador));
+      localStorage.setItem(claveResumenEnviado, resumen);
+    } else {
+      // El cliente ya escribió otra descripción: se conserva y se le
+      // muestra el resumen para que lo copie si quiere.
+      evento.preventDefault();
+      mostrarAviso(
+        "Tu borrador de cita ya tiene una descripción escrita por ti y no la cambiaremos. " +
+          "Si quieres, copia este resumen en «Descripción del problema»:",
+        resumen
+      );
+      esperandoConfirmacion = true;
+      botonAgendarCotizacion.textContent = "Continuar a Agenda tu cita";
+    }
+  }
+});
+
+// Al abrir la página: recupera la selección guardada y calcula.
+restaurarSeleccion();
 actualizarCotizacion();
