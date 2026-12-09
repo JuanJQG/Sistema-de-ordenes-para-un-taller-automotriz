@@ -209,9 +209,28 @@ body {
   gap: 6px;
 }
 
+/* Número de la tarjeta convertido en insignia */
 .contenido-tarjeta .numero {
-  color: #bb3657;
-  font-size: 0.9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: #2c3e50;
+  color: #a5e0cc;
+  font-size: 1.5rem;
+  font-weight: 800;
+  transition:
+    transform 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.tarjeta:hover .numero {
+  transform: scale(1.12);
+  background-color: #08745e;
+  color: white;
 }
 
 .tarjeta.recomendada {
