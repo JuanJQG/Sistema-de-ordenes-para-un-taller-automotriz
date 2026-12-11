@@ -92,6 +92,7 @@ if (paquete.porcentaje > 0) {
 const servicios = [
   {
     clave: "aceite",
+    nombre: "Cambio de aceite",
     incluye: "Incluye aceite de motor nuevo y cambio del filtro de aceite.",
     abierto: false,
     palabrasClave: [
@@ -101,6 +102,7 @@ const servicios = [
   },
   {
     clave: "frenos",
+    nombre: "Revisión de frenos",
     incluye: "Incluye la revisión de pastillas, discos y líquido de frenos.",
     abierto: false,
     palabrasClave: [
@@ -111,6 +113,7 @@ const servicios = [
   },
   {
     clave: "alineacion",
+    nombre: "Alineación y balanceo",
     incluye: "Incluye la alineación de la dirección y el balanceo de las cuatro llantas.",
     abierto: false,
     palabrasClave: [
@@ -121,6 +124,7 @@ const servicios = [
   },
   {
     clave: "motor",
+    nombre: "Afinamiento de motor",
     incluye: "Incluye la revisión de bujías, filtro de aire e inyectores.",
     abierto: false,
     palabrasClave: [
@@ -131,6 +135,7 @@ const servicios = [
   },
   {
     clave: "suspension",
+    nombre: "Revisión de suspensión",
     incluye: "Además de los amortiguadores, revisamos rótulas, terminales de dirección y bujes.",
     abierto: false,
     palabrasClave: [
@@ -141,6 +146,7 @@ const servicios = [
   },
   {
     clave: "general",
+    nombre: "Mantenimiento general",
     incluye: detallePaquete,
     abierto: false,
     palabrasClave: [
@@ -485,3 +491,50 @@ function filtrarServicios() {
 
 // El evento input se dispara con cada letra que se escribe o se borra.
 campoBuscador.addEventListener("input", filtrarServicios);
+
+// ===== Servicios favoritos =====
+// Cada favorito es un objeto { clave, nombre } guardado en este array.
+const favoritos = [];
+const listaFavoritos = document.getElementById("lista-favoritos");
+const estadoFavoritos = document.getElementById("estado-favoritos");
+
+function agregarFavorito(servicio, botonFavorito) {
+  // Revisa si el servicio ya está en la lista para no repetirlo.
+  let repetido = false;
+
+  for (let i = 0; i < favoritos.length; i++) {
+    if (favoritos[i].clave === servicio.clave) {
+      repetido = true;
+    }
+  }
+
+  if (repetido) {
+    estadoFavoritos.textContent = "«" + servicio.nombre + "» ya está en tus favoritos.";
+  } else {
+    favoritos.push({ clave: servicio.clave, nombre: servicio.nombre });
+
+    // Crea un <li> con el nombre y lo agrega a la lista de la página.
+    const elemento = document.createElement("li");
+    elemento.textContent = servicio.nombre;
+    listaFavoritos.appendChild(elemento);
+
+    // El corazón vacío pasa a lleno.
+    botonFavorito.textContent = "♥";
+
+    if (favoritos.length === 1) {
+      estadoFavoritos.textContent = "Tienes 1 servicio favorito.";
+    } else {
+      estadoFavoritos.textContent = "Tienes " + favoritos.length + " servicios favoritos.";
+    }
+  }
+}
+
+// Conecta el corazón de cada tarjeta con su servicio.
+for (let i = 0; i < servicios.length; i++) {
+  const servicio = servicios[i];
+  const botonFavorito = document.getElementById("favorito-" + servicio.clave);
+
+  botonFavorito.addEventListener("click", function () {
+    agregarFavorito(servicio, botonFavorito);
+  });
+}

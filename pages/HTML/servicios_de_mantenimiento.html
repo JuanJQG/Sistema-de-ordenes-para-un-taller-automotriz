@@ -67,6 +67,7 @@
       <div class="servicios">
         <article id="tarjeta-aceite" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/aceite.jpg" alt="Cambio de aceite" />
+          <button type="button" class="boton-favorito" id="favorito-aceite" aria-label="Marcar como favorito: Cambio de aceite">♡</button>
 
           <div class="contenido-tarjeta">
             <p class="numero">01</p>
@@ -88,6 +89,7 @@
 
         <article id="tarjeta-frenos" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/frenos.jpg" alt="Revisión de frenos" />
+          <button type="button" class="boton-favorito" id="favorito-frenos" aria-label="Marcar como favorito: Revisión de frenos">♡</button>
 
           <div class="contenido-tarjeta">
             <p class="numero">02</p>
@@ -109,6 +111,7 @@
 
         <article id="tarjeta-alineacion" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/alineacion.jpg" alt="Alineación y balanceo" />
+          <button type="button" class="boton-favorito" id="favorito-alineacion" aria-label="Marcar como favorito: Alineación y balanceo">♡</button>
 
           <div class="contenido-tarjeta">
             <p class="numero">03</p>
@@ -132,6 +135,7 @@
 
         <article id="tarjeta-motor" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/motor.jpg" alt="Afinamiento de motor" />
+          <button type="button" class="boton-favorito" id="favorito-motor" aria-label="Marcar como favorito: Afinamiento de motor">♡</button>
 
           <div class="contenido-tarjeta">
             <p class="numero">04</p>
@@ -156,6 +160,7 @@
 
         <article id="tarjeta-suspension" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/suspension.jpg" alt="Revisión de suspensión" />
+          <button type="button" class="boton-favorito" id="favorito-suspension" aria-label="Marcar como favorito: Revisión de suspensión">♡</button>
 
           <div class="contenido-tarjeta">
             <p class="numero">05</p>
@@ -179,6 +184,7 @@
 
         <article id="tarjeta-general" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/general.jpg" alt="Mantenimiento general" />
+          <button type="button" class="boton-favorito" id="favorito-general" aria-label="Marcar como favorito: Mantenimiento general">♡</button>
 
           <div class="contenido-tarjeta">
             <div class="encabezado-tarjeta">
@@ -213,6 +219,15 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- Favoritos: se llena con JavaScript al presionar el corazón -->
+    <section class="favoritos" id="favoritos">
+      <h2>Mis servicios favoritos</h2>
+      <p class="favoritos-estado" id="estado-favoritos" aria-live="polite">
+        Aún no tienes favoritos. Presiona el ♡ de una tarjeta para guardar el servicio aquí.
+      </p>
+      <ul class="lista-favoritos" id="lista-favoritos"></ul>
     </section>
 
     <section class="cotizador" id="cotizador">
