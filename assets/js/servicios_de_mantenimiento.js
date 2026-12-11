@@ -512,6 +512,7 @@ function agregarFavorito(servicio, botonFavorito) {
     estadoFavoritos.textContent = "«" + servicio.nombre + "» ya está en tus favoritos.";
   } else {
     favoritos.push({ clave: servicio.clave, nombre: servicio.nombre });
+    guardarFavoritos();
 
     // Crea un <li> con el nombre y lo agrega a la lista de la página.
     const elemento = document.createElement("li");
@@ -521,10 +522,47 @@ function agregarFavorito(servicio, botonFavorito) {
     // El corazón vacío pasa a lleno.
     botonFavorito.textContent = "♥";
 
-    if (favoritos.length === 1) {
-      estadoFavoritos.textContent = "Tienes 1 servicio favorito.";
-    } else {
-      estadoFavoritos.textContent = "Tienes " + favoritos.length + " servicios favoritos.";
+    mostrarCantidadFavoritos();
+  }
+}
+
+function mostrarCantidadFavoritos() {
+  if (favoritos.length === 1) {
+    estadoFavoritos.textContent = "Tienes 1 servicio favorito.";
+  } else {
+    estadoFavoritos.textContent = "Tienes " + favoritos.length + " servicios favoritos.";
+  }
+}
+
+// ===== Guardar y recuperar favoritos (localStorage + JSON) =====
+// Clave propia: no se mezcla con los datos de la agenda ni del cotizador.
+const claveFavoritos = "favoritos_servicios";
+
+// Guarda el array completo, por ejemplo [{"clave":"frenos","nombre":"Revisión de frenos"}].
+function guardarFavoritos() {
+  localStorage.setItem(claveFavoritos, JSON.stringify(favoritos));
+}
+
+// Al abrir la página, vuelve a agregar cada favorito guardado.
+function restaurarFavoritos() {
+  const guardado = localStorage.getItem(claveFavoritos);
+
+  if (guardado !== null) {
+    const favoritosGuardados = JSON.parse(guardado);
+
+    for (let i = 0; i < favoritosGuardados.length; i++) {
+      // Solo se recupera si la clave corresponde a un servicio de la página.
+      for (let j = 0; j < servicios.length; j++) {
+        if (servicios[j].clave === favoritosGuardados[i].clave) {
+          const botonFavorito = document.getElementById("favorito-" + servicios[j].clave);
+          agregarFavorito(servicios[j], botonFavorito);
+        }
+      }
+    }
+
+    // agregarFavorito ya evita duplicados; aquí solo se deja el mensaje con el total.
+    if (favoritos.length > 0) {
+      mostrarCantidadFavoritos();
     }
   }
 }
@@ -538,3 +576,6 @@ for (let i = 0; i < servicios.length; i++) {
     agregarFavorito(servicio, botonFavorito);
   });
 }
+
+// Al abrir o recargar la página: recupera los favoritos guardados.
+restaurarFavoritos();
