@@ -178,10 +178,63 @@ body {
   font-size: 1.6rem;
 }
 
+/* ===== Buscador de servicios ===== */
+.buscador {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.buscador label {
+  font-weight: bold;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dbe2e6;
+  border-radius: 10px;
+  background-color: white;
+  color: #2c3e50;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.buscador input:focus {
+  border-color: #08745e;
+  outline: 2px solid #e4f5ef;
+}
+
+.buscador-ayuda {
+  color: #445668;
+  font-size: 0.85rem;
+}
+
+/* Mensaje cuando ninguna tarjeta coincide (lo activa classList.toggle) */
+.sin-resultados {
+  display: none;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-left: 4px solid #08745e;
+  border-radius: 8px;
+  background-color: #e4f5ef;
+}
+
+.sin-resultados.visible {
+  display: block;
+}
+
 .servicios {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
+}
+
+/* Tarjeta que no coincide con la búsqueda */
+.tarjeta.oculta {
+  display: none;
 }
 
 .tarjeta {
@@ -645,6 +698,8 @@ body {
 
   .tarjeta {
     flex: 1 1 45%;
+    /* Evita que una tarjeta filtrada se estire a todo el ancho */
+    max-width: 50%;
   }
 }
 
@@ -729,6 +784,7 @@ body {
 
   .tarjeta {
     flex: 1 1 29%;
+    max-width: 33.33%;
   }
 
   .precio strong {

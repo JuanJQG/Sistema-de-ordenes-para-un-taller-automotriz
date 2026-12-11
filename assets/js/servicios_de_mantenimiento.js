@@ -94,31 +94,60 @@ const servicios = [
     clave: "aceite",
     incluye: "Incluye aceite de motor nuevo y cambio del filtro de aceite.",
     abierto: false,
+    palabrasClave: [
+      "aceite", "cambio de aceite", "cambio", "filtro", "lubricante",
+    ],
+    visible: true,
   },
   {
     clave: "frenos",
     incluye: "Incluye la revisión de pastillas, discos y líquido de frenos.",
     abierto: false,
+    palabrasClave: [
+      "frenos", "freno", "revisión de frenos", "revision de frenos", "revisión", "revision",
+      "pastillas", "discos", "líquido de frenos", "liquido de frenos",
+    ],
+    visible: true,
   },
   {
     clave: "alineacion",
     incluye: "Incluye la alineación de la dirección y el balanceo de las cuatro llantas.",
     abierto: false,
+    palabrasClave: [
+      "alineación", "alineacion", "balanceo", "alineación y balanceo", "alineacion y balanceo",
+      "llantas", "llanta", "dirección", "direccion",
+    ],
+    visible: true,
   },
   {
     clave: "motor",
     incluye: "Incluye la revisión de bujías, filtro de aire e inyectores.",
     abierto: false,
+    palabrasClave: [
+      "motor", "afinamiento", "afinamiento de motor", "revisión", "revision", "bujías", "bujias",
+      "filtro", "filtro de aire", "inyectores",
+    ],
+    visible: true,
   },
   {
     clave: "suspension",
     incluye: "Además de los amortiguadores, revisamos rótulas, terminales de dirección y bujes.",
     abierto: false,
+    palabrasClave: [
+      "suspensión", "suspension", "revisión de suspensión", "revision de suspension", "revisión",
+      "revision", "amortiguadores", "rótulas", "rotulas", "bujes", "dirección", "direccion",
+    ],
+    visible: true,
   },
   {
     clave: "general",
     incluye: detallePaquete,
     abierto: false,
+    palabrasClave: [
+      "mantenimiento general", "general", "paquete", "promoción", "promocion", "descuento",
+      "recomendado",
+    ],
+    visible: true,
   },
 ];
 
@@ -402,3 +431,57 @@ const menuEnlaces = document.getElementById("menu-enlaces");
 botonMenu.addEventListener("click", function () {
   menuEnlaces.classList.toggle("menu-abierto");
 });
+
+// ===== Buscador de servicios =====
+// Compara lo escrito con las palabras clave de cada servicio.
+const campoBuscador = document.getElementById("buscador-servicios");
+const mensajeSinResultados = document.getElementById("sin-resultados");
+let mensajeVisible = false;
+
+function filtrarServicios() {
+  const texto = campoBuscador.value.trim();
+  let encontrados = 0;
+
+  for (let i = 0; i < servicios.length; i++) {
+    const servicio = servicios[i];
+    let coincide = false;
+
+    if (texto === "") {
+      // Campo vacío: se muestran todas las tarjetas.
+      coincide = true;
+    } else {
+      for (let j = 0; j < servicio.palabrasClave.length; j++) {
+        if (servicio.palabrasClave[j] === texto) {
+          coincide = true;
+        }
+      }
+    }
+
+    if (coincide) {
+      encontrados++;
+    }
+
+    // Solo se cambia la clase cuando la tarjeta debe pasar de visible a oculta o al revés.
+    if (coincide !== servicio.visible) {
+      document.getElementById("tarjeta-" + servicio.clave).classList.toggle("oculta");
+      servicio.visible = coincide;
+    }
+  }
+
+  // Mensaje cuando ninguna tarjeta coincide.
+  let sinResultados = false;
+
+  if (encontrados === 0) {
+    sinResultados = true;
+    mensajeSinResultados.textContent =
+      "No encontramos servicios para «" + texto + "». Prueba con aceite, frenos, llantas o motor.";
+  }
+
+  if (sinResultados !== mensajeVisible) {
+    mensajeSinResultados.classList.toggle("visible");
+    mensajeVisible = sinResultados;
+  }
+}
+
+// El evento input se dispara con cada letra que se escribe o se borra.
+campoBuscador.addEventListener("input", filtrarServicios);

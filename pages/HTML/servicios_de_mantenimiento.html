@@ -55,8 +55,17 @@
     <section class="catalogo">
       <h2>Servicios de mantenimiento</h2>
 
+      <!-- Buscador: filtra las tarjetas mientras se escribe -->
+      <div class="buscador">
+        <label for="buscador-servicios">Buscar servicio</label>
+        <input type="text" id="buscador-servicios" placeholder="Ej.: aceite, frenos, llantas o motor" autocomplete="off" />
+        <p class="buscador-ayuda">Escribe una palabra completa en minúsculas.</p>
+      </div>
+
+      <p class="sin-resultados" id="sin-resultados"></p>
+
       <div class="servicios">
-        <article class="tarjeta">
+        <article id="tarjeta-aceite" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/aceite.jpg" alt="Cambio de aceite" />
 
           <div class="contenido-tarjeta">
@@ -77,7 +86,7 @@
           </div>
         </article>
 
-        <article class="tarjeta">
+        <article id="tarjeta-frenos" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/frenos.jpg" alt="Revisión de frenos" />
 
           <div class="contenido-tarjeta">
@@ -98,7 +107,7 @@
           </div>
         </article>
 
-        <article class="tarjeta">
+        <article id="tarjeta-alineacion" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/alineacion.jpg" alt="Alineación y balanceo" />
 
           <div class="contenido-tarjeta">
@@ -121,7 +130,7 @@
           </div>
         </article>
 
-        <article class="tarjeta">
+        <article id="tarjeta-motor" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/motor.jpg" alt="Afinamiento de motor" />
 
           <div class="contenido-tarjeta">
@@ -145,7 +154,7 @@
           </div>
         </article>
 
-        <article class="tarjeta">
+        <article id="tarjeta-suspension" class="tarjeta">
           <img src="../../assets/img/servicios_de_mantenimiento/suspension.jpg" alt="Revisión de suspensión" />
 
           <div class="contenido-tarjeta">
