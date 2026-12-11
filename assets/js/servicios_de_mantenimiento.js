@@ -494,19 +494,27 @@ campoBuscador.addEventListener("input", filtrarServicios);
 
 // ===== Servicios favoritos =====
 // Cada favorito es un objeto { clave, nombre } guardado en este array.
-const favoritos = [];
+// Es let porque al eliminar un favorito se reemplaza por un array nuevo.
+let favoritos = [];
 const listaFavoritos = document.getElementById("lista-favoritos");
 const estadoFavoritos = document.getElementById("estado-favoritos");
 
-function agregarFavorito(servicio, botonFavorito) {
-  // Revisa si el servicio ya está en la lista para no repetirlo.
-  let repetido = false;
+// Devuelve true si el servicio ya está en favoritos.
+function estaEnFavoritos(clave) {
+  let encontrado = false;
 
   for (let i = 0; i < favoritos.length; i++) {
-    if (favoritos[i].clave === servicio.clave) {
-      repetido = true;
+    if (favoritos[i].clave === clave) {
+      encontrado = true;
     }
   }
+
+  return encontrado;
+}
+
+function agregarFavorito(servicio, botonFavorito) {
+  // Revisa si el servicio ya está en la lista para no repetirlo.
+  const repetido = estaEnFavoritos(servicio.clave);
 
   if (repetido) {
     estadoFavoritos.textContent = "«" + servicio.nombre + "» ya está en tus favoritos.";
@@ -526,8 +534,42 @@ function agregarFavorito(servicio, botonFavorito) {
   }
 }
 
+// Quita un servicio: arma un array nuevo con todos los favoritos menos ese.
+function quitarFavorito(servicio, botonFavorito) {
+  const nuevosFavoritos = [];
+
+  for (let i = 0; i < favoritos.length; i++) {
+    if (favoritos[i].clave !== servicio.clave) {
+      nuevosFavoritos.push(favoritos[i]);
+    }
+  }
+
+  favoritos = nuevosFavoritos;
+  guardarFavoritos();
+
+  // El corazón lleno vuelve a estar vacío.
+  botonFavorito.textContent = "♡";
+
+  dibujarListaFavoritos();
+  mostrarCantidadFavoritos();
+}
+
+// Vacía la lista de la página y la vuelve a crear desde el array.
+function dibujarListaFavoritos() {
+  listaFavoritos.textContent = "";
+
+  for (let i = 0; i < favoritos.length; i++) {
+    const elemento = document.createElement("li");
+    elemento.textContent = favoritos[i].nombre;
+    listaFavoritos.appendChild(elemento);
+  }
+}
+
 function mostrarCantidadFavoritos() {
-  if (favoritos.length === 1) {
+  if (favoritos.length === 0) {
+    estadoFavoritos.textContent =
+      "Aún no tienes favoritos. Presiona el ♡ de una tarjeta para guardar el servicio aquí.";
+  } else if (favoritos.length === 1) {
     estadoFavoritos.textContent = "Tienes 1 servicio favorito.";
   } else {
     estadoFavoritos.textContent = "Tienes " + favoritos.length + " servicios favoritos.";
@@ -568,12 +610,17 @@ function restaurarFavoritos() {
 }
 
 // Conecta el corazón de cada tarjeta con su servicio.
+// Primer clic: agrega (♡ → ♥). Siguiente clic: elimina (♥ → ♡).
 for (let i = 0; i < servicios.length; i++) {
   const servicio = servicios[i];
   const botonFavorito = document.getElementById("favorito-" + servicio.clave);
 
   botonFavorito.addEventListener("click", function () {
-    agregarFavorito(servicio, botonFavorito);
+    if (estaEnFavoritos(servicio.clave)) {
+      quitarFavorito(servicio, botonFavorito);
+    } else {
+      agregarFavorito(servicio, botonFavorito);
+    }
   });
 }
 
