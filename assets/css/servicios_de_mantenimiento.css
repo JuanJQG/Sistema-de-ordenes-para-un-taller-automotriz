@@ -64,6 +64,9 @@ body {
   display: none;
   flex-direction: column;
   gap: 8px;
+  /* En tablet (768px) evita botones de menú demasiado anchos */
+  max-width: 480px;
+  margin: 0 auto;
   padding: 4px 16px 16px;
 }
 
@@ -586,6 +589,8 @@ body {
 }
 
 .opcion-precio {
+  /* El precio no se encoge: evita "S/" y el monto en líneas separadas (320px) */
+  flex-shrink: 0;
   color: #445668;
   font-weight: 600;
 }
@@ -821,6 +826,7 @@ body {
     flex-direction: row;
     justify-content: center;
     flex-wrap: wrap;
+    max-width: 100%;
     padding: 12px 16px;
   }
 
