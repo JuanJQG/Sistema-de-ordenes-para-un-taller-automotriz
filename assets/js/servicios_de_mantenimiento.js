@@ -326,6 +326,7 @@ document.getElementById("boton-limpiar").addEventListener("click", function () {
     desmarcarServicio(serviciosCotizador[i]);
   }
   actualizarCotizacion();
+  quitarCotizacionDeAgenda();
 });
 
 // ===== Integración con Agenda tu Cita =====
@@ -377,6 +378,23 @@ function armarResumen() {
     " % (S/ " + cotizacionActual.ahorro.toFixed(2) + ")" +
     ". Total: S/ " + cotizacionActual.total.toFixed(2) + "."
   );
+}
+
+// Al limpiar el cotizador: si Agenda todavía tiene nuestra última cotización
+// sin cambios, se borra solo ese texto. Los demás datos del cliente se conservan
+// y, si el cliente escribió su propia descripción, tampoco se toca.
+function quitarCotizacionDeAgenda() {
+  const borradorGuardado = localStorage.getItem(claveBorradorAgenda);
+  const resumenAnterior = localStorage.getItem(claveResumenEnviado);
+
+  if (borradorGuardado !== null && resumenAnterior !== null) {
+    const borrador = JSON.parse(borradorGuardado);
+
+    if (borrador.problema === resumenAnterior) {
+      borrador.problema = "";
+      localStorage.setItem(claveBorradorAgenda, JSON.stringify(borrador));
+    }
+  }
 }
 
 botonAgendarCotizacion.addEventListener("click", function (evento) {
