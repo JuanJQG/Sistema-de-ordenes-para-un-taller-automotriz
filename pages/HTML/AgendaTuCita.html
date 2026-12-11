@@ -39,9 +39,7 @@
     <div class="form-container">
       <h2>Agendar Orden de Servicio - PitStop Control</h2>
 
-      <!-- CAMBIADO: Se agregó id="form-cita" para usarlo en JS -->
       <form action="#" method="POST" id="form-cita">
-        <!--POST mandar datos-->
 
         <!-- Nombre -->
         <div class="form-group">
@@ -126,14 +124,12 @@
             title="Ej. ABC-123"
             oninput="formatearPlaca(this)"
           />
-          <!--Sirve oninput para llamar solo al guion-->
         </div>
 
         <!-- Marca del Vehículo -->
         <div class="form-group">
           <label for="marca-vehiculo">Marca de Vehículo *</label>
           <select id="marca-vehiculo" name="marca_vehiculo" required>
-            <!-- CAMBIADO: Se agregó disabled selected para que funcione el required -->
             <option value="" disabled selected>Selecciona una marca</option>
             <option value="kia">Kia</option>
             <option value="hyundai">Hyundai</option>
@@ -156,7 +152,7 @@
           </select>
         </div>
 
-        <!-- Repuesto o Sistema de Interés -->
+        <!-- Repuesto -->
         <div class="form-group">
           <label for="repuesto">Pieza o Sistema de Repuesto Relacionado</label>
           <select id="repuesto" name="repuesto">
@@ -215,7 +211,7 @@
           />
         </div>
 
-        <!-- Cuadro de texto para el problema -->
+        <!-- texto para el problema -->
         <div class="form-group full-width">
           <label for="problema">Descripción del Problema del Vehículo *</label>
           <textarea
@@ -227,7 +223,7 @@
           ></textarea>
         </div>
 
-        <!-- Advertencia en letras rojas -->
+        <!-- Advertencia -->
         <div class="form-group full-width">
           <p class="advertencia">
             ⚠️ Advertencia: Por favor, verifique que toda la información
@@ -241,12 +237,10 @@
           Enviar Orden de Servicio
         </button>
 
-        <!-- AGREGADO: Botones de Limpiar y Guardar -->
+        <!-- Botones de Limpiar y Guardar -->
         <div class="form-buttons full-width">
-          <!-- Botón Limpiar: type="reset" borra todo el formulario solo -->
           <button type="reset" class="btn-limpiar">Limpiar Formulario</button>
 
-          <!-- AGREGADO: Botón Guardar YA FUNCIONAL, guarda en localStorage -->
           <button type="button" id="btn-guardar" class="btn-guardar">
             Guardar Borrador
           </button>
@@ -265,14 +259,12 @@
       </div>
     </footer>
 
-    <!-- AGREGADO: Script para marca, fecha min/max y Guardar Borrador con localStorage -->
     <script>
       const form = document.getElementById("form-cita");
       const selectMarca = document.getElementById("marca-vehiculo");
       const fechaInput = document.getElementById("fecha-cita");
       const btnGuardar = document.getElementById("btn-guardar");
 
-      // Pone el "-" solo en la placa
       function formatearPlaca(input) {
         let v = input.value
           .toUpperCase()
@@ -284,59 +276,55 @@
         input.value = v;
       }
 
-      // 1. Lee ?marca=kia de la URL y lo selecciona en el form
+      // Lee la marca y lo selecciona en el form
       const params = new URLSearchParams(window.location.search);
       const marcaElegida = params.get("marca");
       if (marcaElegida && selectMarca) {
         selectMarca.value = marcaElegida.toLowerCase();
       }
 
-      // 2. Fecha: mínimo = hoy, máximo = hoy + 3 meses
+      // Fecha: mínimo = hoy, máximo = hoy + 3 meses
       if (fechaInput) {
         const ahora = new Date();
         ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
         fechaInput.min = ahora.toISOString().slice(0, 16);
 
-        // CAMBIADO: Máximo de 3 meses después de hoy
         const maxFecha = new Date(ahora);
         maxFecha.setMonth(maxFecha.getMonth() + 3);
         fechaInput.max = maxFecha.toISOString().slice(0, 16);
       }
 
-      // 3. Al entrar, si hay un borrador guardado, lo carga
+      // Al entrar, si hay un borrador guardado, lo carga
       const borradorGuardado = localStorage.getItem("borrador_cita");
       if (borradorGuardado) {
         const datos = JSON.parse(borradorGuardado);
-        // Recorre cada dato guardado y lo pone en su campo
         for (const clave in datos) {
           const campo = form.elements[clave];
           if (campo) campo.value = datos[clave];
         }
-        // Si venías de la página de marcas, la marca de la URL manda sobre el borrador
         if (marcaElegida && selectMarca) {
           selectMarca.value = marcaElegida.toLowerCase();
         }
       }
 
-      // 4. Botón Guardar Borrador: guarda todo el form en localStorage
+      // Guardar Borrador: guarda todo el form en localStorage
       btnGuardar.addEventListener("click", function () {
         const datos = {};
-        // FormData agarra todos los campos con name="" del form
         const formData = new FormData(form);
         formData.forEach(function (valor, clave) {
           datos[clave] = valor;
         });
-        // JSON.stringify convierte el objeto a texto para poder guardarlo
+        // convierte el objeto a texto para poder guardarlo
         localStorage.setItem("borrador_cita", JSON.stringify(datos));
         alert("Borrador guardado. Puedes cerrar la página y volver después.");
       });
 
-      // 5. Si aprietas Limpiar, también borra el borrador guardado
+      //si pones Limpiar, también borra el borrador guardado
       form.addEventListener("reset", function () {
         localStorage.removeItem("borrador_cita");
       });
 
-      // 6. Si envías el form, también borra el borrador porque ya no se necesita
+      // Si envías el form, borra el borrador 
       form.addEventListener("submit", function () {
         localStorage.removeItem("borrador_cita");
       });
