@@ -393,3 +393,12 @@ botonAgendarCotizacion.addEventListener("click", function (evento) {
 // Al abrir la página: recupera la selección guardada y calcula.
 restaurarSeleccion();
 actualizarCotizacion();
+
+// ===== Menú hamburguesa =====
+// En celulares, cada clic en el botón muestra u oculta los enlaces.
+const botonMenu = document.getElementById("boton-menu");
+const menuEnlaces = document.getElementById("menu-enlaces");
+
+botonMenu.addEventListener("click", function () {
+  menuEnlaces.classList.toggle("menu-abierto");
+});

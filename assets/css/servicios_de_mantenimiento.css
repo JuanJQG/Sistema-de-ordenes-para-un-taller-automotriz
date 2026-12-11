@@ -39,12 +39,37 @@ body {
   background-color: #34495e;
 }
 
-.navbar ul {
+/* ===== Menú hamburguesa (celulares) ===== */
+.boton-menu {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 auto;
   padding: 12px 16px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.boton-menu span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: white;
+}
+
+/* En celular los enlaces empiezan ocultos y se apilan en columna */
+.navbar ul {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 16px 16px;
+}
+
+/* El JavaScript agrega o quita esta clase al presionar el botón */
+.navbar ul.menu-abierto {
+  display: flex;
 }
 
 .navbar li {
@@ -52,6 +77,8 @@ body {
 }
 
 .navbar a {
+  width: 100%;
+  text-align: center;
   padding: 9px 12px;
   border: 1px solid #3b7ca8;
   border-radius: 6px;
@@ -104,12 +131,10 @@ body {
   gap: 16px;
   margin-top: 150px;
   padding: 110px 24px 30px;
-  background: linear-gradient(
-    to bottom,
-    rgba(44, 62, 80, 0) 0,
-    rgba(44, 62, 80, 0.9) 100px,
-    #2c3e50 150px
-  );
+  background: linear-gradient(to bottom,
+      rgba(44, 62, 80, 0) 0,
+      rgba(44, 62, 80, 0.9) 100px,
+      #2c3e50 150px);
 }
 
 .hero h2 {
@@ -633,12 +658,10 @@ body {
     width: 56%;
     margin-top: 0;
     padding: 32px;
-    background: linear-gradient(
-      to right,
-      #2c3e50 45%,
-      rgba(44, 62, 80, 0.8) 70%,
-      rgba(44, 62, 80, 0) 100%
-    );
+    background: linear-gradient(to right,
+        #2c3e50 45%,
+        rgba(44, 62, 80, 0.8) 70%,
+        rgba(44, 62, 80, 0) 100%);
   }
 
   .hero-imagen {
@@ -661,6 +684,25 @@ body {
 
   .resumen {
     width: 40%;
+  }
+}
+
+/* Computadora: mismo punto de corte que Inicio (hasta 768px es celular) */
+@media (min-width: 769px) {
+  .boton-menu {
+    display: none;
+  }
+
+  .navbar ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .navbar a {
+    width: auto;
   }
 }
 

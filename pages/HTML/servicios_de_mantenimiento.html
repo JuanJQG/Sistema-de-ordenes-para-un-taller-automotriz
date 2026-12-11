@@ -1,380 +1,291 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Servicios de Mantenimiento - PitStop Control</title>
-    <link
-      rel="stylesheet"
-      href="../../assets/css/servicios_de_mantenimiento.css"
-    />
-  </head>
 
-  <body>
-    <header class="header">
-      <h1>PitStop Control</h1>
-      <p>Sistema de Órdenes Automotrices</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios de Mantenimiento - PitStop Control</title>
+  <link rel="stylesheet" href="../../assets/css/servicios_de_mantenimiento.css" />
+</head>
 
-      <nav class="navbar">
-        <ul>
-          <li><a href="../../index.html">Inicio</a></li>
-          <li>
-            <a href="./servicios_de_mantenimiento.html" class="active">
-              Servicios de Mantenimiento
-            </a>
-          </li>
-          <li><a href="./vehiculos.html">Vehículos</a></li>
-          <li><a href="./AgendaTuCita.html">Agenda tu Cita</a></li>
-          <li><a href="./Historial.html">Historial</a></li>
-        </ul>
-      </nav>
-    </header>
+<body>
+  <header class="header">
+    <h1>PitStop Control</h1>
+    <p>Sistema de Órdenes Automotrices</p>
 
-    <main class="contenido">
-      <section class="hero">
-        <div class="hero-texto">
-          <h2>
-            <span>Pon tu auto</span>
-            <span class="hero-acento">a punto</span>
-          </h2>
-          <p>
-            Del cambio de aceite a la revisión general, encuentra el servicio
-            que necesita tu vehículo.
-          </p>
-          <a href="./AgendaTuCita.html" class="boton boton-agendar"
-            >Agenda tu cita</a
-          >
-        </div>
-        <img
-          class="hero-imagen"
-          src="../../assets/img/servicios_de_mantenimiento/portada-taller.jpg"
-          alt="Mecánico sonriente revisa los frenos de un auto en el elevador del taller"
-        />
-      </section>
+    <nav class="navbar">
+      <!-- Botón hamburguesa: solo se ve en celulares -->
+      <button type="button" class="boton-menu" id="boton-menu" aria-label="Abrir o cerrar el menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <section class="catalogo">
-        <h2>Servicios de mantenimiento</h2>
+      <ul id="menu-enlaces">
+        <li><a href="../../index.html">Inicio</a></li>
+        <li>
+          <a href="./servicios_de_mantenimiento.html" class="active">
+            Servicios de Mantenimiento
+          </a>
+        </li>
+        <li><a href="./vehiculos.html">Vehículos</a></li>
+        <li><a href="./AgendaTuCita.html">Agenda tu Cita</a></li>
+        <li><a href="./Historial.html">Historial</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        <div class="servicios">
-          <article class="tarjeta">
-            <img
-              src="../../assets/img/servicios_de_mantenimiento/aceite.jpg"
-              alt="Cambio de aceite"
-            />
-
-            <div class="contenido-tarjeta">
-              <p class="numero">01</p>
-              <h3>Cambio de aceite</h3>
-              <p>Cambiamos el aceite para mantener el motor en buen estado.</p>
-              <button
-                type="button"
-                class="boton-detalles"
-                id="boton-detalles-aceite"
-              >
-                Ver detalles
-              </button>
-              <p class="detalles" id="detalles-aceite"></p>
-              <div class="precios">
-                <p class="precio-referencial">Precio referencial</p>
-                <p class="precio">
-                  Desde S/ <strong id="precio-aceite">—</strong>
-                </p>
-              </div>
-              <a
-                href="#cotizador"
-                class="boton boton-cotizar"
-                id="cotizar-aceite"
-                >Cotizar</a
-              >
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <img
-              src="../../assets/img/servicios_de_mantenimiento/frenos.jpg"
-              alt="Revisión de frenos"
-            />
-
-            <div class="contenido-tarjeta">
-              <p class="numero">02</p>
-              <h3>Revisión de frenos</h3>
-              <p>Revisamos el sistema de frenos para una conducción segura.</p>
-              <button
-                type="button"
-                class="boton-detalles"
-                id="boton-detalles-frenos"
-              >
-                Ver detalles
-              </button>
-              <p class="detalles" id="detalles-frenos"></p>
-              <div class="precios">
-                <p class="precio-referencial">Precio referencial</p>
-                <p class="precio">
-                  Desde S/ <strong id="precio-frenos">—</strong>
-                </p>
-              </div>
-              <a
-                href="#cotizador"
-                class="boton boton-cotizar"
-                id="cotizar-frenos"
-                >Cotizar</a
-              >
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <img
-              src="../../assets/img/servicios_de_mantenimiento/alineacion.jpg"
-              alt="Alineación y balanceo"
-            />
-
-            <div class="contenido-tarjeta">
-              <p class="numero">03</p>
-              <h3>Alineación y balanceo</h3>
-              <p>
-                Ajustamos las ruedas para mejorar la estabilidad del vehículo.
-              </p>
-              <button
-                type="button"
-                class="boton-detalles"
-                id="boton-detalles-alineacion"
-              >
-                Ver detalles
-              </button>
-              <p class="detalles" id="detalles-alineacion"></p>
-              <div class="precios">
-                <p class="precio-referencial">Precio referencial</p>
-                <p class="precio">
-                  Desde S/ <strong id="precio-alineacion">—</strong>
-                </p>
-              </div>
-              <a
-                href="#cotizador"
-                class="boton boton-cotizar"
-                id="cotizar-alineacion"
-                >Cotizar</a
-              >
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <img
-              src="../../assets/img/servicios_de_mantenimiento/motor.jpg"
-              alt="Afinamiento de motor"
-            />
-
-            <div class="contenido-tarjeta">
-              <p class="numero">04</p>
-              <h3>Afinamiento de motor</h3>
-              <p>
-                Revisamos los componentes del motor para mejorar su
-                funcionamiento.
-              </p>
-              <button
-                type="button"
-                class="boton-detalles"
-                id="boton-detalles-motor"
-              >
-                Ver detalles
-              </button>
-              <p class="detalles" id="detalles-motor"></p>
-              <div class="precios">
-                <p class="precio-referencial">Precio referencial</p>
-                <p class="precio">
-                  Desde S/ <strong id="precio-motor">—</strong>
-                </p>
-              </div>
-              <a
-                href="#cotizador"
-                class="boton boton-cotizar"
-                id="cotizar-motor"
-                >Cotizar</a
-              >
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <img
-              src="../../assets/img/servicios_de_mantenimiento/suspension.jpg"
-              alt="Revisión de suspensión"
-            />
-
-            <div class="contenido-tarjeta">
-              <p class="numero">05</p>
-              <h3>Revisión de suspensión</h3>
-              <p>
-                Verificamos los amortiguadores y componentes de la suspensión.
-              </p>
-              <button
-                type="button"
-                class="boton-detalles"
-                id="boton-detalles-suspension"
-              >
-                Ver detalles
-              </button>
-              <p class="detalles" id="detalles-suspension"></p>
-              <div class="precios">
-                <p class="precio-referencial">Precio referencial</p>
-                <p class="precio">
-                  Desde S/ <strong id="precio-suspension">—</strong>
-                </p>
-              </div>
-              <a
-                href="#cotizador"
-                class="boton boton-cotizar"
-                id="cotizar-suspension"
-                >Cotizar</a
-              >
-            </div>
-          </article>
-
-          <article id="tarjeta-general" class="tarjeta">
-            <img
-              src="../../assets/img/servicios_de_mantenimiento/general.jpg"
-              alt="Mantenimiento general"
-            />
-
-            <div class="contenido-tarjeta">
-              <div class="encabezado-tarjeta">
-                <p class="numero">06</p>
-                <span
-                  id="etiqueta-recomendada"
-                  class="etiqueta-recomendada"
-                ></span>
-              </div>
-              <h3>Mantenimiento general</h3>
-              <p>
-                Paquete que incluye los cinco servicios: cambio de aceite,
-                frenos, alineación y balanceo, afinamiento de motor y
-                suspensión.
-              </p>
-              <button
-                type="button"
-                class="boton-detalles"
-                id="boton-detalles-general"
-              >
-                Ver detalles
-              </button>
-              <p class="detalles" id="detalles-general"></p>
-              <div class="precios">
-                <p class="precio-referencial">Precio referencial</p>
-                <div class="promocion">
-                  <p>
-                    Antes <del>S/ <span id="precio-anterior">—</span></del>
-                  </p>
-                  <p class="ahorro">
-                    Ahorra S/ <span id="monto-descuento">—</span>
-                  </p>
-                </div>
-                <p class="precio">
-                  Desde S/ <strong id="precio-general">—</strong>
-                </p>
-              </div>
-              <a
-                href="#cotizador"
-                class="boton boton-cotizar"
-                id="cotizar-general"
-                >Cotizar</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="cotizador" id="cotizador">
-        <h2>Arma tu mantenimiento</h2>
-        <p class="cotizador-intro">
-          Elige los servicios que necesitas. Si eliges los cinco, obtienes
-          <strong><span id="cotizador-porcentaje">—</span> % de descuento</strong>.
+  <main class="contenido">
+    <section class="hero">
+      <div class="hero-texto">
+        <h2>
+          <span>Pon tu auto</span>
+          <span class="hero-acento">a punto</span>
+        </h2>
+        <p>
+          Del cambio de aceite a la revisión general, encuentra el servicio
+          que necesita tu vehículo.
         </p>
+        <a href="./AgendaTuCita.html" class="boton boton-agendar">Agenda tu cita</a>
+      </div>
+      <img class="hero-imagen" src="../../assets/img/servicios_de_mantenimiento/portada-taller.jpg"
+        alt="Mecánico sonriente revisa los frenos de un auto en el elevador del taller" />
+    </section>
 
-        <div class="cotizador-contenido">
-          <div class="opciones">
-            <button type="button" class="opcion" id="opcion-aceite">
-              <span class="opcion-check">✓</span>
-              <span class="opcion-nombre">Cambio de aceite</span>
-              <span class="opcion-precio"
-                >S/ <span id="opcion-precio-aceite">—</span></span
-              >
-            </button>
-            <button type="button" class="opcion" id="opcion-frenos">
-              <span class="opcion-check">✓</span>
-              <span class="opcion-nombre">Revisión de frenos</span>
-              <span class="opcion-precio"
-                >S/ <span id="opcion-precio-frenos">—</span></span
-              >
-            </button>
-            <button type="button" class="opcion" id="opcion-alineacion">
-              <span class="opcion-check">✓</span>
-              <span class="opcion-nombre">Alineación y balanceo</span>
-              <span class="opcion-precio"
-                >S/ <span id="opcion-precio-alineacion">—</span></span
-              >
-            </button>
-            <button type="button" class="opcion" id="opcion-motor">
-              <span class="opcion-check">✓</span>
-              <span class="opcion-nombre">Afinamiento de motor</span>
-              <span class="opcion-precio"
-                >S/ <span id="opcion-precio-motor">—</span></span
-              >
-            </button>
-            <button type="button" class="opcion" id="opcion-suspension">
-              <span class="opcion-check">✓</span>
-              <span class="opcion-nombre">Revisión de suspensión</span>
-              <span class="opcion-precio"
-                >S/ <span id="opcion-precio-suspension">—</span></span
-              >
-            </button>
-          </div>
+    <section class="catalogo">
+      <h2>Servicios de mantenimiento</h2>
 
-          <div class="resumen" id="resumen-cotizador">
-            <h3>Tu cotización</h3>
-            <p class="resumen-contador">
-              <strong id="cantidad-seleccionada">0</strong> de
-              <span id="total-servicios">—</span> servicios seleccionados
-            </p>
-            <p class="resumen-estado" id="resumen-estado"></p>
-            <p class="resumen-fila">
-              Subtotal <strong id="resumen-subtotal">—</strong>
-            </p>
-            <p class="resumen-fila">
-              Descuento <strong id="resumen-descuento">—</strong>
-            </p>
-            <p class="resumen-fila resumen-ahorro">
-              Ahorro <strong id="resumen-ahorro">—</strong>
-            </p>
-            <p class="resumen-fila resumen-total">
-              Precio final <strong id="resumen-precio">—</strong>
-            </p>
-            <div class="aviso-agenda" id="aviso-agenda">
-              <p id="aviso-titulo"></p>
-              <p class="aviso-resumen" id="aviso-resumen"></p>
+      <div class="servicios">
+        <article class="tarjeta">
+          <img src="../../assets/img/servicios_de_mantenimiento/aceite.jpg" alt="Cambio de aceite" />
+
+          <div class="contenido-tarjeta">
+            <p class="numero">01</p>
+            <h3>Cambio de aceite</h3>
+            <p>Cambiamos el aceite para mantener el motor en buen estado.</p>
+            <button type="button" class="boton-detalles" id="boton-detalles-aceite">
+              Ver detalles
+            </button>
+            <p class="detalles" id="detalles-aceite"></p>
+            <div class="precios">
+              <p class="precio-referencial">Precio referencial</p>
+              <p class="precio">
+                Desde S/ <strong id="precio-aceite">—</strong>
+              </p>
             </div>
-            <div class="resumen-acciones">
-              <button type="button" class="boton-limpiar" id="boton-limpiar">
-                Limpiar selección
-              </button>
-              <a
-                href="./AgendaTuCita.html"
-                class="boton boton-agendar"
-                id="boton-agendar-cotizacion"
-                >Agenda tu cita</a
-              >
-            </div>
+            <a href="#cotizador" class="boton boton-cotizar" id="cotizar-aceite">Cotizar</a>
           </div>
-        </div>
-      </section>
-    </main>
+        </article>
 
-    <footer class="footer">
-      <p>
-        © 2026 PitStop Control - Taller Automotriz. Todos los derechos
-        reservados.
+        <article class="tarjeta">
+          <img src="../../assets/img/servicios_de_mantenimiento/frenos.jpg" alt="Revisión de frenos" />
+
+          <div class="contenido-tarjeta">
+            <p class="numero">02</p>
+            <h3>Revisión de frenos</h3>
+            <p>Revisamos el sistema de frenos para una conducción segura.</p>
+            <button type="button" class="boton-detalles" id="boton-detalles-frenos">
+              Ver detalles
+            </button>
+            <p class="detalles" id="detalles-frenos"></p>
+            <div class="precios">
+              <p class="precio-referencial">Precio referencial</p>
+              <p class="precio">
+                Desde S/ <strong id="precio-frenos">—</strong>
+              </p>
+            </div>
+            <a href="#cotizador" class="boton boton-cotizar" id="cotizar-frenos">Cotizar</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img src="../../assets/img/servicios_de_mantenimiento/alineacion.jpg" alt="Alineación y balanceo" />
+
+          <div class="contenido-tarjeta">
+            <p class="numero">03</p>
+            <h3>Alineación y balanceo</h3>
+            <p>
+              Ajustamos las ruedas para mejorar la estabilidad del vehículo.
+            </p>
+            <button type="button" class="boton-detalles" id="boton-detalles-alineacion">
+              Ver detalles
+            </button>
+            <p class="detalles" id="detalles-alineacion"></p>
+            <div class="precios">
+              <p class="precio-referencial">Precio referencial</p>
+              <p class="precio">
+                Desde S/ <strong id="precio-alineacion">—</strong>
+              </p>
+            </div>
+            <a href="#cotizador" class="boton boton-cotizar" id="cotizar-alineacion">Cotizar</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img src="../../assets/img/servicios_de_mantenimiento/motor.jpg" alt="Afinamiento de motor" />
+
+          <div class="contenido-tarjeta">
+            <p class="numero">04</p>
+            <h3>Afinamiento de motor</h3>
+            <p>
+              Revisamos los componentes del motor para mejorar su
+              funcionamiento.
+            </p>
+            <button type="button" class="boton-detalles" id="boton-detalles-motor">
+              Ver detalles
+            </button>
+            <p class="detalles" id="detalles-motor"></p>
+            <div class="precios">
+              <p class="precio-referencial">Precio referencial</p>
+              <p class="precio">
+                Desde S/ <strong id="precio-motor">—</strong>
+              </p>
+            </div>
+            <a href="#cotizador" class="boton boton-cotizar" id="cotizar-motor">Cotizar</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img src="../../assets/img/servicios_de_mantenimiento/suspension.jpg" alt="Revisión de suspensión" />
+
+          <div class="contenido-tarjeta">
+            <p class="numero">05</p>
+            <h3>Revisión de suspensión</h3>
+            <p>
+              Verificamos los amortiguadores y componentes de la suspensión.
+            </p>
+            <button type="button" class="boton-detalles" id="boton-detalles-suspension">
+              Ver detalles
+            </button>
+            <p class="detalles" id="detalles-suspension"></p>
+            <div class="precios">
+              <p class="precio-referencial">Precio referencial</p>
+              <p class="precio">
+                Desde S/ <strong id="precio-suspension">—</strong>
+              </p>
+            </div>
+            <a href="#cotizador" class="boton boton-cotizar" id="cotizar-suspension">Cotizar</a>
+          </div>
+        </article>
+
+        <article id="tarjeta-general" class="tarjeta">
+          <img src="../../assets/img/servicios_de_mantenimiento/general.jpg" alt="Mantenimiento general" />
+
+          <div class="contenido-tarjeta">
+            <div class="encabezado-tarjeta">
+              <p class="numero">06</p>
+              <span id="etiqueta-recomendada" class="etiqueta-recomendada"></span>
+            </div>
+            <h3>Mantenimiento general</h3>
+            <p>
+              Paquete que incluye los cinco servicios: cambio de aceite,
+              frenos, alineación y balanceo, afinamiento de motor y
+              suspensión.
+            </p>
+            <button type="button" class="boton-detalles" id="boton-detalles-general">
+              Ver detalles
+            </button>
+            <p class="detalles" id="detalles-general"></p>
+            <div class="precios">
+              <p class="precio-referencial">Precio referencial</p>
+              <div class="promocion">
+                <p>
+                  Antes <del>S/ <span id="precio-anterior">—</span></del>
+                </p>
+                <p class="ahorro">
+                  Ahorra S/ <span id="monto-descuento">—</span>
+                </p>
+              </div>
+              <p class="precio">
+                Desde S/ <strong id="precio-general">—</strong>
+              </p>
+            </div>
+            <a href="#cotizador" class="boton boton-cotizar" id="cotizar-general">Cotizar</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cotizador" id="cotizador">
+      <h2>Arma tu mantenimiento</h2>
+      <p class="cotizador-intro">
+        Elige los servicios que necesitas. Si eliges los cinco, obtienes
+        <strong><span id="cotizador-porcentaje">—</span> % de descuento</strong>.
       </p>
 
-      <p>Lunes a Sábado 8:00 AM – 6:00 PM | soporte@pitstopcontrol.com</p>
-    </footer>
+      <div class="cotizador-contenido">
+        <div class="opciones">
+          <button type="button" class="opcion" id="opcion-aceite">
+            <span class="opcion-check">✓</span>
+            <span class="opcion-nombre">Cambio de aceite</span>
+            <span class="opcion-precio">S/ <span id="opcion-precio-aceite">—</span></span>
+          </button>
+          <button type="button" class="opcion" id="opcion-frenos">
+            <span class="opcion-check">✓</span>
+            <span class="opcion-nombre">Revisión de frenos</span>
+            <span class="opcion-precio">S/ <span id="opcion-precio-frenos">—</span></span>
+          </button>
+          <button type="button" class="opcion" id="opcion-alineacion">
+            <span class="opcion-check">✓</span>
+            <span class="opcion-nombre">Alineación y balanceo</span>
+            <span class="opcion-precio">S/ <span id="opcion-precio-alineacion">—</span></span>
+          </button>
+          <button type="button" class="opcion" id="opcion-motor">
+            <span class="opcion-check">✓</span>
+            <span class="opcion-nombre">Afinamiento de motor</span>
+            <span class="opcion-precio">S/ <span id="opcion-precio-motor">—</span></span>
+          </button>
+          <button type="button" class="opcion" id="opcion-suspension">
+            <span class="opcion-check">✓</span>
+            <span class="opcion-nombre">Revisión de suspensión</span>
+            <span class="opcion-precio">S/ <span id="opcion-precio-suspension">—</span></span>
+          </button>
+        </div>
 
-    <script src="../../assets/js/servicios_de_mantenimiento.js"></script>
-  </body>
+        <div class="resumen" id="resumen-cotizador">
+          <h3>Tu cotización</h3>
+          <p class="resumen-contador">
+            <strong id="cantidad-seleccionada">0</strong> de
+            <span id="total-servicios">—</span> servicios seleccionados
+          </p>
+          <p class="resumen-estado" id="resumen-estado"></p>
+          <p class="resumen-fila">
+            Subtotal <strong id="resumen-subtotal">—</strong>
+          </p>
+          <p class="resumen-fila">
+            Descuento <strong id="resumen-descuento">—</strong>
+          </p>
+          <p class="resumen-fila resumen-ahorro">
+            Ahorro <strong id="resumen-ahorro">—</strong>
+          </p>
+          <p class="resumen-fila resumen-total">
+            Precio final <strong id="resumen-precio">—</strong>
+          </p>
+          <div class="aviso-agenda" id="aviso-agenda">
+            <p id="aviso-titulo"></p>
+            <p class="aviso-resumen" id="aviso-resumen"></p>
+          </div>
+          <div class="resumen-acciones">
+            <button type="button" class="boton-limpiar" id="boton-limpiar">
+              Limpiar selección
+            </button>
+            <a href="./AgendaTuCita.html" class="boton boton-agendar" id="boton-agendar-cotizacion">Agenda tu cita</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      © 2026 PitStop Control - Taller Automotriz. Todos los derechos
+      reservados.
+    </p>
+
+    <p>Lunes a Sábado 8:00 AM – 6:00 PM | soporte@pitstopcontrol.com</p>
+  </footer>
+
+  <script src="../../assets/js/servicios_de_mantenimiento.js"></script>
+</body>
+
 </html>
