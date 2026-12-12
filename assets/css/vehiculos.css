@@ -417,26 +417,11 @@ body {
   line-height: 1.4;
 }
 
-.step-1 {
-  border-top-color: #111;
-}
-
-.step-2 {
-  border-top-color: #e63946;
-}
-
-.step-3 {
-  border-top-color: #ffb703;
-}
-
-.step-4 {
-  border-top-color: #111;
-}
-
-.step-5 {
-  border-top-color: #e63946;
-}
-
+.step-1 { border-top-color: #111; }
+.step-2 { border-top-color: #e63946; }
+.step-3 { border-top-color: #ffb703; }
+.step-4 { border-top-color: #111; }
+.step-5 { border-top-color: #e63946; }
 .step-6 {
   border-top-color: #ffb703;
   grid-column: 3;
@@ -498,13 +483,11 @@ body {
   .experience-container {
     grid-template-columns: 1fr;
   }
-
   .center-shield,
   .step-6 {
     grid-column: auto;
     grid-row: auto;
   }
-
   .center-shield {
     margin: 20px 0;
   }

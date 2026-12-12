@@ -8,12 +8,27 @@
   </head>
   <body>
     <header class="header">
-      <div class="header-inner">
-        <h1 class="site-title">Marcas que Atendemos</h1>
-        <p class="site-tagline">Marcas y mantenimientos</p>
+      <div class="header-top">
+        <div class="header-inner">
+          <h1 class="site-title">Marcas que Atendemos</h1>
+          <p class="site-tagline">Marcas y mantenimientos</p>
+        </div>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="nav-list"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
+
       <nav class="nav" aria-label="Navegación principal">
-        <ul class="nav-list">
+        <ul id="nav-list" class="nav-list">
           <li><a href="../../index.html" class="nav-link">Inicio</a></li>
           <li>
             <a href="./servicios_de_mantenimiento.html" class="nav-link"
