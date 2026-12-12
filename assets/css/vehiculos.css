@@ -439,6 +439,7 @@ body {
 
 .step-6 {
   border-top-color: #ffb703;
+  grid-column: 3;
 }
 
 .center-shield {
@@ -498,9 +499,13 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .center-shield {
-    grid-column: 1;
+  .center-shield,
+  .step-6 {
+    grid-column: auto;
     grid-row: auto;
+  }
+
+  .center-shield {
     margin: 20px 0;
   }
 }
