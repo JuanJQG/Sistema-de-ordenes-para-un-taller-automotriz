@@ -251,6 +251,7 @@ body {
   .brands-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .section-title h2 {
     font-size: 1.4rem;
   }
@@ -380,7 +381,7 @@ body {
 .step-badge {
   position: absolute;
   top: -15px;
-  left: 25px;
+  right: 25px;
   background: #222;
   color: #fff;
   width: 35px;
@@ -416,12 +417,29 @@ body {
   line-height: 1.4;
 }
 
-.step-1 { border-top-color: #111; }
-.step-2 { border-top-color: #e63946; }
-.step-3 { border-top-color: #ffb703; }
-.step-4 { border-top-color: #111; }
-.step-5 { border-top-color: #e63946; }
-.step-6 { border-top-color: #ffb703; }
+.step-1 {
+  border-top-color: #111;
+}
+
+.step-2 {
+  border-top-color: #e63946;
+}
+
+.step-3 {
+  border-top-color: #ffb703;
+}
+
+.step-4 {
+  border-top-color: #111;
+}
+
+.step-5 {
+  border-top-color: #e63946;
+}
+
+.step-6 {
+  border-top-color: #ffb703;
+}
 
 .center-shield {
   grid-column: 2;
@@ -463,14 +481,23 @@ body {
   flex: 1;
 }
 
-.color-band.black { background-color: #111111; }
-.color-band.red { background-color: #e63946; }
-.color-band.yellow { background-color: #ffb703; }
+.color-band.black {
+  background-color: #111111;
+}
+
+.color-band.red {
+  background-color: #e63946;
+}
+
+.color-band.yellow {
+  background-color: #ffb703;
+}
 
 @media (max-width: 900px) {
   .experience-container {
     grid-template-columns: 1fr;
   }
+
   .center-shield {
     grid-column: 1;
     grid-row: auto;
